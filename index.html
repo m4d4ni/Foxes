@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Quilt Foxes</title>
-<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 2,400 quilts from 5 by 5 to 10 by 10, 50 for each size, difficulty and button choice, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
+<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 2,400 quilts from 5 by 5 to 10 by 10, 50 for each size, difficulty and button choice, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo, a gentle original lullaby, a confetti party for every finished quilt, and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="A cosy logic puzzle: settle one sleepy fox in every row, column and patch of the quilt.">
@@ -29,12 +29,38 @@ p{margin:0}
 </style></head><body>
 
 <style>
-#app{height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top,0px)) 14px max(12px,env(safe-area-inset-bottom,0px))}
-#bed{--up:64px;--mate:96px;container-type:inline-size;flex:none;position:relative;height:clamp(164px,25vh,206px);margin-bottom:-12px}
-#bed>svg{position:absolute;inset:auto 0 0;width:100%;height:calc(100% - var(--up));overflow:visible}
-#bed>.paws{pointer-events:none;inset:calc(var(--up) + (100% - var(--up))*.023 - var(--mate)*.09) auto auto 50%;width:calc(var(--mate)*.74);height:calc(var(--mate)*.27);margin-left:calc(var(--mate)*-.37)}
+/* --B is the board's width. The headboard, fox, hearts, lettering and borders are all fractions of it,
+   so they fit together at every screen size. cqw and cqh measure #app. */
+#app{height:100%;container:app/size;overflow:hidden auto;padding:max(8px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+#play{--talk:86px;--tool:60px;--B:max(200px,min(100cqw,(100cqh - var(--talk) - var(--tool))/1.4885,860px));--P:max(var(--B),min(100cqw,340px));
+min-height:100%;display:flex;flex-direction:column;align-items:center}
+#play::before{content:"";flex:2 0 0px}
+#bed{--mate:calc(var(--B)*.262);--up:calc(var(--B)*.1955);--hb:calc(var(--B)*.285);flex:none;position:relative;width:var(--B);height:calc(var(--up) + var(--hb));margin-bottom:calc(var(--B)*-.033)}
+#side{flex:3 0 auto;width:var(--P);display:flex;flex-direction:column}
+@container app (max-height:600px){#play{--talk:68px;--tool:50px}}
+@container app (max-width:345px){#play{--talk:104px}#talk{gap:8px}#talk .cta{padding:0 12px}}
+@container app (max-width:290px){#play{--talk:116px}}
+/* wide window: the bed on the left, words and buttons beside it */
+@container app (min-aspect-ratio:1/1){
+#play{--P:clamp(230px,30cqw,340px);--B:max(200px,min(100cqw - var(--P) - 32px,100cqh/1.4885,860px));display:grid;grid-template:"bed side" auto "stage side" auto/var(--B) var(--P);column-gap:32px;place-content:center}
+#play::before{display:none}
+#bed{grid-area:bed}#stage{grid-area:stage}#side{grid-area:side;justify-content:center;gap:16px}
+#side #talk{height:auto;min-height:150px;background:var(--deep);border-radius:22px;padding:18px;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+#side #talk p{flex:none;font-size:clamp(16px,1.6cqw,20px)}
+#side #tools{grid-template-columns:1fr 1fr;margin-top:0}}
+/* phone on its side: the board takes the full height, the headboard becomes a sign beside it */
+@container app (min-aspect-ratio:1/1) and (max-height:480px){
+#play{--tool:48px;--B:max(200px,min(100cqh/1.04,100cqw - 250px));--P:min(100cqw - var(--B) - 20px,340px);height:100%;min-height:0;grid-template:"stage bed" auto "stage side" minmax(0,1fr)/var(--B) var(--P);column-gap:20px;align-content:stretch}
+#stage{align-self:center}
+#bed{--B:min(100cqh*.8,300px,var(--P));justify-self:center;margin-bottom:0}
+#bed>svg:not(.paws){clip-path:inset(-40% 0 0 0 round 0 0 14px 14px)}
+#side{gap:6px;align-self:stretch;min-height:0}
+#side #talk{min-height:0;height:0;flex:1;padding:4px 8px;gap:6px;background:none}#side #talk .cta{min-height:40px}
+#side #tools{grid-template-columns:repeat(4,1fr)}}
+#bed>svg{position:absolute;inset:auto 0 0;width:100%;height:var(--hb);overflow:visible}
+#bed>.paws{pointer-events:none;inset:calc(var(--up) + var(--hb)*.023 - var(--mate)*.09) auto auto 50%;width:calc(var(--mate)*.74);height:calc(var(--mate)*.27);margin-left:calc(var(--mate)*-.37)}
 #mate.duck~.paws{animation:letgo 1s}@keyframes letgo{25%,60%{transform:translateY(-4px) scale(.7);opacity:0}}
-#mate{position:absolute;left:50%;top:1px;width:var(--mate);height:var(--mate);margin-left:calc(var(--mate)/-2)}
+#mate{position:absolute;left:50%;top:calc(var(--B)*.012);width:var(--mate);height:var(--mate);margin-left:calc(var(--mate)/-2)}
 #mate svg{width:100%;height:100%;display:block;overflow:visible}
 #mate .pu{transform:translate(var(--lx,0),var(--ly,0));transition:transform .25s}
 #mate .fx{transform-origin:50px 100px;animation:sway 5s ease-in-out infinite}
@@ -47,20 +73,27 @@ p{margin:0}
 #mate.doze .eo,#mate.doze .mo{opacity:0}#mate.doze .ec{opacity:1}#mate.doze .fx{animation:droop 4s ease-in-out infinite}
 @keyframes droop{0%,100%{transform:translateY(2px)}50%{transform:translateY(5px) rotate(3deg)}}
 #mate.duck .fx{animation:duck 1s}@keyframes duck{30%,55%{transform:translateY(60px)}}
-.pil{position:absolute;bottom:calc((100% - var(--up))*.18);height:calc((100% - var(--up))*.44);width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--thread);text-align:center}
-.pil{left:3%}.pil~.pil{left:auto;right:3%}
-.pil h1{font-size:clamp(20px,6vw,28px);color:#b8431a}
-#lvl{font-size:clamp(17px,5vw,22px)}#sub,#tally{font-size:14px;font-weight:600;color:#75503c;font-variant-numeric:tabular-nums}
-#wax{position:absolute;inset:0;pointer-events:none}#wax svg{--w:min(29px,7.2cqw);position:absolute;width:var(--w);height:calc(var(--w)*.93);margin-left:calc(var(--w)/-2);overflow:visible}
-#wax svg:nth-child(1){left:73.5%;bottom:calc((100% - var(--up))*.873 - 2px)}#wax svg:nth-child(2){left:82%;bottom:calc((100% - var(--up))*.848 - 2px)}#wax svg:nth-child(3){left:90.5%;bottom:calc((100% - var(--up))*.823 - 2px)}
+.pil{position:absolute;bottom:calc(var(--hb)*.17);height:calc(var(--hb)*.46);width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--thread);text-align:center;white-space:nowrap}
+.pil{left:2.300%}.pil~.pil{left:auto;right:2.300%}
+.pil h1{font-size:max(15px,var(--B)*.066);color:#b8431a}.pil>:first-child{padding-top:calc(var(--B)*.012)}
+#lvl{font-size:max(15px,var(--B)*.06)}#sub,#tally{font-size:max(12.500px,var(--B)*.0385);line-height:1.3;font-weight:600;color:#75503c;font-variant-numeric:tabular-nums}
+#tally{display:flex;align-items:center;gap:.35em}#tally svg{width:1.4em;height:1.25em;margin-block:-.1em;overflow:visible}
+#wax{position:absolute;inset:0;pointer-events:none}#wax svg{--w:calc(var(--B)*.08);position:absolute;width:var(--w);height:calc(var(--w)*.93);margin-left:calc(var(--w)/-2);overflow:visible}
+#wax svg:nth-child(1){left:73.5%;bottom:calc(var(--hb)*.87 - 1px)}#wax svg:nth-child(2){left:82%;bottom:calc(var(--hb)*.845 - 1px)}#wax svg:nth-child(3){left:90.5%;bottom:calc(var(--hb)*.82 - 1px)}
+#radio{position:absolute;left:17.5%;bottom:calc(var(--hb)*.835);width:max(44px,var(--B)*.15);height:max(40px,var(--B)*.13);transform:translateX(-50%) rotate(-3deg);display:grid;place-items:end center}
+#radio svg{width:calc(var(--B)*.128);height:calc(var(--B)*.1);overflow:visible;display:block}
+#radio .nt{opacity:0}#radio[aria-pressed=true] .nt{animation:float 3.2s ease-out infinite}#radio[aria-pressed=true] .nt+.nt{animation-delay:1.6s}
+#radio[aria-pressed=true] .cone{animation:thump .77s ease-in-out infinite;transform-origin:21px 25px}
+#radio[aria-pressed=true] .off{display:none}#radio[aria-pressed=false] .box{opacity:.55}
+@keyframes float{0%{opacity:0;transform:translate(0,6px) scale(.6)}25%,60%{opacity:1}100%{opacity:0;transform:translate(6px,-16px) rotate(14deg)}}
+@keyframes thump{50%{transform:scale(1.1)}}
 #wax .gone{animation:crack .9s ease-out}@keyframes crack{0%{transform:scale(1.7)}25%{transform:scale(1.7) rotate(-14deg)}45%{transform:scale(1.6) rotate(14deg)}100%{transform:none}}#wax svg.last{animation:beat .8s ease-in-out infinite}@keyframes beat{40%{transform:scale(1.16)}}
 #stage.sewing{pointer-events:none}#stage.sewing #grid,#stage.sewing #fabric{opacity:.35;transition:opacity .2s}
-@media(max-height:620px){#bed{--up:48px;--mate:78px;height:134px}#wax svg{--w:min(23px,7.2cqw)}.pil h1,#lvl{font-size:18px}#sub,#tally{font-size:13px}}
 </style>
-<div id="app">
+<div id="app"><div id="play">
 <header id="bed">
 <button id="mate" aria-label="Pat the fox"></button>
-<svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+<svg viewBox="4 0 392 130" preserveAspectRatio="none" aria-hidden="true">
 <path d="M4 130V44Q4 26 24 24Q110 18 160 8Q200 -2 240 8Q290 18 376 24Q396 26 396 44V130Z" fill="#7f4520"/>
 <path d="M12 130V48Q12 34 28 32Q112 26 164 15Q200 7 236 15Q288 26 372 32Q388 34 388 48V130Z" fill="#a9632f"/>
 <path d="M12 70Q120 58 200 62T388 66M12 96Q150 88 240 94T388 90" fill="none" stroke="#94531f" stroke-width="3"/>
@@ -69,16 +102,16 @@ p{margin:0}
 <path d="M212 112Q200 82 212 52Q300 40 380 52Q392 82 382 112Q300 122 212 112Z" fill="#d9bf98"/>
 <path d="M210 106Q202 80 212 50Q300 40 380 50Q390 80 382 106Q300 116 210 106Z" fill="#fbeed6"/>
 </svg>
-<svg class="paws" id="paws" viewBox="-37 -13.500 74 27" aria-hidden="true"></svg><div id="wax" role="img"></div>
+<svg class="paws" id="paws" viewBox="-37 -13.500 74 27" aria-hidden="true"></svg><div id="wax" role="img"></div><button id="radio"></button>
 <div class="pil"><h1>Quilt Foxes</h1><div id="tally"></div></div>
 <div class="pil"><div id="lvl" class="disp"></div><div id="sub"></div></div>
 </header>
 
 <style>
-#stage{flex:1;min-height:150px;container-type:size;display:grid;place-items:start center;position:relative;z-index:1}
-#quilt{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);padding:11px;border-radius:20px;background:#c23b3b;box-shadow:inset 0 0 0 4px #9e2b30,0 7px 0 #7d1f27,0 14px 0 var(--deep)}
-#quilt::after{content:"";position:absolute;inset:5px;border:2px dashed #ffd9c7;border-radius:15px;pointer-events:none;opacity:.75}
-#fabric{position:absolute;inset:11px;width:calc(100% - 22px);height:calc(100% - 22px);border-radius:9px;background:var(--linen)}
+#stage{flex:none;position:relative;z-index:1;width:var(--B);height:calc(var(--B)*1.04)}
+#quilt{position:relative;width:var(--B);height:var(--B);padding:calc(var(--B)*.03);border-radius:calc(var(--B)*.055);background:#c23b3b;box-shadow:inset 0 0 0 calc(var(--B)*.011) #9e2b30,0 calc(var(--B)*.019) 0 #7d1f27,0 calc(var(--B)*.038) 0 var(--deep)}
+#quilt::after{content:"";position:absolute;inset:calc(var(--B)*.0145);border:max(1.500px,var(--B)*.0052) dashed #ffd9c7;border-radius:calc(var(--B)*.041);pointer-events:none;opacity:.75}
+#fabric{position:absolute;inset:calc(var(--B)*.03);width:calc(var(--B)*.94);height:calc(var(--B)*.94);border-radius:calc(var(--B)*.025);background:var(--linen)}
 #grid{position:relative;width:100%;height:100%;display:grid;touch-action:none;border-radius:9px}
 #grid button{position:relative;touch-action:none;border-radius:4px;display:grid;place-items:center}
 #grid svg{width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
@@ -131,17 +164,17 @@ p{margin:0}
 @keyframes aim{50%{transform:scale(.9)}}
 </style>
 <main id="stage"><div id="quilt"><svg id="fabric" aria-hidden="true"></svg><div id="grid" role="grid" aria-label="Quilt"></div></div></main>
+<div id="side">
 
 <style>
-#talk{flex:none;min-height:84px;display:flex;gap:12px;align-items:center;padding:20px 4px 10px}
-#talk p{flex:1;font-size:16px;text-wrap:pretty}
+#talk{flex:none;height:var(--talk);display:flex;gap:12px;align-items:center;padding:4px}
+#talk p{flex:1;font-size:16px;line-height:1.35;text-wrap:pretty}
 .cta{flex:none;background:var(--sun);color:var(--thread);border-radius:14px;min-height:46px;padding:0 18px;font-weight:700;box-shadow:0 4px 0 #c78f22}
 .cta:active{transform:translateY(3px);box-shadow:0 1px 0 #c78f22}
-#tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#tools button{background:var(--deep);border-radius:16px;min-height:62px;display:grid;place-items:center;align-content:center;gap:3px;font-size:14px}
+#tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
+#tools button{background:var(--deep);border-radius:16px;height:var(--tool);display:grid;place-items:center;align-content:center;gap:3px;font-size:14px}
 #tools button:active{background:#08252b}#tools button:disabled{opacity:.45}
 #tools svg{width:24px;height:24px;fill:none;stroke:var(--sun);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-@media(max-height:620px){#talk{min-height:66px;padding-block:14px 6px}#tools button{min-height:50px}}
 </style>
 <div id="talk"><p id="say" aria-live="polite"></p><button id="act" class="cta" hidden></button></div>
 <nav id="tools">
@@ -150,12 +183,14 @@ p{margin:0}
 <button id="again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg>Restart</button>
 <button id="menu"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Quilts</button>
 </nav>
-</div>
+</div></div></div>
 
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:90%;border-radius:26px 26px 0 0;background:var(--linen);color:var(--thread);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#061c21cc}
-dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px) and (min-height:560px){dialog{margin:auto;border-radius:26px;max-height:88%}.in{padding:26px 28px}#book #levels{grid-template-columns:repeat(10,minmax(0,1fr))}#book #levels svg:not(.won){width:13px;height:13px}#book #levels button{gap:3px;font-size:17px}}
+@media(min-width:620px) and (max-height:559px){#book #levels{grid-template-columns:repeat(10,minmax(0,1fr))}#book #levels button{gap:3px}#book #levels svg:not(.won){width:13px;height:13px}}
+#book[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}
 .in{padding:22px 18px max(24px,env(safe-area-inset-bottom,0px))}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .top h2{font-size:30px}
@@ -170,6 +205,8 @@ dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(
 #levels button{min-height:54px;border-radius:12px;font:800 19px/1 Grandstander,sans-serif;background:#f1dcb6;color:#8a6a4c;display:flex;align-items:center;justify-content:center;gap:5px}
 #levels svg{width:16px;height:16px;flex:none}
 #levels .done{background:var(--fox);color:#3b1505}
+#levels button{position:relative}#levels .won{position:absolute;top:-9px;right:-7px;width:29px;height:27px;overflow:visible;filter:none;z-index:1}
+#levels{row-gap:12px}
 #levels .open{background:var(--sun);color:var(--thread);box-shadow:0 4px 0 #c78f22;font-size:22px}
 #levels .lock{background:#efdfc3;color:#806549;font-size:16px}
 #levels .no{animation:no .35s}@keyframes no{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
@@ -182,11 +219,36 @@ dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(
 .sw{flex:none;width:52px;height:30px;border-radius:15px;background:#cdb48c;position:relative}
 .sw::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;left:3px;top:3px;transition:left .15s}
 [aria-checked=true] .sw{background:#23757f}[aria-checked=true] .sw::after{left:25px}
+.row label{flex:1}.row input{flex:0 1 46%;height:44px;accent-color:#23757f;touch-action:pan-y}
 .rule{display:flex;gap:14px;align-items:center;padding:8px 0}.rule svg{width:78px;height:78px;flex:none;overflow:visible}
-#win,#lose{background:var(--bg);color:var(--ink);text-align:center}
-#win svg,#lose svg{overflow:visible;width:min(100%,360px);display:block;margin:0 auto 6px}
-#win h2,#lose h2{font-size:36px}#winSay,#loseSay{color:var(--soft);margin:8px 0 18px;font-size:17px}
-.quiet{min-height:46px;margin-top:10px;width:100%;color:var(--soft)}
+/* pop-ups in the middle of the screen: the dialog is the whole screen, the card sits in its centre */
+#win,#lose{max-width:none;max-height:none;width:100%;height:100%;margin:0;border-radius:0;background:none;overflow:hidden auto;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+#win[open],#lose[open]{display:grid;place-items:center}
+#win::backdrop,#lose::backdrop{background:#061c21d9;animation:dim .4s}@keyframes dim{from{opacity:0}}
+.card{position:relative;width:min(100%,clamp(400px,min(36vw,62vh),480px));border-radius:30px;background:var(--linen);color:var(--thread);text-align:center;box-shadow:0 0 0 8px #c23b3b,0 0 0 11px #8f2830,0 18px 0 8px #061c2180;animation:card .75s cubic-bezier(.2,1.5,.4,1) both}
+.card::after{content:"";position:absolute;inset:-4.500px;border:2px dashed #ffd9c7;border-radius:34px;pointer-events:none;opacity:.8}
+@keyframes card{0%{transform:translateY(60px) scale(.3) rotate(-7deg);opacity:0}55%{opacity:1}100%{transform:none}}
+.scene{position:relative;aspect-ratio:400/196;border-radius:30px 30px 0 0;overflow:hidden;background:var(--bg)}
+.scene>svg{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block;overflow:visible}.scene>.bunt{inset:0 0 auto}
+.rays{position:absolute;left:50%;top:64%;width:640px;height:640px;margin:-320px;border-radius:50%;background:repeating-conic-gradient(#1d5761 0 12deg,#174a53 12deg 24deg);animation:turn 40s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
+.words{padding:16px 20px 20px}
+.words h2{font-size:clamp(20px,8.200vw,35px);color:#b8431a;white-space:nowrap}
+.words h2 span{display:inline-block;animation:letter .6s cubic-bezier(.3,1.9,.5,1) both,wave 2.4s ease-in-out infinite;animation-delay:calc(.45s + var(--i)*.045s),calc(1.8s + var(--i)*.07s)}
+@keyframes letter{from{transform:translateY(-34px) scale(.2) rotate(-30deg);opacity:0}}@keyframes wave{0%,35%,100%{transform:none}17%{transform:translateY(-6px)}}
+#winName,#winSay,#loseSay{color:#75503c;font-size:16px;margin-top:6px;text-wrap:balance}#winSay{font-weight:700;color:var(--thread);min-height:1.4em;margin:12px 0 14px}#loseSay{margin:8px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:#f1dcb6;border-radius:14px;padding:9px 4px 7px;font-size:14px;color:#75503c;animation:chip .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(1s + var(--i)*.13s)}
+.stats b{display:flex;justify-content:center;align-items:center;gap:3px;height:26px;font:800 21px/1 Grandstander,sans-serif;color:var(--thread)}.stats svg{width:21px;height:20px}
+@keyframes chip{from{transform:scale(.3);opacity:0}}
+#next{animation:nudge 2.2s 2.4s ease-in-out infinite}@keyframes nudge{0%,60%,100%{transform:none}72%{transform:scale(1.035)}84%{transform:scale(.99)}}
+.drop{animation:drop .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.35s + var(--i)*.14s)}@keyframes drop{from{transform:translateY(-190px)}}
+.flag{transform-box:fill-box;transform-origin:50% 0;animation:flap 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.23s)}@keyframes flap{50%{transform:rotate(9deg) scaleY(.93)}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 1.7s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}@keyframes twinkle{50%{transform:scale(.35);opacity:.4}}
+#party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#lose .scene{aspect-ratio:400/160;background:#0c2f36}
+@media(max-height:600px) and (max-width:519px){.scene{aspect-ratio:400/176}.words{padding:8px 16px 12px}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0 10px}.words .quiet{min-height:40px;margin-top:4px}}
+@media(max-height:560px) and (min-width:520px){.scene>svg:not(.bunt){width:112%;left:-6%}.card{width:min(100%,640px);display:grid;grid-template-columns:44% 1fr}.scene,#lose .scene{aspect-ratio:auto;min-height:100%;border-radius:30px 0 0 30px}.words{padding:12px 16px;align-self:center}.words h2{font-size:clamp(20px,3.700vw,27px)}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0}.words .wide{min-height:44px}.words .quiet{min-height:38px;margin-top:4px}}
+.quiet{min-height:46px;margin-top:10px;width:100%;color:#75503c}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;color:#75503c}
 claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:12px;--claude-height:44px}
 </style>
@@ -202,11 +264,11 @@ claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:
 <button id="free" class="cta wide">Sew a new quilt</button>
 <h3>How to play</h3><div id="rules"></div>
 <h3>Settings</h3><div id="sets"></div>
-<div class="foot"><span id="sync">Progress is saved on this phone.</span><claude-share></claude-share></div>
+<div class="foot"><span id="sync">Progress is saved on this device.</span><claude-share></claude-share></div>
 </div></dialog>
-<dialog id="win" aria-labelledby="winT"><div class="in"><div id="winArt"></div><h2 id="winT">Everyone's asleep</h2><p id="winSay"></p><button id="next" class="cta wide"></button><button id="look" class="quiet">Look at the quilt</button></div></dialog>
+<dialog id="win" aria-labelledby="winT"><canvas id="party" aria-hidden="true"></canvas><div class="card"><div class="scene" id="winArt"></div><div class="words"><h2 id="winT" aria-label="All foxes found!"></h2><p id="winName"></p><div class="stats" id="stats"></div><p id="winSay"></p><button id="next" class="cta wide"></button><button id="look" class="quiet">Look at the quilt</button></div></div></dialog>
 
-<dialog id="lose" aria-labelledby="loseT"><div class="in"><div id="loseArt"></div><h2 id="loseT">Out of hearts</h2><p id="loseSay">The foxes are wide awake. Same quilt, fresh start?</p><button id="retry" class="cta wide">Try again</button><button id="other" class="quiet">Choose another quilt</button></div></dialog>
+<dialog id="lose" aria-labelledby="loseT"><div class="card"><div class="scene" id="loseArt"></div><div class="words"><h2 id="loseT">Out of hearts</h2><p id="loseSay">The foxes are wide awake. Same quilt, fresh start?</p><button id="retry" class="cta wide">Try again</button><button id="other" class="quiet">Choose another quilt</button></div></div></dialog>
 <script id="quilt-data">
 // 50 quilts for every size, difficulty and button choice.
 // Key: size + E, M, H or X (easy to expert) + p or b (plain or buttons).
@@ -2993,7 +3055,8 @@ ${arc('<path d="M24 53Q32 62.500 40 53M60 53Q68 62.500 76 53"/>', 'ec')}${arc('<
 <path class="mo" d="M43 73Q47 76.500 50 71.500Q53 76.500 57 73" fill="none" stroke="#33160e" stroke-width="2.400" stroke-linecap="round"/>
 <g class="mj"><path d="M42 72.500Q50 75 58 72.500Q57 82 50 82T42 72.500Z" fill="#7a2320"/><path d="M45.500 79Q50 75.500 54.500 79Q53 82 50 82T45.500 79Z" fill="#ff8d8d"/></g>`;
 }
-function foxArt(coat, mood) {
+const hat = (a, b) => `<path d="M35 28 51-9 65 28Q50 34 35 28Z" fill="${a}"/><path d="M43 9.500 58 9 61.500 18 39.500 19Z" fill="${b}"/><circle cx="51" cy="-10" r="6" fill="${b}"/>`;
+function foxArt(coat, mood, wear = '') {
   const c = coat % COATS.length, [, m, sh, dk, w] = COATS[c];
   if (mood === 'sleep') return `<g class="fx nap"><ellipse cx="50" cy="92" rx="42" ry="6" fill="#2a130b" opacity=".3"/>
 <g class="bod"><path d="M50 32C78 32 95 50 94 70C93 86 76 93 50 93S7 86 6 70C5 50 22 32 50 32Z" fill="url(#h${c})"/><path d="M94 70C93 86 76 93 50 93S7 86 6 70C16 84 34 87 50 87S84 84 94 70Z" fill="${sh}" opacity=".5"/></g>
@@ -3005,7 +3068,7 @@ function foxArt(coat, mood) {
 <g class="tl"><path d="M64 88C82 92 98 82 97 64C96 52 87 46 82 52C80 62 76 72 60 76Z" fill="url(#t${c})"/><path d="M96 58C94 49 87 46 82 52C81 57 80 61 78 65C83 62 84 66 88 62C90 65 94 62 97 64Q97 61 96 58Z" fill="${w}"/></g>
 <g class="bod"><path d="M50 50C68 50 74 72 72 86C71 94 62 95 50 95S29 94 28 86C26 72 32 50 50 50Z" fill="url(#h${c})"/><path d="M50 60C61 60 62 76 60 90Q50 93 40 90C38 76 39 60 50 60Z" fill="${w}"/>
 <path d="M33 88Q33 82 39.500 82T46 88V92Q46 96 39.500 96T33 92ZM54 88Q54 82 60.500 82T67 88V92Q67 96 60.500 96T54 92Z" fill="${dk}"/></g>
-<g class="hd"><g transform="translate(9 -4) scale(.82)">${foxHead(c)}</g></g></g>`;
+<g class="hd"><g transform="translate(9 -4) scale(.82)">${foxHead(c)}${wear}</g></g></g>`;
 }
 const svg = (inner, cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${inner}</svg>`;
 const CROSS = '<path d="M34 34 66 66M66 34 34 66" fill="none"/>';
@@ -3013,14 +3076,17 @@ const buttonArt = k => `<ellipse cx="50" cy="56" rx="33" ry="32" fill="#3b2418" 
 
 // ---------- Saved progress ----------
 const $ = id => document.getElementById(id);
-const S = {solved: {}, boards: {}, last: '5Ep1', set: {sound: true, auto: true, clock: true, list: '5Ep'}, at: 0};
+const S = {solved: {}, boards: {}, last: '5Ep1', set: {sound: true, auto: true, clock: true, music: true, vol: 50, list: '5Ep'}, at: 0};
 const locked = k => { const l = levelOf(k); return !!l && !S.solved[k] && l.i !== frontier(l.c); };
 const frontier = c => LEVELS[c].findIndex((_, i) => !S.solved[c + (i + 1)]);   // the one open quilt of a list, -1 when all are done
 const doneIn = c => LEVELS[c].filter((_, i) => S.solved[c + (i + 1)]).length;
 const chosen = () => LEVELS[S.set.list] ? S.set.list : '5Ep';
 const absorb = d => {              // merge, so no device ever loses a finished quilt
   if (!d || typeof d !== 'object') return;
-  for (const [o, v] of Object.entries(d.solved || {})) { const k = newKey(o); if (!k) continue; if (!S.solved[k] || v.s < S.solved[k].s) S.solved[k] = {s: +v.s || 0, h: +v.h || 0, c: +v.c || 0}; }
+  for (const [o, v] of Object.entries(d.solved || {})) {
+    const k = newKey(o); if (!k) continue; const was = S.solved[k], c = Math.max(Math.min(3, +v.c || 0), was?.c || 0);
+    S.solved[k] = !was || v.s < was.s ? {s: +v.s || 0, h: +v.h || 0, c} : {...was, c};
+  }
   for (const [o, v] of Object.entries(d.boards || {})) { const k = newKey(o); if (!k) continue; if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})}; }
   if (d.at > S.at) { S.last = newKey(String(d.last || '')) || '5Ep1'; Object.assign(S.set, d.set); S.at = d.at; }
 };
@@ -3132,8 +3198,14 @@ function draw() {
   $('grid').classList.toggle('focus', !!tip?.show);
   clock(); $('undo').disabled = !G.past.length || G.won;
   $('act').hidden = !tip?.act; $('act').textContent = tip?.act || '';
-  $('say').textContent = tip?.text || idle();
+  $('say').textContent = tip?.text || idle(); fit();
 }
+function fit() {                    // long hints shrink a little rather than spill over
+  const p = $('say'), box = $('talk'); p.style.fontSize = '';
+  const spills = () => { const o = box.getBoundingClientRect(); return [...box.children].some(e => { const r = e.getBoundingClientRect(); return r.height && (r.top < o.top - .5 || r.bottom > o.bottom + .5); }); };
+  for (let f = parseFloat(getComputedStyle(p).fontSize); f > 12.5 && spills(); f -= .5) p.style.fontSize = f - .5 + 'px';
+}
+addEventListener('resize', () => G && fit());
 function idle() {
   const f = foxes().length, n = G.p.n;
   if (G.won) return '';
@@ -3146,7 +3218,8 @@ function idle() {
 const mmss = s => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
 function clock() { 
   $('sub').textContent = `${G.p.n} × ${G.p.n} · ${G.hard}`;
-  $('tally').textContent = `${foxes().length}/${G.p.n} foxes` + (S.set.clock ? ' · ' + mmss(G.s) : '');
+  $('tallyN').textContent = `${foxes().length}/${G.p.n}` + (S.set.clock ? ' · ' + mmss(G.s) : '');
+  $('tallyN').setAttribute('aria-label', `${foxes().length} of ${G.p.n} foxes found`);
   if (G.shown !== G.c) {
     $('wax').innerHTML = [0, 1, 2].map(k => { const on = k < G.c; return `<svg viewBox="0 0 30 28" class="${on && G.c === 1 ? 'last' : !on && k === G.c && G.shown > G.c ? 'gone' : ''}"><path d="M15 26C5 19 2 14 2 9C2 4 6 2 9 2C12 2 14 4 15 6C16 4 18 2 21 2C24 2 28 4 28 9C28 14 25 19 15 26Z" fill="${on ? '#e2474b' : '#5b3a22'}" stroke="#3b1c10" stroke-width="2"/>${on ? '<path d="M15 21.500C8.500 16.500 6 13 6 9.500C6 7 8 6 9.500 6C11.500 6 13.500 8 15 10.500C16.500 8 18.500 6 20.500 6C22 6 24 7 24 9.500C24 13 21.500 16.500 15 21.500Z" fill="none" stroke="#ffd9c7" stroke-width="1.500" stroke-dasharray="2.500 2"/>' : '<path d="M15 6 12 12 17 15 14 21" fill="none" stroke="#a9632f" stroke-width="2"/>'}</svg>`; }).join('');
     $('wax').setAttribute('aria-label', `${G.c} of 3 hearts left`); G.shown = G.c;
@@ -3168,26 +3241,116 @@ function settle() {
   if (done) {
     G.won = G.party = true; delete S.boards[G.key];
     const old = S.solved[G.key], best = !old || G.s < old.s;
-    if (best) S.solved[G.key] = {s: G.s, h: G.h, c: G.c};
+    S.solved[G.key] = {...(best ? {s: G.s, h: G.h} : old), c: Math.max(G.c, old?.c || 0)};
     celebrate(old);
   } else S.boards[G.key] = {m: G.m.join(''), s: G.s, h: G.h, c: G.c, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {})};
   save(); draw();
 }
 
-// ---------- Sound ----------
-let ac;
-function note(f, at = 0, len = .16, type = 'sine', vol = .13) {
-  if (!S.set.sound) return;
-  try {
-    ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
-    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
-  } catch {}
+// ---------- Sound and music ----------
+// "Patchwork Lullaby": a small original waltz, played live so it never repeats exactly.
+// One soft mallet voice, a warm pad and a quiet bass, in F, a new key and new variations each time round.
+let ac, bus, key = 0;
+const hz = m => 440 * 2 ** ((m - 69) / 12);
+const CHORD = {                    // bass, then three inner notes
+  F: [41, 57, 60, 64], Am: [45, 55, 60, 64], Bb: [46, 57, 62, 65], C: [48, 55, 62, 64], Dm: [38, 57, 60, 65], Gm: [43, 58, 62, 65],
+};
+// each bar: chord, then melody as [beat, length, note]
+const PART = {
+  A: [['F', [0, 1, 69], [1, 1, 72], [2, 1, 79]], ['Am', [0, 2, 76], [2, 1, 72]], ['Bb', [0, 1, 74], [1, 1, 77], [2, 1, 72]], ['C', [0, 3, 74]],
+    ['Dm', [0, 1.5, 81], [1.5, .5, 79], [2, 1, 77]], ['Am', [0, 2, 76], [2, 1, 72]], ['Bb', [0, 1, 74], [1, 1, 72], [2, 1, 69]], ['C', [0, 3, 67]]],
+  B: [['Bb', [0, 2, 77], [2, 1, 74]], ['C', [0, 1, 76], [1, 2, 79]], ['Am', [0, 1, 72], [1, 1, 76], [2, 1, 81]], ['Dm', [0, 3, 77]],
+    ['Gm', [0, 1, 74], [1, 1, 77], [2, 1, 70]], ['C', [0, 1.5, 76], [1.5, .5, 74], [2, 1, 67]], ['F', [0, 3, 69]], ['F']],
+  R: [['F'], ['Dm'], ['Bb'], ['C']],     // a breath: no melody, only the accompaniment
+};
+const FORM = 'RAABARBA', BEAT = 60 / 78, BARS = [...FORM].reduce((a, p) => a + PART[p].length, 0);
+
+function rig(ctx) {                // two channels into one gentle limiter, with a soft room around the music
+  const out = ctx.createDynamicsCompressor(); out.threshold.value = -16; out.ratio.value = 4; out.connect(ctx.destination);
+  const fx = ctx.createGain(), music = ctx.createGain(), room = ctx.createConvolver(), wet = ctx.createGain(), n = ctx.sampleRate * 2.4 | 0, ir = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); let low = 0; for (let i = 0; i < n; i++) { low += ((Math.random() * 2 - 1) - low) * .22; d[i] = low * (1 - i / n) ** 3; } }
+  room.buffer = ir; wet.gain.value = .5; music.gain.value = 0; fx.gain.value = .85;
+  music.connect(out); music.connect(room).connect(wet).connect(out); fx.connect(out); fx.connect(room);
+  return {ctx, fx, music};
 }
+function mallet(b, to, m, t, len, vel) {     // like a felt-tipped kalimba: a round tone and a short, quiet tine
+  const f = hz(m), c = b.ctx;
+  for (const [ratio, amp, life] of [[1, 1, 1], [2.003, .22, .45], [5.4, .045, .08]]) {
+    const o = c.createOscillator(), g = c.createGain(), d = Math.max(.05, len * life);
+    o.frequency.value = f * ratio; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * amp, t + .006); g.gain.exponentialRampToValueAtTime(vel * amp * .001 + 1e-6, t + d);
+    o.connect(g).connect(to); o.start(t); o.stop(t + d + .02);
+  }
+}
+function pad(b, notes, t, len) {
+  const c = b.ctx, lp = c.createBiquadFilter(), g = c.createGain(); lp.type = 'lowpass'; lp.frequency.value = 850;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.026, t + len * .45); g.gain.linearRampToValueAtTime(0, t + len * 1.35);
+  notes.forEach((m, i) => { const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(m); o.detune.value = i * 5 - 5; o.connect(lp); o.start(t); o.stop(t + len * 1.4); });
+  lp.connect(g).connect(b.music);
+}
+function bar(b, at, n, shift, rnd) {          // write bar number n of the piece at time `at`
+  let k = n % BARS, part = 0; while (k >= PART[FORM[part]].length) { k -= PART[FORM[part]].length; part++; }
+  const [name, ...tune] = PART[FORM[part]][k], [low, ...inner] = CHORD[name].map(m => m + shift), len = BEAT * 3, rest = FORM[part] === 'R';
+  const play = (m, beat, hold, vel) => mallet(b, b.music, m, at + beat * BEAT + rnd() * .014, hold, vel * (.85 + rnd() * .3));
+  pad(b, inner, at, len);
+  play(low, 0, 2.2, .15);
+  if (rest || rnd() < .3) [0, 1, 2, 1, 2, 1].forEach((i, e) => e && play(inner[i], e / 2, 1.1, .05));
+  else { play(inner[0], 1, 1.2, .055); play(inner[1], 1, 1.2, .05); play(inner[2], 2, 1.3, .055); }
+  const high = part > 3 && rnd() < .25 ? 12 : 0;
+  tune.forEach(([beat, hold, m], i) => {
+    if (i && rnd() < .07) return;                                         // now and then a note is left out
+    if (hold >= 2 && rnd() < .3) play(m + shift + high + (rnd() < .5 ? 5 : 7) - 12, beat + 1, 1.4, .05);   // or answered softly below
+    play(m + shift + high, beat, .7 + hold * .75, high ? .09 : .125);
+  });
+  if (rnd() < (rest ? .5 : .16)) play([84, 86, 89, 91, 93][rnd() * 5 | 0] + shift, [1.5, 2, 2.5][rnd() * 3 | 0], 1.8, .03);  // a far-off sparkle
+}
+
+const band = {n: 0, next: 0, timer: 0};
+function wake() {                  // phones only allow sound after a touch
+  if (!S.set.sound && !S.set.music) return null;
+  try {
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); try { navigator.audioSession.type = 'ambient'; } catch {} bus = rig(ac); }
+    if (ac.state !== 'running' && !document.hidden) ac.resume()?.catch?.(() => {});
+    return bus;
+  } catch { return null; }
+}
+const loud = () => ((+S.set.vol || 50) / 100) ** 1.6 * 2.3;
+function tune(fade = .5) {         // start, stop or change the volume of the music
+  const b = S.set.music ? wake() : bus; if (!b) return;
+  const g = b.music.gain, t = ac.currentTime;
+  g.cancelScheduledValues(t); g.setTargetAtTime(S.set.music ? loud() : 0, t, fade);
+  if (S.set.music && !band.timer) {
+    band.next = Math.max(band.next, t + .15);
+    band.timer = setInterval(() => {
+      if (ac.state !== 'running') return;
+      if (band.next < ac.currentTime) band.next = ac.currentTime + .1;
+      while (band.next < ac.currentTime + 1.6) {
+        if (band.n && band.n % BARS === 0) key = [0, 2, -3, 0, -1][band.n / BARS % 5];
+        bar(bus, band.next, band.n++, key, Math.random); band.next += BEAT * 3;
+      }
+    }, 300);
+  } else if (!S.set.music && band.timer) { clearInterval(band.timer); band.timer = 0; }
+}
+function note(f, at = 0, len = .3, vel = 1) {     // taps use the same mallet and follow the music's key
+  if (!S.set.sound) return;
+  const b = wake(); if (b) mallet(b, b.fx, 69 + 12 * Math.log2(f / 440) + key, ac.currentTime + at + .005, len + .15, .16 * vel);
+}
+function fanfare() {               // all foxes found: the tune steps back, a bright run and a chord ring out
+  if (bus && S.set.music) { const g = bus.music.gain, t = ac.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(loud() * .3, t, .15); g.setTargetAtTime(loud(), t + 3.6, 1.2); }
+  [523, 587, 698, 880, 1047, 1175, 1397].forEach((f, i) => note(f, i * .085, .9, .75));
+  [349, 523, 698, 880, 1047].forEach((f, i) => note(f, .72 + i * .018, 2.4, .7));
+  [1397, 1760, 1568, 2093, 1760, 2349].forEach((f, i) => note(f, 1.35 + i * .16, 1.2, .28));
+}
+for (const e of ['pointerup', 'keydown']) addEventListener(e, () => { if (S.set.music && !band.timer) tune(1.6); else if (ac && ac.state !== 'running') wake(); }, true);
+document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend()?.catch?.(() => {}); else wake(); });
 
 // ---------- The headboard fox ----------
 $('mate').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${foxArt(0, 'peek')}</svg>`;
+$('tally').innerHTML = `<svg viewBox="0 0 100 90" aria-hidden="true">${foxHead(0)}</svg><span id="tallyN"></span>`;
+$('radio').innerHTML = `<svg viewBox="0 0 64 50" aria-hidden="true"><g class="nt" fill="#ffcf5a"><ellipse cx="50" cy="6" rx="4" ry="3" transform="rotate(-20 50 6)"/><path d="M52.500 6V-7Q58-5 58 0Q56-3 54.500-3V6Z"/></g><g class="nt" fill="#f7a6bd"><ellipse cx="33" cy="4" rx="3.500" ry="2.700" transform="rotate(-20 33 4)"/><path d="M35 4V-8H43V3H41.500V-4.500H36.500V4Z"/><ellipse cx="40" cy="3" rx="3.500" ry="2.700" transform="rotate(-20 40 3)"/></g>
+<g class="box"><path d="M15 12 8-3" stroke="#3b1c10" stroke-width="2.500" stroke-linecap="round"/><circle cx="8" cy="-4" r="2.500" fill="#ffcf5a"/><rect x="3" y="11" width="58" height="37" rx="9" fill="#2f8e86" stroke="#3b1c10" stroke-width="2.500"/><path d="M5 38Q32 44 59 38V39Q59 46 52 46.500H12Q5 46 5 39Z" fill="#1f6b66"/><circle class="cone" cx="21" cy="28.500" r="11.500" fill="#fbeed6" stroke="#3b1c10" stroke-width="2"/><circle cx="21" cy="28.500" r="6.500" fill="none" stroke="#c9a877" stroke-width="2"/><circle cx="21" cy="28.500" r="2" fill="#a9632f"/><rect x="38" y="18" width="17" height="8" rx="3" fill="#fbeed6"/><path d="M48 18.500V25.500" stroke="#c23b3b" stroke-width="2"/><circle cx="42" cy="34.500" r="3.500" fill="#ffcf5a"/><circle cx="51.500" cy="34.500" r="3.500" fill="#f7a6bd"/></g>
+<path class="off" d="M10 48 56 8" stroke="#3b1c10" stroke-width="8" stroke-linecap="round"/><path class="off" d="M10 48 56 8" stroke="#e2474b" stroke-width="4" stroke-linecap="round"/></svg>`;
+const radio = () => { $('radio').setAttribute('aria-pressed', S.set.music); $('radio').setAttribute('aria-label', S.set.music ? 'Music is on' : 'Music is off'); };
+$('radio').onclick = () => { S.set.music = !S.set.music; radio(); tune(); save(); };
 $('paws').innerHTML = [-24, 24].map(x => `<g transform="translate(${x} 0)"><path d="M-11 -3Q-11 -11 0 -11T11 -3V5Q11 13 0 13T-11 5Z" fill="#4a2115"/><path d="M-4 6V12M4 6V12" stroke="#2a0f08" stroke-width="1.800" stroke-linecap="round"/></g>`).join('');
 let moodT = 0, dozeT = 0;
 function feel(m, ms = 1500) {
@@ -3211,17 +3374,17 @@ function tap(i, step) {            // tap: cross on or off. Double-tap: lay a fo
   watch(i);
   const v = G.m[i], now = performance.now(), twice = step ? v === 'x' : lastTap.i === i && now - lastTap.t < 380;
   lastTap = {i: twice ? -1 : i, t: now};
-  if (i in G.p.clue) { note(180, 0, .08, 'triangle'); tip = {text: `Button ${G.p.clue[i]}: exactly that many foxes sleep in the squares around it.`, show: nbs(G.p.n)[i]}; draw(); return; }
+  if (i in G.p.clue) { note(175, 0, .3); tip = {text: `Button ${G.p.clue[i]}: exactly that many foxes sleep in the squares around it.`, show: nbs(G.p.n)[i]}; draw(); return; }
   if (v === 'f' || v === 'w') return;
-  if (shaded().has(i)) { note(200, 0, .06, 'triangle'); tip = {text: 'A settled fox already rules this square out.'}; draw(); return; }
+  if (shaded().has(i)) { note(196, 0, .2); tip = {text: 'A settled fox already rules this square out.'}; draw(); return; }
   if (twice) return lay(i);
-  change([[i, v === 'x' ? '.' : 'x']]); note(v === 'x' ? 240 : 330, 0, .07, 'triangle');
+  change([[i, v === 'x' ? '.' : 'x']]); note(v === 'x' ? 262 : 349, 0, .35, .7);
 }
 function lay(i) {
-  if (G.p.sol.includes(i)) { change([[i, 'f']]); note(523); note(659, .07); if (!G.won) feel('happy', 700); return; }
+  if (G.p.sol.includes(i)) { change([[i, 'f']]); note(523, 0, .9); note(698, .09, 1.1); note(880, .18, 1.3); if (!G.won) feel('happy', 700); return; }
   // wrong square: the fox startles and leaves, one heart breaks, the square stays marked
   const g = G; G.c--; G.m[i] = 'w'; G.oops = i; moved = true; feel('oops');
-  note(196, 0, .22, 'triangle', .22); note(139, .14, .35, 'triangle', .22);
+  note(220, 0, .5, 1.2); note(175, .16, .8, 1.2);
   tip = {text: G.c ? `Wrong square. ${G.c} heart${G.c > 1 ? 's' : ''} left.` : 'That was the last heart.'};
   if (G.c) S.boards[G.key] = {m: G.m.join(''), s: G.s, h: G.h, c: G.c, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {})};
   else { G.won = G.lost = true; S.boards[G.key] = {m: '.'.repeat(G.m.length), s: 0, h: 0, c: 3, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {})}; }
@@ -3243,7 +3406,7 @@ $('grid').addEventListener('pointermove', e => {
   const i = cellAt(e); if (i < 0 || i === drag.last) return;
   const brush = j => {
     if (j in G.p.clue || G.m[j] !== (drag.erase ? 'x' : '.')) return;
-    drag.hit.push([j, G.m[j]]); G.m[j] = drag.erase ? '.' : 'x'; note(300 + drag.hit.length * 14, 0, .05, 'triangle', .08);
+    drag.hit.push([j, G.m[j]]); G.m[j] = drag.erase ? '.' : 'x'; note([349, 392, 440, 523, 587][drag.hit.length % 5], 0, .25, .5);
   };
   if (!drag.moved) { drag.moved = true; tip = null; brush(drag.from); }
   drag.last = i; watch(i); brush(i); draw();
@@ -3262,9 +3425,9 @@ $('grid').addEventListener('keydown', e => {
 });
 
 // ---------- Hints that explain themselves ----------
-const NUM = ['', 'one', 'two', 'three'];
 const unitName = u => u.t === 'patch' ? `the ${patch(u.k)} patch` : u.t === 'button' ? `button ${G.p.clue[u.k]}` : `${u.t === 'row' ? 'row' : 'column'} ${u.k + 1}`;
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const several = (t, ks) => ks.length < 2 ? unitName({t, k: ks[0]}) : t === 'patch' ? `the ${list(ks.map(patch))} patches` : `${t === 'row' ? 'rows' : 'columns'} ${list(ks.map(k => k + 1).sort((a, b) => a - b))}`;
 const cap = t => t[0].toUpperCase() + t.slice(1);
 function findHint() {
   const {p} = G, sol = new Set(p.sol);
@@ -3273,26 +3436,26 @@ function findHint() {
   const s = start(p);
   foxes().forEach(i => put(p, s, i)); G.m.forEach((v, i) => { if (v === 'x' || v === 'w') s.can[i] = false; });
   const q = nextStep(p, s); if (!q) return null;
-  const line = q.t === 'row' ? 'row' : 'column', many = q.us?.length > 1;
+  const many = q.us?.length > 1;
   const text = {
     single: () => `${cap(unitName(q.u))} has only one square left.`,
     full: () => `Button ${p.clue[q.b]} already has all its foxes, so the other squares around it are empty.`,
     need: () => `Button ${p.clue[q.b]} needs a fox in every open square left around it.`,
-    inLines: () => `${cap(list(q.us.map(unitName)))} only fit${many ? '' : 's'} in ${many ? NUM[q.us.length] + ' ' + line + 's' : unitName({t: q.t, k: q.keys[0]})}. No other patch can use ${many ? 'them' : 'it'}.`,
-    inPatches: () => `The fox${many ? 'es' : ''} of ${list(q.us.map(unitName))} must sleep in ${list(q.keys.map(k => unitName({t: 'patch', k})))}. Cross out the rest of ${many ? 'those patches' : 'that patch'}.`,
+    inLines: () => `${cap(several('patch', q.us.map(u => u.k)))} only fit${many ? '' : 's'} in ${several(q.t, q.keys)}. No other patch can use ${many ? 'them' : 'it'}.`,
+    inPatches: () => `The fox${many ? 'es' : ''} of ${several(q.t, q.us.map(u => u.k))} must sleep in ${several('patch', q.keys)}. Cross out the rest of ${many ? 'those patches' : 'that patch'}.`,
     starve: () => `A fox here would leave ${unitName(q.u)} ${q.u.t === 'button' ? 'with the wrong count' : 'with nowhere to sleep'}.`,
     chain: () => `Imagine a fox here and follow what it forces: ${unitName(q.u)} ends up ${q.u.t === 'button' ? 'with the wrong count' : 'with no room'}.`,
   }[q.kind]();
   const aim = q.put || q.cut;
   return {text, show: q.show, aim, act: q.put ? (aim.length > 1 ? 'Lay them' : 'Lay fox') : 'Cross out', edits: aim.map(i => [i, q.put ? 'f' : 'x'])};
 }
-$('hint').onclick = () => { if (G.won || tip?.act) return; tip = findHint(); if (tip) { G.h++; moved = true; note(740, 0, .12); feel('think', 4000); } draw(); };
-$('act').onclick = () => { const t = tip; if (!t) return; if (t.edits) { change(t.edits); note(523); } else if (t.go) t.go(); };
+$('hint').onclick = () => { if (G.won || tip?.act) return; tip = findHint(); if (tip) { G.h++; moved = true; note(698, 0, .8); note(784, .1, .8); feel('think', 4000); } draw(); };
+$('act').onclick = () => { const t = tip; if (!t) return; if (t.edits) { const fox = t.edits[0][1] === 'f'; change(t.edits); if (!G.won) note(fox ? 523 : 349, 0, .6); } else if (t.go) t.go(); };
 $('undo').onclick = () => {
   if (G.won) return;
   while (G.past.length) {          // hearts never come back, and settled foxes stay
     const b = G.past.pop().filter(([i, v]) => !'fw'.includes(G.m[i]) && G.m[i] !== v);
-    if (b.length) { b.forEach(([i, v]) => G.m[i] = v); note(260, 0, .08, 'triangle'); break; }
+    if (b.length) { b.forEach(([i, v]) => G.m[i] = v); note(294, 0, .3, .7); break; }
   }
   settle();
 };
@@ -3310,30 +3473,79 @@ const nextKey = () => {            // the open quilt of this list, or of the nex
 const title = k => { const l = levelOf(k); return `${TIER[l.t]} ${l.n} × ${l.n} quilt ${l.i + 1}`; };
 // 53 random bits from the phone's own random source; random expert boards above 7 always get buttons, plain ones are too rare to sew on the spot
 const newFree = () => { const l = listOf(chosen()); return `F${l.n}${l.t === 3 && l.n > 7 ? 1 : l.b}${l.t}-${[...crypto.getRandomValues(new Uint32Array(2))].map(x => x.toString(36)).join('')}`; };
+const HEART = '<svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 26C5 19 2 14 2 9C2 4 6 2 9 2C12 2 14 4 15 6C16 4 18 2 21 2C24 2 28 4 28 9C28 14 25 19 15 26Z" fill="FILL" stroke="#3b1c10" stroke-width="2"/></svg>';
+const STAR = 'M0-10 2.900-3.200 10-2.900 4.400 1.700 6.200 9 0 5 -6.200 9 -4.400 1.700 -10-2.900 -2.900-3.200Z';
 function celebrate(old) {
-  [523, 659, 784, 1047].forEach((f, i) => note(f, i * .13, .4));
-  const key = G.key, p = G.p, best = S.solved[key];
-  $('winArt').innerHTML = `<svg viewBox="0 0 360 150" aria-hidden="true"><circle cx="296" cy="36" r="22" fill="#ffcf5a"/><circle cx="286" cy="30" r="20" fill="#123f47"/>
-<g fill="#fff6e6"><circle cx="40" cy="34" r="2.500"/><circle cx="96" cy="16" r="2"/><circle cx="196" cy="20" r="2.500"/><circle cx="336" cy="74" r="2"/><circle cx="244" cy="44" r="2"/></g>
-${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${k * 60}" y="${112 + (k % 2) * 4}" width="60" height="44" fill="${FAB[G.tint[k]][1]}" stroke="#3b2418" stroke-width="3"/>`).join('')}
-${[0, 1, 2].map(k => `<g transform="translate(${26 + k * 106} ${40 + (k % 2) * 6}) scale(.92)">${foxArt(G.coat + k, 'sleep')}</g>`).join('')}</svg>`;
-  const t = mmss(G.s);
-  $('winSay').textContent = `${levelOf(key) ? title(key) : G.name} finished in ${t}` + (G.h ? ` with ${G.h} hint${G.h > 1 ? 's' : ''}.` : ' without a single hint.') + (G.c === 3 ? ' All three hearts intact!' : ` ${G.c} heart${G.c > 1 ? 's' : ''} left.`) + (old && G.s >= old.s ? ` Your best is ${mmss(best.s)}.` : old ? ' A new best time!' : '');
+  fanfare();
+  const key = G.key, best = S.solved[key], lv = levelOf(key), record = old && G.s < old.s;
+  const shade = k => FAB[G.tint[k % 10]][1], line = x => 8 + 26 * (1 - ((x - 200) / 200) ** 2);   // bunting hangs along this curve
+  $('winArt').innerHTML = `<div class="rays"></div><svg class="bunt" viewBox="0 0 400 62" aria-hidden="true"><path d="M-10 8Q200 60 410 8" fill="none" stroke="#fff6e6" stroke-width="2.500"/>
+${[...Array(11).keys()].map(k => { const x = 16 + k * 37; return `<path class="flag" style="--i:${k}" d="M${x - 13} ${line(x - 13)}L${x + 13} ${line(x + 13)}L${x} ${line(x) + 27}Z" fill="${shade(k)}"/>`; }).join('')}</svg><svg viewBox="0 40 400 150" aria-hidden="true">
+${[[34, 84, 1], [366, 80, 1.1], [128, 74, .7], [270, 72, .8], [18, 128, .7], [384, 126, .7]].map(([x, y, z], i) => `<g transform="translate(${x} ${y}) scale(${z})"><path class="twinkle" style="--i:${i}" d="${STAR}" fill="#ffcf5a"/></g>`).join('')}
+${[...Array(9).keys()].map(k => `<path d="M${k * 50 - 25} ${166 - 9 * Math.sin(k * .39)}h50v60h-50Z" fill="${shade(k + 3)}" stroke="#3b2418" stroke-width="2.500"/>`).join('')}
+${[[0, 28, 66, '#45aa9f', '#fbeed3'], [2, 146, 50, '#e2474b', '#ffcf5a'], [3, 264, 66, '#a57ac6', '#f7a6bd']].map(([c, x, y, a, b], i) => `<g class="drop" style="--i:${i}"><g transform="translate(${x} ${y}) scale(1.08)" style="--d:${-i * .17}s">${foxArt(c, 'joy', hat(a, b))}</g></g>`).join('')}</svg>`;
+  $('winT').innerHTML = [...'All foxes found!'].map((ch, i) => ch === ' ' ? ' ' : `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+  $('winName').textContent = lv ? title(key) : key[0] === 'D' ? 'Daily quilt, ' + G.name : `Free play, ${TIER.includes(G.hard) ? G.hard + ' ' : ''}${G.p.n} × ${G.p.n}`;
+  $('stats').innerHTML = [[mmss(G.s), record ? 'New best!' : old ? 'Best ' + mmss(best.s) : 'Time'], [[0, 1, 2].map(k => HEART.replace('FILL', k < G.c ? '#e2474b' : '#cdb48c')).join(''), 'Hearts'], [G.h, G.h === 1 ? 'Hint' : 'Hints']].map(([a, b], i) => `<div style="--i:${i}"><b>${a}</b>${b}</div>`).join('');
   const nk = key[0] === 'F' ? null : nextKey();
-  if (levelOf(key) && !old && nk) $('winSay').textContent += levelOf(nk).c === levelOf(key).c ? ` Quilt ${levelOf(nk).i + 1} is unlocked!` : ` That completes all ${LEVELS[levelOf(key).c].length} quilts in this list!`;
-  $('next').textContent = nk ? 'Play ' + (levelOf(key)?.c === levelOf(nk).c ? 'quilt ' + (levelOf(nk).i + 1) : title(nk)) : 'Sew a new quilt';
+  $('winSay').textContent = lv && !old && nk ? levelOf(nk).c === lv.c ? `Quilt ${levelOf(nk).i + 1} is unlocked!` : `You finished all ${LEVELS[lv.c].length} quilts in this list!`
+    : G.c === 3 && !G.h ? 'Perfect: no hints and every heart.' : record ? 'Your fastest time yet.' : 'Sweet dreams, little foxes.';
+  $('next').textContent = nk ? 'Play ' + (lv?.c === levelOf(nk).c ? 'quilt ' + (levelOf(nk).i + 1) : title(nk)) : 'Sew a new quilt';
   $('next').onclick = () => { $('win').close(); go(nk || newFree()); };
-  tip = {text: 'Every fox has a patch!'}; feel('happy', 2400);
+  tip = {text: 'All foxes found!'}; feel('happy', 1400);
   const mine = G;
-  setTimeout(() => {
+  setTimeout(() => {               // the foxes dance on the board first, then the card pops up
     mine.party = false; if (G !== mine || !G.won) return;
     tip = {text: 'Everyone\'s asleep.', act: 'Next quilt', go: () => $('next').click()}; draw();
-    if (!$('win').open) $('win').showModal();
-  }, 2500);
+    if (!$('win').open) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('win').showModal(); $('win').scrollTop = 0; confetti(); }
+  }, 1300);
 }
-$('look').onclick = () => { $('win').close(); tip = {text: 'Everyone\'s asleep.', act: 'Next quilt', go: () => $('next').click()}; draw(); };
+$('look').onclick = () => $('win').close();
+$('winArt').onclick = () => { if (flakes.length < 260) { pop(innerWidth / 2, innerHeight * .4, 60, 0, 2); note(698, 0, .8); note(1047, .1, 1); } };
 
-$('loseArt').innerHTML = `<svg viewBox="0 0 360 132" aria-hidden="true">${[0, 2, 3].map((c, k) => `<g transform="translate(${32 + k * 104} ${22 + (k % 2) * -8})">${foxArt(c, 'up')}</g>`).join('')}</svg>`;
+// ---------- Confetti: patches, hearts, buttons, stars and ribbons ----------
+let flakes = [], flying = 0;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+function pop(x, y, count, aim, spread) {   // aim: sideways push, spread: how wide the burst opens
+  if (calm.matches) return;
+  const z = Math.max(.75, Math.min(1.35, innerWidth / 500));
+  for (let k = 0; k < count; k++) {
+    const a = -Math.PI / 2 + aim + (Math.random() - .5) * spread, v = (.45 + Math.random() * .75) * Math.min(1150, innerHeight * 1.35);
+    flakes.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 7, vr: (Math.random() - .5) * 9, f: Math.random() * 7, vf: 3 + Math.random() * 8, s: (5 + Math.random() * 5) * z, k: k % 6, c: FAB[Math.random() * 10 | 0][1], t: 0, sway: Math.random() * 7});
+  }
+  if (!flying) { flying = performance.now(); requestAnimationFrame(fly); }
+}
+const heartPath = new Path2D('M0 9C-8 3-10-1-10-4C-10-8-7-9.500-5-9.500C-2.500-9.500-.8-8 0-6C.8-8 2.500-9.500 5-9.500C7-9.500 10-8 10-4C10-1 8 3 0 9Z'), starPath = new Path2D(STAR);
+function fly(now) {
+  const cv = $('party'), dt = Math.min(.034, (now - flying) / 1000), q = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  if (!$('win').open || !flakes.length) { flakes = []; flying = 0; cv.width = cv.width; return; }
+  flying = now;
+  if (cv.width !== Math.round(W * q) || cv.height !== Math.round(H * q)) { cv.width = Math.round(W * q); cv.height = Math.round(H * q); }
+  const g = cv.getContext('2d'); g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, W, H);
+  flakes = flakes.filter(p => p.y < H + 30 && p.t < 6.5);
+  for (const p of flakes) {
+    p.t += dt; const drag = Math.exp(-1.5 * dt);
+    p.vx *= drag; p.vy = p.vy * drag + 620 * dt; if (p.vy > 170) p.vy = 170;      // flutter down slowly
+    p.x += (p.vx + Math.sin(p.t * 2.2 + p.sway) * 34) * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.f += p.vf * dt;
+    const flip = Math.cos(p.f), z = p.s / 10;
+    g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.scale(z * (Math.abs(flip) < .15 ? .15 : flip), z); g.fillStyle = p.c; g.globalAlpha = Math.min(1, (6.5 - p.t) * 1.2);
+    if (p.k < 2) { g.fillRect(-10, -10, 20, 20); g.strokeStyle = '#fff8'; g.lineWidth = 1.6; g.setLineDash([4, 3]); g.strokeRect(-7, -7, 14, 14); }
+    else if (p.k === 2) { g.fillStyle = '#e2474b'; g.fill(heartPath); }
+    else if (p.k === 3) { g.fillStyle = '#ffcf5a'; g.fill(starPath); }
+    else if (p.k === 4) { g.beginPath(); g.arc(0, 0, 9, 0, 7); g.fill(); g.fillStyle = '#3b241888'; for (const [a, b] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) { g.beginPath(); g.arc(a, b, 1.6, 0, 7); g.fill(); } }
+    else { g.strokeStyle = p.c; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-16, 0); g.bezierCurveTo(-8, -12, -4, 12, 4, 0); g.bezierCurveTo(8, -9, 12, 9, 17, 0); g.stroke(); }
+    g.restore();
+  }
+  requestAnimationFrame(fly);
+}
+function confetti() {
+  const W = innerWidth, H = innerHeight, still = () => $('win').open && !document.hidden;
+  pop(0, H, 70, .42, .7); pop(W, H, 70, -.42, .7);
+  setTimeout(() => still() && pop(W * .22, H * .3, 34, 0, 6.3), 700); setTimeout(() => still() && pop(W * .8, H * .24, 34, 0, 6.3), 1150);
+  setTimeout(() => still() && (pop(0, H, 40, .36, .6), pop(W, H, 40, -.36, .6)), 1900);
+}
+
+$('loseArt').innerHTML = `<svg viewBox="0 0 400 150" aria-hidden="true">${[...Array(9).keys()].map(k => `<path d="M${k * 50 - 25} ${126 - 9 * Math.sin(k * .39)}h50v60h-50Z" fill="${FAB[(k + 3) % 10][1]}" stroke="#3b2418" stroke-width="2.500"/>`).join('')}${[0, 2, 3].map((c, k) => `<g transform="translate(${36 + k * 114} ${24 - (k % 2) * 10}) scale(1)">${foxArt(c, 'up')}</g>`).join('')}</svg>`;
 $('retry').onclick = () => { $('lose').close(); relight(); };
 $('other').onclick = () => { $('lose').close(); $('menu').click(); };
 
@@ -3351,7 +3563,9 @@ $('rules').innerHTML = [
   [mini(3, '000111222', [0, 5], false, `<g transform="translate(100 100)">${buttonArt(2)}</g>`), 'A button shows how many foxes touch it. No fox sleeps on a button.'],
 ].map(([a, t]) => `<div class="rule">${a}<p>${t}</p></div>`).join('') + '<p>Difficulty is graded by the hardest thinking a quilt needs: Easy takes single steps, Hard makes patches share rows, Expert asks “what if?”</p><p style="margin-top:10px">Tap to cross a square out, tap again to clear it. Drag to cross out many. Double-tap to lay a fox.</p><p style="margin-top:10px">Every quilt has one answer and three hearts. A fox on a wrong square costs a heart. Lose all three and the quilt starts over.</p>';
 const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 7V5a3.500 3.500 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.500" y="7" width="11" height="8" rx="2" fill="currentColor"/></svg>';
+const badge = c => c ? `<svg class="won" viewBox="0 0 30 28" aria-hidden="true"><path d="M15 26C5 19 2 14 2 9C2 4 6 2 9 2C12 2 14 4 15 6C16 4 18 2 21 2C24 2 28 4 28 9C28 14 25 19 15 26Z" fill="#d42f3c" stroke="#fbeed6" stroke-width="2.500" stroke-linejoin="round"/><text x="15" y="17.500" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">${c}</text></svg>` : '';
 const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8.500 6.500 12.500 13.500 4" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const hearts = c => `${c} heart${c > 1 ? 's' : ''}`;
 function shelf() {                 // the chosen list: every quilt is finished, open or locked
   const {c, n, t, b} = listOf(chosen()), f = frontier(c), tab = (to, on, text) => `<button data-c="${to}" aria-pressed="${on}">${text}</button>`;
   $('pSize').innerHTML = [5, 6, 7, 8, 9, 10].map(k => tab(k + LETTER[t] + 'pb'[b], k === n, k)).join('');
@@ -3360,7 +3574,7 @@ function shelf() {                 // the chosen list: every quilt is finished, 
   $('why').textContent = f < 0 ? `All ${LEVELS[c].length} quilts here are finished. Replay any you like.` : `Finish quilt ${f + 1} to unlock the next one.`;
   $('levels').innerHTML = LEVELS[c].map((_, i) => {
     const l = c + (i + 1), st = S.solved[l] ? 'done' : i === f ? 'open' : 'lock';
-    return `<button data-k="${l}" class="${st} ${G.key === l ? 'here' : ''}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Quilt ${i + 1}, ${{done: 'finished', open: 'ready to play', lock: 'locked'}[st]}">${{done: TICK, open: '', lock: LOCK}[st]}${i + 1}</button>`;
+    return `<button data-k="${l}" class="${st} ${G.key === l ? 'here' : ''}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Quilt ${i + 1}, ${{done: 'finished' + (S.solved[l]?.c ? ` with ${hearts(S.solved[l].c)}` : ''), open: 'ready to play', lock: 'locked'}[st]}">${{done: TICK, open: '', lock: LOCK}[st]}${i + 1}${badge(S.solved[l]?.c)}</button>`;
   }).join('');
   $('freeSay').textContent = `A brand new random board, ${n} × ${n} and ${TIER[t]}, ${b || t === 3 && n > 7 ? 'with' : 'without'} buttons. Nothing is locked here.` + (!b && t === 3 && n > 7 ? ' Random Expert boards this big always have buttons.' : '');
 }
@@ -3370,12 +3584,13 @@ for (const id of ['pSize', 'tabs', 'pBtn']) $(id).onclick = e => {
 };
 function book() {
   const d = 'D' + today(), k = streak(), done = S.solved[d];
-  $('daily').innerHTML = svg(foxArt(0, done ? 'sleep' : 'joy')) + `<div><b>Today's quilt</b><span>${done ? 'Finished in ' + mmss(done.s) : `${DAY[new Date().getDay()][0]} × ${DAY[new Date().getDay()][0]}, new every day`}${k ? `. ${k} day${k > 1 ? 's' : ''} in a row` : ''}</span></div>`;
+  $('daily').innerHTML = svg(foxArt(0, done ? 'sleep' : 'joy')) + `<div><b>Today's quilt</b><span>${done ? 'Finished in ' + mmss(done.s) + (done.c ? ` with ${hearts(done.c)}` : '') : `${DAY[new Date().getDay()][0]} × ${DAY[new Date().getDay()][0]}, new every day`}${k ? `. ${k} day${k > 1 ? 's' : ''} in a row` : ''}</span></div>`;
   $('count').textContent = `${LISTS.reduce((a, c) => a + doneIn(c), 0).toLocaleString('en')} of ${TOTAL.toLocaleString('en')} finished`;
   shelf();
-  $('sets').innerHTML = [['auto', 'Shade squares a fox rules out'], ['clock', 'Show the timer'], ['sound', 'Sound']].map(([k, t]) => `<button class="row" role="switch" data-k="${k}" aria-checked="${!!S.set[k]}">${t}<span class="sw"></span></button>`).join('');
+  $('sets').innerHTML = [['music', 'Music'], ['sound', 'Sound effects'], ['auto', 'Shade squares a fox rules out'], ['clock', 'Show the timer']].map(([k, t]) => `<button class="row" role="switch" data-k="${k}" aria-checked="${!!S.set[k]}">${t}<span class="sw"></span></button>`).join('').replace('</button>', `</button><div class="row"><label for="vol">Music volume</label><input id="vol" type="range" min="5" max="100" value="${+S.set.vol || 50}"></div>`);
 }
-$('sets').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; S.set[k] = !S.set[k]; b.setAttribute('aria-checked', S.set[k]); save(); draw(); };
+$('sets').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; S.set[k] = !S.set[k]; b.setAttribute('aria-checked', S.set[k]); if (k === 'music') { radio(); tune(); } save(); draw(); };
+$('sets').oninput = e => { if (e.target.id === 'vol') { S.set.vol = +e.target.value; tune(); save(); } };
 $('menu').onclick = () => { book(); $('book').showModal(); $('book').scrollTop = 0; };
 document.querySelectorAll('.close').forEach(b => b.onclick = () => b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
@@ -3390,13 +3605,13 @@ $('levels').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (!locked(b.dataset.k)) return go(b.dataset.k);
   $('why').textContent = `Quilt ${levelOf(b.dataset.k).i + 1} is locked. Finish quilt ${frontier(chosen()) + 1} first.`;
-  b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); note(180, 0, .1, 'triangle');
+  b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); note(175, 0, .3);
 };
 $('daily').onclick = () => go('D' + today());
 $('free').onclick = () => go(newFree());
 document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.won && S.boards[G.key]) { S.boards[G.key].s = G.s; save(); clearTimeout(cloudTimer); push(); } });
 
-open(S.last); feel();
+open(S.last); feel(); radio();
 connect().catch(() => {});
 }
 </script><script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
