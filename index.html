@@ -3115,7 +3115,7 @@ function hatArt(c) {                // drawn on the fox's head: its crown is nea
 
 // ---------- Saved progress ----------
 const $ = id => document.getElementById(id);
-const S = {solved: {}, boards: {}, earn: {}, used: {}, last: '5Ep1', set: {sound: true, auto: true, clock: true, music: true, vol: 50, list: '5Ep', hat: ''}, at: 0};
+const S = {solved: {}, boards: {}, earn: {}, used: {}, last: '5Ep1', set: {sound: true, auto: true, clock: true, music: true, vol: 50, list: '5Ep', hat: '', run: 0, on: ''}, at: 0};
 const locked = k => { const l = levelOf(k); return !!l && !S.solved[k] && l.i !== frontier(l.c); };
 const frontier = c => LEVELS[c].findIndex((_, i) => !S.solved[c + (i + 1)]);   // the one open quilt of a list, -1 when all are done
 const doneIn = c => LEVELS[c].filter((_, i) => S.solved[c + (i + 1)]).length;
@@ -3124,45 +3124,71 @@ const absorb = d => {              // merge, so no device ever loses a finished 
   if (!d || typeof d !== 'object') return;
   for (const [o, v] of Object.entries(d.solved || {})) {
     const k = newKey(o); if (!k) continue; const was = S.solved[k], c = Math.max(Math.min(3, +v.c || 0), was?.c || 0);
-    S.solved[k] = !was || v.s < was.s ? {s: +v.s || 0, h: +v.h || 0, c} : {...was, c};
+    S.solved[k] = !was || v.s < was.s ? {s: +v.s || 0, h: +v.h || 0, c} : {...was, c}; if (v.p || was?.p) S.solved[k].p = 1;
     if (!c && (v.g || was?.g)) S.solved[k].g = 1; else delete S.solved[k].g;
   }
   for (const [k, v] of Object.entries(d.earn || {})) S.earn[k] = Math.max(S.earn[k] || 0, Math.min(3, +v || 0));
   for (const k of Object.keys(d.used || {})) S.used[k] = 1;
-  for (const [o, v] of Object.entries(d.boards || {})) { const k = newKey(o); if (!k) continue; if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, g: v.g === 1 ? 1 : 0, k: +v.k || 0, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})}; }
+  for (const [o, v] of Object.entries(d.boards || {})) { const k = newKey(o); if (!k) continue; if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, g: v.g === 1 ? 1 : 0, k: +v.k || 0, w: +v.w || 0, e: +v.e || 0, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})}; }
   if (d.at > S.at) { S.last = newKey(String(d.last || '')) || '5Ep1'; Object.assign(S.set, d.set); S.at = d.at; }
 };
 try { absorb(JSON.parse(localStorage.getItem('quilt-foxes'))); } catch {}
 // ---------- Gold hearts ----------
 // Every reward has its own name in S.earn and every spent heart one in S.used, so two devices can be merged
-// without paying twice. P3 = third set of five perfect quilts, D2026-12-24 = streak, X... = expert, L9Hb = whole list.
+// without paying twice. Q3 = third set of five perfect big quilts, R... = the quilt that completed an Expert run,
+// D2026-12-24 = a week of daily quilts, M2026-12-24 = a month of them, L9Hb = whole list. (P and X are from the first, easier rules.)
 const MOST = 5, HEARTD = 'M15 26C5 19 2 14 2 9C2 4 6 2 9 2C12 2 14 4 15 6C16 4 18 2 21 2C24 2 28 4 28 9C28 14 25 19 15 26Z';
 const goldHeart = (n, cls = '', off) => `<svg viewBox="0 0 30 28" class="${cls}" aria-hidden="true"><path d="${HEARTD}" fill="${off ? '#d9c49c' : '#ffc53a'}" stroke="${off ? '#a98d62' : '#7a4a08'}" stroke-width="2" stroke-linejoin="round"/>${off ? '' : '<path d="M6.500 10C6 7 7.500 5.500 9.500 5.500" fill="none" stroke="#fff6d8" stroke-width="2.200" stroke-linecap="round"/>'}${n === '' ? '' : `<text x="15" y="18.500" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="15" fill="#3b2418">${n}</text>`}</svg>`;
 const gold = () => Math.max(0, Math.min(MOST, Object.values(S.earn).reduce((a, n) => a + n, 0) - Object.keys(S.used).length));
-const perfects = () => Object.values(S.solved).filter(v => v.c === 3).length;     // each quilt counts once, at its best
+const BIG = 8, RUSH = 180, LISTPAY = [0, 1, 2, 3];      // smallest board that counts, seconds per run quilt, hearts per finished list by difficulty
+const perfects = () => Object.values(S.solved).filter(v => v.p).length;
+const isBig = () => G.p.n >= BIG && (G.hard === 'Hard' || G.hard === 'Expert');
+// an Expert run: three new big Expert quilts one after another, each under three minutes in total and without hints
+const inRun = () => G.hard === 'Expert' && G.p.n >= BIG && !S.solved[G.key];
+const endRun = () => { if (inRun()) S.set.run = 0; };
+function expertStart() {            // leaving a run quilt unfinished for another one ends the run too
+  if (!inRun()) return;
+  if (S.set.on && S.set.on !== G.key) S.set.run = 0;
+  S.set.on = G.key;
+}
+function lateRun() {
+  if (S.set.run && !tip?.act) { tip = {text: 'Three minutes are up, so your Expert run starts over. This quilt still counts for everything else.'}; }
+  S.set.run = 0; draw();
+}
 function grant(id, n, why, out) {
   if (id in S.earn) return;
   const got = Math.min(n, MOST - gold()); S.earn[id] = got; out.push({n, got, why});
 }
 function sets(out) {                // rewards that follow from what is finished
-  for (let k = 1; k <= perfects() / 5; k++) grant('P' + k, 1, 'five quilts with all three hearts', out);
-  for (const c of LISTS) if (frontier(c) < 0) { const n = out.length; grant('L' + c, 3, 'a whole list finished', out); if (out.length > n) { out.hat = c; S.set.hat = c; } }
+  for (let k = 1; k <= perfects() / 5; k++) grant('Q' + k, 1, 'five perfect big quilts', out);
+  for (const c of LISTS) if (frontier(c) < 0) { const n = out.length; grant('L' + c, LISTPAY[listOf(c).t], 'a whole list finished', out); if (out.length > n) { out.hat = c; S.set.hat = c; } }
 }
-function rewards(old) {             // called once for every finished quilt
-  const out = [], key = G.key;
+function rewards(old) {             // called once for every finished quilt, before anything is saved
+  const out = [], key = G.key, time = G.e + G.s;
+  if (!old && isBig() && !G.k && !G.w) S.solved[key].p = 1;        // first finish, no hint and no wrong square in any try
   sets(out);
-  if (key[0] === 'D' && !old) { const k = streak(); if (k % 7 === 3) grant(key, 1, `${k} days in a row`, out); else if (k && k % 7 === 0) grant(key, 2, `${k} days in a row`, out); }
-  if (G.hard === 'Expert' && !old && !G.k) grant('X' + key, 1, 'an Expert quilt without hints', out);   // hints of earlier tries count too
+  if (key[0] === 'D' && !old) { const k = streak(); if (k && k % 7 === 0) grant(key, 1, `${k} days in a row`, out); if (k && k % 30 === 0) grant('M' + key.slice(1), 3, 'a whole month of daily quilts', out); }
+  const racing = !old && G.hard === 'Expert' && G.p.n >= BIG;
+  if (racing) {
+    S.set.run = !G.k && time < RUSH && G.g !== 1 ? (S.set.run || 0) + 1 : 0; S.set.on = '';
+    if (S.set.run >= 3) { S.set.run = 0; grant('R' + key, 1, 'three Expert quilts in a row under 3 minutes', out); }
+  }
   if (out.hat) dress();
-  return {list: out, hat: out.hat, got: out.reduce((a, p) => a + p.got, 0)};
+  return {list: out, hat: out.hat, got: out.reduce((a, p) => a + p.got, 0), racing, first: !old};
 }
-function prizeLine({list: won, hat: c, got}) {
+function prizeLine({list: won, hat: c, got, racing, first}) {
+  const cap = c => `<svg class="capz" viewBox="0 -8 100 96" aria-hidden="true">${foxHead(0)}${hatArt(c)}</svg>`;
+  if (won.length && !won.some(p => p.n)) return `${cap(c)}<span>You won the ${hatName(c)}!</span>`;
   if (won.length) {
     const why = won.map(p => p.why), text = why.length > 1 ? why.slice(0, -1).join(', ') + ' and ' + why.at(-1) : why[0];
-    return (c ? `<svg class="capz" viewBox="0 -8 100 96" aria-hidden="true">${foxHead(0)}${hatArt(c)}</svg>` : goldHeart('')) + `<span>${got ? `+${got} gold heart${got > 1 ? 's' : ''}` : `You already hold ${MOST} gold hearts, the most you can save`}: ${text}.${c ? ` You also won the ${hatName(c)}!` : ''}</span>`;
+    return (c ? cap(c) : goldHeart('')) + `<span>${got ? `+${got} gold heart${got > 1 ? 's' : ''}` : `You already hold ${MOST} gold hearts, the most you can save`}: ${text}.${c ? ` You also won the ${hatName(c)}!` : ''}</span>`;
   }
-  const p = perfects() % 5;
-  return gold() >= MOST ? `${goldHeart(MOST)}<span>Your gold hearts are full.</span>` : `<span class="pips">${[0, 1, 2, 3, 4].map(k => HEART.replace('FILL', k < p ? '#e2474b' : '#ead6ae')).join('')}</span><span>${5 - p} more with all 3 hearts for a gold heart</span>`;
+  // otherwise show how far the reward that this quilt works toward has come
+  const p = perfects() % 5, lv = levelOf(G.key);
+  if (first && isBig()) return `<span class="pips">${[0, 1, 2, 3, 4].map(k => HEART.replace('FILL', k < p ? '#e2474b' : '#ead6ae')).join('')}</span><span>${p} of 5 perfect big quilts${racing ? `<br>Expert run: ${S.set.run} of 3` : ''}</span>`;
+  if (G.key[0] === 'D') return `<span>${streakLine(streak(), true)}</span>`;
+  if (lv && frontier(lv.c) >= 0) return `${cap(lv.c).replace('capz', '')}<span>${doneIn(lv.c)} of ${LEVELS[lv.c].length} toward the ${hatName(lv.c)}</span>`;
+  return '';
 }
 function showGold(gained) {
   const n = gold(), b = $('gold'); b.innerHTML = goldHeart(n, '', !n); b.className = n ? '' : 'none'; b.setAttribute('aria-label', `${n} gold heart${n === 1 ? '' : 's'} saved. How to earn more`);
@@ -3171,23 +3197,23 @@ function showGold(gained) {
 $('gold').onclick = () => { $('menu').click(); $('goldT').scrollIntoView(); };
 function welcome() {                // quilts finished before gold hearts existed are paid once
   const out = []; sets(out);
-  if (!('start' in S.earn)) { for (const [k, v] of Object.entries(S.solved)) if (levelOf(k)?.t === 3 && v.h === 0) grant('X' + k, 1, 'expert', out); S.earn.start = 0; }
+  if (!('start' in S.earn)) S.earn.start = 0;
   const got = out.reduce((a, p) => a + p.got, 0);
   if (out.length) { save(); if (out.hat) dress(); }
   showGold(got);
   if (got && G && !tip) { tip = {text: `You have earned ${got} gold heart${got > 1 ? 's' : ''} for quilts you already finished. They can save you when you run out.`}; draw(); }
 }
-const streakLine = (k, done) => { const d = k % 7, left = d < 3 ? 3 - d : 7 - d, prize = d < 3 ? 'a gold heart' : '2 gold hearts'; return (k ? `${k} day${k > 1 ? 's' : ''} in a row. ` : '') + (left === 1 && !done ? `Play today for ${prize}!` : `${left} ${k ? 'more ' : ''}days${k ? '' : ' in a row'} for ${prize}.`.replace('1 more days', '1 more day')); };
+const streakLine = (k, done) => { const left = 7 - k % 7; return (k ? `${k} day${k > 1 ? 's' : ''} in a row. ` : '') + (left === 1 && !done ? 'Play today for a gold heart!' : `${left} ${k ? 'more ' : ''}day${left > 1 ? 's' : ''}${k ? '' : ' in a row'} for a gold heart.`); };
 function treasure() {               // the Gold hearts and Fox hats parts of the Quilts page
   const n = gold(), p = perfects() % 5, k = streak(), near = LISTS.filter(c => frontier(c) >= 0).sort((a, b) => doneIn(b) - doneIn(a))[0], l = near && listOf(near), bar = x => `<div class="bar"><i style="width:${x}%"></i></div>`;
   $('goldN').textContent = `${n} of ${MOST} saved`;
-  $('goldBox').innerHTML = `<div class="jar">${[...Array(MOST).keys()].map(i => goldHeart('', '', i >= n)).join('')}</div><p>When you lose your last heart, you can use a gold one and carry on. One per try.</p>` + [
-    ['Finish 5 quilts with all 3 hearts', `${p} of 5`, 1, p * 20],
-    ['Play the daily quilt 3 days in a row', k % 7 < 3 ? `Day ${k % 7} of 3` : 'Done, on the way to 7', 1, Math.min(3, k % 7) / .03],
-    ['Keep the streak for 7 days', `Day ${k % 7} of 7`, 2, k % 7 / .07],
-    ['Finish an Expert quilt without hints', 'Every new one counts', 1],
-    ['Finish a whole list, and win its hat', l ? `Closest: ${TIER[l.t]} ${l.n} × ${l.n}${l.b ? ' with buttons' : ''}, ${doneIn(near)} of ${LEVELS[near].length}` : 'All lists finished', 3, l && 100 * doneIn(near) / LEVELS[near].length],
-  ].map(([t, s, g, x]) => `<div class="earn"><div>${t}<br><small>${s}</small>${x === undefined ? '' : bar(x)}</div><b>+${g} ${goldHeart('')}</b></div>`).join('');
+  $('goldBox').innerHTML = `<div class="jar">${[...Array(MOST).keys()].map(i => goldHeart('', '', i >= n)).join('')}</div><p>When you lose your last heart, you can use a gold one and carry on. One per try. Only new quilts count toward earning them.</p>` + [
+    ['Finish 5 perfect big quilts', `Hard or Expert, ${BIG} × ${BIG} or larger, no hints and no mistakes. ${p} of 5`, 1, p * 20],
+    ['Finish 3 Expert quilts in a row, each under 3 minutes', `${BIG} × ${BIG} or larger, no hints. ${S.set.run || 0} of 3`, 1, (S.set.run || 0) / .03],
+    ['Play the daily quilt 7 days in a row', `Day ${k % 7} of 7`, 1, k % 7 / .07],
+    ['Play it for 30 days in a row', `Day ${k % 30} of 30`, 3, k % 30 / .3],
+    ['Finish a whole list, and win its hat', 'Medium 1, Hard 2, Expert 3. Easy lists give the hat only. ' + (l ? `Closest: ${TIER[l.t]} ${l.n} × ${l.n}${l.b ? ' with buttons' : ''}, ${doneIn(near)} of ${LEVELS[near].length}` : 'All lists finished'), 3, l && 100 * doneIn(near) / LEVELS[near].length],
+  ].map(([t, s, g, x]) => `<div class="earn"><div>${t}<br><small>${s}</small>${x === undefined ? '' : bar(x)}</div><b>${t.includes('list') ? 'up to ' : ''}+${g} ${goldHeart('')}</b></div>`).join('');
   const mine = LISTS.filter(c => 'L' + c in S.earn), on = wearing();
   $('hatN').textContent = `${mine.length} of ${LISTS.length}`;
   $('hats').innerHTML = mine.length ? ['', ...mine].map(c => `<button data-c="${c}" aria-pressed="${c === on}" aria-label="${c ? hatName(c) : 'No hat'}"><svg viewBox="0 0 100 90" aria-hidden="true">${foxHead(0)}${c ? hatArt(c) : ''}</svg></button>`).join('') : '<p>Every list has its own hat. Finish all 50 quilts of a list and the fox on the headboard can wear it.</p>';
@@ -3261,7 +3287,7 @@ function open(key) {
   let q = puzzle(key); if (!q?.p) { key = '5Ep1'; q = puzzle(key); }
   const {p, name} = q, size = p.n * p.n, b = S.boards[key];
   const m = b && b.m.length === size && /^[.xfw]+$/.test(b.m) ? b : null;
-  G = {key, p, name, m: m ? [...m.m].map((v, i) => v === 'f' && !p.sol.includes(i) ? '.' : v) : Array(size).fill('.'), s: m?.s || 0, h: m?.h || 0, c: m ? m.c > 0 ? m.c : m.g ? 0 : 3 : 3, g: m && !(m.c > 0) && m.g ? 1 : 0, k: m?.k || 0, past: [], won: false};
+  G = {key, p, name, m: m ? [...m.m].map((v, i) => v === 'f' && !p.sol.includes(i) ? '.' : v) : Array(size).fill('.'), s: m?.s || 0, h: m?.h || 0, c: m ? m.c > 0 ? m.c : m.g ? 0 : 3 : 3, g: m && !(m.c > 0) && m.g ? 1 : 0, k: m?.k || 0, w: m?.w || 0, e: m?.e || 0, past: [], won: false};
   const rnd = rngFrom('dye' + key);
   G.hard = TIER[tierOf(rate(p) || {top: 5})];
   G.tint = shuffled([...FAB.keys()], rnd); G.coat = rnd() * 4 | 0;
@@ -3315,6 +3341,7 @@ function idle() {
   if (G.g === 1) return 'Playing on a gold heart. Be sure before you lay a fox.';
   if (G.c === 1) return 'Last heart. Be sure before you lay a fox.';
   if (f) return `${n - f} more fox${n - f > 1 ? 'es' : ''} to settle.`;
+  if (!f && inRun() && S.set.run && !G.k && G.e + G.s < RUSH) return `Expert run, ${S.set.run} of 3 done. Finish this one under 3 minutes with no hints.`;
   if (G.m.includes('x')) return 'Sure about a square? Double-tap it to lay a fox.';
   if (Object.keys(G.p.clue).length) return 'A button counts the foxes touching it, corners included. No fox sleeps on a button.';
   return 'One fox in every row, column and color, never touching. Tap to cross out, double-tap for a fox.';
@@ -3333,7 +3360,7 @@ function clock() {
     $('wax').setAttribute('aria-label', G.g === 1 ? 'Playing on a gold heart' : `${G.c} of 3 hearts left`); G.shown = G.c + '|' + G.g;
   }
 }
-setInterval(() => { if (G && !G.won && moved && !document.hidden && !document.querySelector('dialog[open]')) { G.s++; clock(); } }, 1000);
+setInterval(() => { if (G && !G.won && (moved || inRun()) && !document.hidden && !document.querySelector('dialog[open]')) { G.s++; clock(); if (inRun() && G.e + G.s === RUSH) lateRun(); } }, 1000);
 
 function change(edits) {            // edits: [[cell, value]]
   edits = edits.filter(([i, v]) => !(i in G.p.clue) && !'fw'.includes(G.m[i]) && G.m[i] !== v);
@@ -3343,15 +3370,16 @@ function change(edits) {            // edits: [[cell, value]]
   edits.forEach(([i, v]) => G.m[i] = v);
   settle(); return true;
 }
-const keep = (over = {}) => S.boards[G.key] = {m: G.m.join(''), s: G.s, h: G.h, c: G.c, g: G.g === 1 ? 1 : 0, k: G.k, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {}), ...over};
+const keep = (over = {}) => S.boards[G.key] = {m: G.m.join(''), s: G.s, h: G.h, c: G.c, g: G.g === 1 ? 1 : 0, k: G.k, w: G.w, e: G.e, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {}), ...over};
 function settle() {
+  expertStart();
   moved = true; tip = null;
   const done = foxes().length === G.p.n;
   if (done) {
     G.won = G.party = true; delete S.boards[G.key];
     const old = S.solved[G.key], best = !old || G.s < old.s;
     const c = Math.max(G.c, old?.c || 0);
-    S.solved[G.key] = {s: best ? G.s : old.s, h: best ? G.h : old.h, c, ...(!c && (G.g || old?.g) ? {g: 1} : {})};
+    S.solved[G.key] = {s: best ? G.s : old.s, h: best ? G.h : old.h, c, ...(!c && (G.g || old?.g) ? {g: 1} : {}), ...(old?.p ? {p: 1} : {})};
     celebrate(old);
   } else keep();
   save(); draw();
@@ -3498,18 +3526,18 @@ function tap(i, step) {            // tap: cross on or off. Double-tap: lay a fo
 function lay(i) {
   if (G.p.sol.includes(i)) { change([[i, 'f']]); note(523, 0, .9); note(698, .09, 1.1); note(880, .18, 1.3); if (!G.won) feel('happy', 700); return; }
   // wrong square: the fox startles and leaves, one heart breaks, the square stays marked
-  const g = G; if (G.c) G.c--; else G.g = 2;
+  const g = G; G.w++; expertStart(); if (G.c) G.c--; else G.g = 2;
   G.m[i] = 'w'; G.oops = i; moved = true; feel('oops');
   note(220, 0, .5, 1.2); note(175, .16, .8, 1.2);
   tip = {text: G.c ? `Wrong square. ${G.c} heart${G.c > 1 ? 's' : ''} left.` : 'That was the last heart.'};
   if (G.c) keep();
-  else { G.won = G.lost = true; keep({m: '.'.repeat(G.m.length), s: 0, h: 0, c: 3, g: 0}); }
+  else { G.won = G.lost = true; endRun(); keep({m: '.'.repeat(G.m.length), s: 0, h: 0, c: 3, g: 0, e: G.e + G.s}); }
   save(); draw();
   setTimeout(() => { if (g.oops === i) g.oops = -1; if (G === g) draw(); }, 1250);
   if (!G.c) setTimeout(() => { if (G !== g || !g.lost) return; tip = canSave() ? {text: 'Out of hearts.', act: 'What now?', go: outOfHearts} : {text: 'Out of hearts.', act: 'Try again', go: relight}; draw(); outOfHearts(); }, 1700);
 }
 function relight() {               // same quilt from the beginning, three hearts
-  G.m.fill('.'); G.past = []; G.won = G.lost = G.party = false; G.oops = -1; G.s = G.h = G.g = 0; G.c = 3; settle();
+  G.m.fill('.'); G.past = []; G.won = G.lost = G.party = false; G.oops = -1; G.e += G.s; G.s = G.h = G.g = 0; G.c = 3; settle();
 }
 const cellAt = e => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#grid button'); return b ? +b.dataset.i : -1; };
 $('grid').addEventListener('pointerdown', e => {
@@ -3565,7 +3593,7 @@ function findHint() {
   const aim = q.put || q.cut;
   return {text, show: q.show, aim, act: q.put ? (aim.length > 1 ? 'Lay them' : 'Lay fox') : 'Cross out', edits: aim.map(i => [i, q.put ? 'f' : 'x'])};
 }
-$('hint').onclick = () => { if (G.won || tip?.act) return; tip = findHint(); if (tip) { G.h++; G.k++; moved = true; note(698, 0, .8); note(784, .1, .8); feel('think', 4000); } draw(); };
+$('hint').onclick = () => { if (G.won || tip?.act) return; tip = findHint(); if (tip) { G.h++; G.k++; endRun(); moved = true; note(698, 0, .8); note(784, .1, .8); feel('think', 4000); } draw(); };
 $('act').onclick = () => { const t = tip; if (!t) return; if (t.edits) { const fox = t.edits[0][1] === 'f'; change(t.edits); if (!G.won) note(fox ? 523 : 349, 0, .6); } else if (t.go) t.go(); };
 $('undo').onclick = () => {
   if (G.won) return;
@@ -3707,7 +3735,7 @@ function shelf() {                 // the chosen list: every quilt is finished, 
   $('pBtn').innerHTML = ['No buttons', 'With buttons'].map((name, k) => tab(n + LETTER[t] + 'pb'[k], k === b, name)).join('');
   $('why').textContent = f < 0 ? `All ${LEVELS[c].length} quilts here are finished. Replay any you like.` : `Finish quilt ${f + 1} to unlock the next one.`;
   const d = doneIn(c), all = LEVELS[c].length;
-  $('goal').innerHTML = `<svg viewBox="0 -8 100 96" aria-hidden="true">${foxHead(0)}${hatArt(c)}</svg><div>${d < all ? `Finish all ${all} to win 3 gold hearts and this ${hatName(c)}.` : `List finished! The ${hatName(c)} is yours.`}<div class="bar"><i style="width:${100 * d / all}%"></i></div></div>`;
+  $('goal').innerHTML = `<svg viewBox="0 -8 100 96" aria-hidden="true">${foxHead(0)}${hatArt(c)}</svg><div>${d < all ? `Finish all ${all} to win ${LISTPAY[t] ? `${LISTPAY[t]} gold heart${LISTPAY[t] > 1 ? 's' : ''} and ` : ''}this ${hatName(c)}.` : `List finished! The ${hatName(c)} is yours.`}<div class="bar"><i style="width:${100 * d / all}%"></i></div></div>`;
   $('levels').innerHTML = LEVELS[c].map((_, i) => {
     const l = c + (i + 1), st = S.solved[l] ? 'done' : i === f ? 'open' : 'lock';
     return `<button data-k="${l}" class="${st} ${G.key === l ? 'here' : ''}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Quilt ${i + 1}, ${{done: 'finished' + (S.solved[l]?.c ? ` with ${hearts(S.solved[l].c)}` : S.solved[l]?.g ? ' with a gold heart' : ''), open: 'ready to play', lock: 'locked'}[st]}">${{done: TICK, open: '', lock: LOCK}[st]}${i + 1}${badge(S.solved[l]?.c, S.solved[l]?.g)}</button>`;
@@ -3745,7 +3773,7 @@ $('levels').onclick = e => {
 };
 $('daily').onclick = () => go('D' + today());
 $('free').onclick = () => go(newFree());
-document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.won && S.boards[G.key]) { S.boards[G.key].s = G.s; save(); clearTimeout(cloudTimer); push(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.won && (S.boards[G.key] || inRun())) { keep(); save(); clearTimeout(cloudTimer); push(); } });
 
 open(S.last); feel(); radio(); dress(); welcome();
 connect().catch(() => {});
