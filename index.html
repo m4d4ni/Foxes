@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Quilt Foxes</title>
-<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 80 quilts up to 10 by 10, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
+<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 200 quilts up to 10 by 10 in four difficulties, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="A cosy logic puzzle: settle one sleepy fox in every row, column and patch of the quilt.">
@@ -30,10 +30,11 @@ p{margin:0}
 
 <style>
 #app{height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top,0px)) 14px max(12px,env(safe-area-inset-bottom,0px))}
-#bed{flex:none;position:relative;height:clamp(164px,25vh,206px);margin-bottom:-12px}
-#bed>svg{position:absolute;inset:auto 0 0;width:100%;height:calc(100% - 64px);overflow:visible}
-#bed>.paws{pointer-events:none}
-#mate{position:absolute;left:50%;top:1px;width:96px;height:96px;margin-left:-48px}
+#bed{--up:64px;--mate:96px;container-type:inline-size;flex:none;position:relative;height:clamp(164px,25vh,206px);margin-bottom:-12px}
+#bed>svg{position:absolute;inset:auto 0 0;width:100%;height:calc(100% - var(--up));overflow:visible}
+#bed>.paws{pointer-events:none;inset:calc(var(--up) + (100% - var(--up))*.023 - var(--mate)*.09) auto auto 50%;width:calc(var(--mate)*.74);height:calc(var(--mate)*.27);margin-left:calc(var(--mate)*-.37)}
+#mate.duck~.paws{animation:letgo 1s}@keyframes letgo{25%,60%{transform:translateY(-4px) scale(.7);opacity:0}}
+#mate{position:absolute;left:50%;top:1px;width:var(--mate);height:var(--mate);margin-left:calc(var(--mate)/-2)}
 #mate svg{width:100%;height:100%;display:block;overflow:visible}
 #mate .pu{transform:translate(var(--lx,0),var(--ly,0));transition:transform .25s}
 #mate .fx{transform-origin:50px 100px;animation:sway 5s ease-in-out infinite}
@@ -44,16 +45,17 @@ p{margin:0}
 #mate.oops .fx{animation:shiver .3s linear 3}#mate.oops .earL{transform:rotate(-26deg)}#mate.oops .earR{animation:none;transform:rotate(26deg)}
 #mate.think .fx{animation:none;transform:rotate(-11deg);transition:transform .3s}
 #mate.doze .eo,#mate.doze .mo{opacity:0}#mate.doze .ec{opacity:1}#mate.doze .fx{animation:droop 4s ease-in-out infinite}
-@keyframes droop{0%,100%{transform:translateY(9px)}50%{transform:translateY(13px) rotate(3deg)}}
+@keyframes droop{0%,100%{transform:translateY(2px)}50%{transform:translateY(5px) rotate(3deg)}}
 #mate.duck .fx{animation:duck 1s}@keyframes duck{30%,55%{transform:translateY(60px)}}
-.pil{position:absolute;bottom:calc((100% - 64px)*.18);height:calc((100% - 64px)*.44);width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--thread);text-align:center}
+.pil{position:absolute;bottom:calc((100% - var(--up))*.18);height:calc((100% - var(--up))*.44);width:46%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--thread);text-align:center}
 .pil{left:3%}.pil~.pil{left:auto;right:3%}
 .pil h1{font-size:clamp(20px,6vw,28px);color:#b8431a}
 #lvl{font-size:clamp(17px,5vw,22px)}#sub,#tally{font-size:14px;font-weight:600;color:#75503c;font-variant-numeric:tabular-nums}
-#wax{position:absolute;right:9%;bottom:calc((100% - 64px)*.835);display:flex;gap:3px;transform:rotate(3deg)}#wax svg{height:27px;width:29px;overflow:visible}
+#wax{position:absolute;inset:0;pointer-events:none}#wax svg{--w:min(29px,7.2cqw);position:absolute;width:var(--w);height:calc(var(--w)*.93);margin-left:calc(var(--w)/-2);overflow:visible}
+#wax svg:nth-child(1){left:73.5%;bottom:calc((100% - var(--up))*.873 - 2px)}#wax svg:nth-child(2){left:82%;bottom:calc((100% - var(--up))*.848 - 2px)}#wax svg:nth-child(3){left:90.5%;bottom:calc((100% - var(--up))*.823 - 2px)}
 #wax .gone{animation:crack .9s ease-out}@keyframes crack{0%{transform:scale(1.7)}25%{transform:scale(1.7) rotate(-14deg)}45%{transform:scale(1.6) rotate(14deg)}100%{transform:none}}#wax svg.last{animation:beat .8s ease-in-out infinite}@keyframes beat{40%{transform:scale(1.16)}}
 #stage.sewing{pointer-events:none}#stage.sewing #grid,#stage.sewing #fabric{opacity:.35;transition:opacity .2s}
-@media(max-height:620px){#bed{height:134px}#bed>svg{height:calc(100% - 48px)}#mate{width:78px;height:78px;margin-left:-39px}#wax{bottom:calc((100% - 48px)*.83)}#wax svg{height:21px;width:23px}.pil{bottom:calc((100% - 48px)*.18);height:calc((100% - 48px)*.44)}.pil h1,#lvl{font-size:18px}#sub,#tally{font-size:13px}}
+@media(max-height:620px){#bed{--up:48px;--mate:78px;height:134px}#wax svg{--w:min(23px,7.2cqw)}.pil h1,#lvl{font-size:18px}#sub,#tally{font-size:13px}}
 </style>
 <div id="app">
 <header id="bed">
@@ -67,7 +69,7 @@ p{margin:0}
 <path d="M212 112Q200 82 212 52Q300 40 380 52Q392 82 382 112Q300 122 212 112Z" fill="#d9bf98"/>
 <path d="M210 106Q202 80 212 50Q300 40 380 50Q390 80 382 106Q300 116 210 106Z" fill="#fbeed6"/>
 </svg>
-<svg class="paws" id="paws" viewBox="0 0 400 130" aria-hidden="true"></svg><div id="wax" role="img"></div>
+<svg class="paws" id="paws" viewBox="-37 -13.500 74 27" aria-hidden="true"></svg><div id="wax" role="img"></div>
 <div class="pil"><h1>Quilt Foxes</h1><div id="tally"></div></div>
 <div class="pil"><div id="lvl" class="disp"></div><div id="sub"></div></div>
 </header>
@@ -162,9 +164,15 @@ dialog[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(
 .today svg{width:62px;height:62px;flex:none}.today b{display:block;font:800 20px Grandstander,sans-serif}.today span{font-weight:400;color:var(--soft)}
 .in h3{font-size:21px;margin:24px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
 .in h3 small{font:600 14px Figtree,sans-serif;color:#75503c}
-#levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-#levels button{aspect-ratio:1;border-radius:12px;font:800 18px Grandstander,sans-serif;background:#f1dcb6;border:2px dashed #cfae7c;padding-top:3px}
-#levels .done{background:var(--fox);border-color:#ffd9c7;color:#3b1505}
+#tabs button{padding:7px 2px;font-size:15px;line-height:1.15}#tabs small{display:block;font-size:13px;font-weight:400;opacity:.8}
+#why{font-size:15px;color:#75503c;margin:10px 0}
+#levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#levels button{min-height:54px;border-radius:12px;font:800 19px/1 Grandstander,sans-serif;background:#f1dcb6;color:#8a6a4c;display:flex;align-items:center;justify-content:center;gap:5px}
+#levels svg{width:16px;height:16px;flex:none}
+#levels .done{background:var(--fox);color:#3b1505}
+#levels .open{background:var(--sun);color:var(--thread);box-shadow:0 4px 0 #c78f22;font-size:22px}
+#levels .lock{background:#efdfc3;color:#806549;font-size:16px}
+#levels .no{animation:no .35s}@keyframes no{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 #levels .here{outline:3px solid var(--thread);outline-offset:2px}
 .pick{display:flex;gap:6px;margin-bottom:8px}
 .pick button{flex:1;min-height:46px;border-radius:12px;background:#f1dcb6}
@@ -185,7 +193,7 @@ claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:
 <dialog id="book" aria-labelledby="bookT"><div class="in">
 <div class="top"><h2 id="bookT">Quilts</h2><button class="close" aria-label="Close">✕</button></div>
 <button id="daily" class="today"></button>
-<h3>The collection <small id="count"></small></h3><div id="levels"></div>
+<h3>The collection <small id="count"></small></h3><div class="pick" id="tabs" role="group" aria-label="Difficulty"></div><p id="why" aria-live="polite"></p><div id="levels"></div>
 <h3>Free play <small>board size, difficulty, clues</small></h3>
 <div class="pick" id="pSize" role="group" aria-label="Size"></div>
 <div class="pick" id="pHard" role="group" aria-label="Difficulty"></div>
@@ -412,87 +420,210 @@ function make(seed, n, buttons, tier) {
 <script>
 {
 
-// ---------- Levels: size | patch letter per cell | button cell:count ----------
-const LEVELS = ["4|cccccbdabbddbbdd|",
+// ---------- Levels, each packed as: size | patch letter per cell | button cell:count ----------
+// One ladder per difficulty: Easy, Medium, Hard, Expert. Keys are E1, M1, H1, X1 and so on.
+const LEVELS = [["4|cccccbdabbddbbdd|",
+"4|dbbcdbbcddbcdacc|",
+"4|bbccbbaabaaabddd|",
 "5|aaaeeaaaeeabbeedddcedddde|",
+"5|bbaccbddecbddecbdcccdddcc|",
+"5|dddddddbcdeecccaacccaaaac|",
+"5|dddcedddcedaeeedbbeedbbbb|",
 "5|ceebbcccbbabbbbaaabbaaaad|",
+"5|ccbeecaaeeddaaeddaaeddaaa|",
+"5|bbbbabeddaceddaeedddeeeee|",
 "5|dddddddddcdebbbaebbbaaabb|",
 "5|eeddcaaddcabbccabcccbbbcc|",
-"6|eeeeeebeeeeecaaeddccadddccfdfdccfffd|19:2,23:1",
+"5|bbbbbbbbaabcaadcccadeeeee|",
+"5|aabbeaaabecbbbbdddbbddddd|",
+"5|aadeeadddbaabbbcabbbcccbb|",
+"5|aaabbaaaeeaaaeceeeecddecc|",
+"5|baaaabaceabbcecbbcccbbbdd|",
+"6|bbdeeebbddeeddddedfcfdddffffffaaafff|12:2,21:2",
+"6|eeeeeeaaaaeeaadbeeaddddddddddfcccccf|",
+"6|aaccccaaccbcaafcbbadffbbffffebffffee|9:1,25:2",
+"6|ffffffffaffbffaaabcaaaaecceeeeccdeee|",
+"6|bbfcccbffffdbffffdeefdddeeedadedddad|12:1,26:1",
 "6|aaaaafaaadafabaddfedddddeddccceeddcc|",
+"6|cccaddcccaddcaaaadcaaffbcceefbceeeeb|",
+"6|eeeeeebeeeeecaaeddccadddccfdfdccfffd|19:2,23:1",
 "6|acceeeccceeecceeeecbbbbeffbbddffbbdd|",
-"6|bbbbbbbaabbdeeaaddfeccddfccccdfffccc|3:2,31:1",
+"6|aaffffafffffbbbfbfccbbbdccbbbbcccbee|",
+"6|caaabbcaaebbcaaeebcccdeeccddeefcddee|",
+"6|caafffcfffffcefffdceedddccddbdccdddd|",
+"6|ffaaddaaaabdaaabbbeeaabbeeeeeeeeeccc|18:1,20:2",
+"6|ccaffdcaaffdccbbbdccbbbbeeeebbeeeeeb|",
+"6|eeeeeeeeaacceeeacfddaaffddaaffddabff|",
+"6|eeebbbeeffbcdeebbcdcccccdaaaccaaaaac|",
+"6|aaaaaaaaaeedfaeeedbbbeeebbeeccbbbecc|",
+"6|ebbbbdeebbbdebbdddccbbadccbfffccffff|2:1,27:2",
+"7|gggfffaggfffffgefffffgeeeeffgddbeccgddbbbbdddbbbb|5:2,32:1",
+"7|ccccceecccceeebbccceabeeeeeeffddddedffdddedddddgg|",
+"7|bbeccaaeeecccaeeccccfeeeecffeeedddfeegddffeddddff|19:1,30:2",
+"7|cccccddccccffdaccccgdaaaegggaaeegggaaaggggaaabggg|7:1,23:2",
+"7|ddccccgdffcgcgffffgggfffggggefffgggeeffagbeffbbbb|",
+"7|eeeeeaaeeaaaageeeaaabcaaaabbccddaafcfffaffcffffff|",
+"7|aacddddaacdddbaadddggaaaaddgaeffffgfeeefggffffffg|",
+"7|bdaaeeebddaeeeddaaeeeddaaaeedddaaegddfffeeccfffee|",
+"7|bbbbgggbbbbbbgfffbbbgfffebbgffeecbcaaeccccaaeddcc|",
+"7|cccccaaccccgggcggggggfdgdgdeddddddedddddbbdddbbbb|11:2,23:1",
+"7|gbbbcaagbbgceagbggceagbggceegggcceefgccdddccccddd|",
+"7|gggggggbbgbbaabbbbfadbbbaaadeeeaaaaeeeaacceeeeaaa|",
+"7|eeeedddceceeedccceeedccaaebbcggabbbcggggbbggggggf|",
+"7|ddgeeebddeebbbddeeeebfffeebbffffeebfcfaaaafcaaaaa|40:1,42:1",
+"8|hggggggghhccgggehhhccdgefccccdeeaaacceeeaaaaeeeeaaeeeeebaaeeeebb|"],["6|bbbbbbbaabbdeeaaddfeccddfccccdfffccc|3:2,31:1",
+"6|feeeeefffeeeccfebbaaaeebaaaebbaaaadd|",
+"6|aeeeeeaafeceaafcccafffccdbbffcdbbccc|",
+"6|bbbeeebccceebbaaaebbafaebbaffebddfff|9:2,34:1",
+"6|ffbbbbffbbbbfccbbbeecccbeeccaaedddda|",
+"6|ddddeedddceecccccecbcccfabccffabffff|",
+"6|aaacccaaaeccaaaecbdeaebbdeeeeedeeeff|",
+"6|eebbbdfeeebdffeeddfffeeeccceaecaaaaa|11:2,21:1",
+"6|bbbcccccccffddcccfedefffeeeeaaeeeeee|3:1,23:2",
+"6|bbbaaabbbfaabfffffeccfffedcdffdddddf|7:1,9:1",
 "6|ffeeeaffeeeafeeebbffbebbcbbbbbcdddbb|",
 "6|bbffffebffffebaafceeeadceaaadceeeaac|",
-"6|bbbcccccccffddcccfedefffeeeeaaeeeeee|3:1,23:2",
-"7|ccdffffdcdfbbedddfbbedddbbdedaddddedadeeeeggggggg|",
-"7|eeeggddeaagggdaaagdddaaaadcdaafadcdaaffffbfffffbb|",
+"7|ccccdggccccddgccdddddcddddefcbaddefbbaaaefbaaaeef|",
+"7|aaaaaaagaaaaafggggaffcggaaffcddabbfdddbbbfdeeefff|41:1,43:1",
+"7|eaddddfeadddffeeeffffcefffffccfggfbcggggfbggggggg|",
+"7|gggddfbgggddfbggccdffgggcddfegggdddeaaddadeeaaaad|",
 "7|ddddgggddddgggddbdeggfdbdeacfabaeacfaaaaacaaaaaac|1:1,26:2,36:1",
-"7|bdaaeeebddaeeeddaaeeeddaaaeedddaaegddfffeeccfffee|",
+"7|ccdffffdcdfbbedddfbbedddbbdedaddddedadeeeeggggggg|",
+"7|eeeeaaaeddeffaedddfaaedcgfagcccggggcbcggggcbcgggg|",
+"7|eeeggddeaagggdaaagdddaaaadcdaafadcdaaffffbfffffbb|",
 "7|aaacccdaaffccdaaaffddbbffeddeeeeeddeeegeddeeegddd|",
+"7|aaaaaeeccaaaggccbbaggdcbbaagdbbbbbfbbbbfffbbfffff|",
 "7|eeeagggeaaaggdeafaaddeefaadceeeeecceebbbbcebbbbbc|22:2,44:1,48:1",
-"7|bbbceeebccceeeddddeegddddgggaddafffaadaaafaaaaaff|",
-"7|cccccffccccfffbcfffefbbfffefbbdaaeebbdaeegaaaaggg|",
+"7|aaffeccaaffeccaaaaeeeaaaaeeegaaeeebgagddebgggeeee|16:2,26:2",
+"7|cccccccaccffcbaaaafbbaaaefbbaaeefebgddeeeegggeeee|",
+"7|ecddbaaecddbdaeeedddaeeedddaggedddaggggdffggggdff|14:1,19:2",
+"7|cccceeeccccceegddccfegdbcfffggbafffggbaaffgbbbbff|22:1,43:2",
 "7|geebbbbggeebbbggaaabbggaffffaaaaacfaaadacfaaaddcf|5:1,24:2,38:2",
-"7|eeeeeeaeeeeeeafeecaaafebccaaffbcdadffggdddffgggdd|",
-"7|ffffdddfbdddcdbbbcccceebcgcceeggggceaagggcegggggg|",
-"7|dddddggbbbbdddbbbbbbdfbfbaaffffffffeeeffcfecccccc|4:1,20:1,43:1",
-"8|adddhhhhaaadhhhhaaaaahhhaaccffhhaacceeehaacgeeehaaageeehaaagbbeh|",
-"8|hggggggghhccgggehhhccdgefccccdeeaaacceeeaaaaeeeeaaeeeeebaaeeeebb|",
+"8|ccddeeeecccgeeeecfgggeeecfffggaafffffgggfffgggggfffggggbfffhhhgb|40:1,43:1,62:1",
+"8|aaaaaaaaafaaaccaafahhhdaffffhhdafffeeedefeeeeeeeffbbegegbbbbeggg|11:2,33:1,57:1",
+"8|eeeeeeeeheeddeeeheebddgeeebbgggfceabbagfccaabaffcaaaaafaaaaaaaaa|",
+"8|fffcccccffffffeeffffeeeebffeeeddbfeeeedhbfeehhhhbfehhahhffgghaah|",
 "8|ddggggggddgcggggbdgcggggbdgggggabbgbbffabbbbbefabbhhbeeebbbbbbee|1:1,41:1,44:1",
+"8|adddhhhhaaadhhhhaaaaahhhaaccffhhaacceeehaacgeeehaaageeehaaagbbeh|",
+"8|bbbbbfffbbbhffffeebhffaaeehhhfhheehhhhhhgchhhdhhgcddddhhcccdddhh|",
 "8|cecccccaceccccdacccddcdaccgfddddccgfddddcgggdhhhchhhhhhbchhhhhbb|",
+"8|hhbbaaggebbbaaageebccaggebbccaaaecccccadececaaadeeeefaaaeeeefaaa|",
+"8|aggddbbbagddcbbbggggccbhggggccbhggggccbbgggccbbbgebbbbfbeeebfffb|10:2,58:1,62:1",
 "8|dcccffeedddcffeegggfffeegbbfeeeebbbbeeeebbbbeeeeabaaahheaaaaaaae|",
-"8|ceebaaaacefbaaaaccfbaaaahhfffagghfffffgghffffffghhhfdfffhhffdddd|9:2,25:1,52:1",
+"8|aaaeeeddaaaheeeghahhhggghhhhhggfffhhbbffcffhbfffccfhffffcfffffff|",
+"8|bbbbbbbbbfbbbeeebffbbeaabggbbaaaggggdddagggaaaaagghhhaaagggccaaa|",
 "8|chhhhdddcffhhbaacffbbbaacffffbaaggfffaaeggfgfaeeggggeeeeggggeeee|",
-"8|beeeffffbeeeehhfbeeeeehdeeceechdecceacddeecaacccecccccccegggcccc|",
-"8|bbbbbbeebbbbbbbeccbbbdddcbbdddddchhfddddchffdfaahhhfffaghffffggg|18:1,40:1,45:1",
-"8|ahhceeeeahhcddeeahhcdgeeahfddggeahffbbeehhffbbbbhfffhbbbhhhhhbbb|",
-"8|bbbaaahhbbbgaghcbdbggghcbdggggccddfffgggddffffggddddffggddeefggg|",
-"8|ceebbbbbcceaaaahceeeaaaheeeaaaaaeeeeaaaaeeefddaaggfffddaggfdddda|21:1,33:1,50:1",
-"8|hhhhhggabbhhhggabbbfggaafffffgaaffeffgdaeeeffgdaeeffffcceeeefccc|",
-"8|eaagggggeeggggggeeegggcceeeffgcceeeddgggehhhdggbeehhhbgbehhbbbbb|",
-"8|addcccccaaaccccchaaccccbhhhccccbhhhhccgbhhhhcegghhffeeeehhhheeee|3:1,27:1,54:1",
-"8|fffhhgccfhhhgggcfhhhagcceeahagggeeaaagggeeegggbgdeegggbbddgggggb|",
 "9|iihhhhhhhiihhhhhhhiihehhhhhaieeeedddaaaeeccddeeeeffdddbbbggfdggbbgggggggbbbgggggg|",
-"9|iiiihhhaaiiiiggaaaiiiigggaaiigggggaaicgggeeadccggeeeedcccffeeeeccffeebbeccffeeeee|7:1,26:1,36:1,78:1",
+"9|fddddaaaefddddeeeeidddddeegidddeeeggiiieeeeegbieeeegggbiiechgggbbeechgggbbbbcccgg|",
+"9|iiccchhhhiiccffaheiiicfaaaeiiicffaeeccicccaaaccicccaaadcccaaaaadddddaaagdbbbbaagg|",
+"9|cccccceddhcccceeeehcccceiiehhhccciibhghccfibbgghfffibbfgffffffbfffffffbbfffaaaffb|6:2,38:2,45:1,51:1",
+"9|fccbdddddfccbdddddfcccdddddggcdddaddggcdedaadgggeeeaahgggeeeeahgggeeeeehgggiieeee|4:1,11:2,30:1,80:1",
+"10|bbbbbbbbbhbbbbbggghhbbbbeggddhbbbeeegfffbibbbejjffbibeeejjjfbiieeeejjjbiaajjjjjjiicajjjjjjiicjjjjjjj|",
+"10|eeeeiffccceeeiiffggjeeeifffggjefeffffgjjeffffffgjgfffffffgjghhfafafggghhbaaaaggghhbdaggggghdddaagggg|",
+"10|dddddddddcadddddiiccadhhhhiiccaaaahhiicifaiiiiiiiifiiiiiiiiijjjjibiiiiggbbbbieieggbbbbbeeeggggggbbbe|9:1,16:1,54:1,60:2,94:1"],["7|bbbceeebccceeeddddeegddddgggaddafffaadaaafaaaaaff|",
+"7|dddddggbbbbdddbbbbbbdfbfbaaffffffffeeeffcfecccccc|4:1,20:1,43:1",
+"7|cccccffccccfffbcfffefbbfffefbbdaaeebbdaeegaaaaggg|",
+"7|dddaaagddddeggdddeeegdfffeeedbbffecbbbbbccbbbbbcc|",
+"7|eeeeeeaeeeeeeafeecaaafebccaaffbcdadffggdddffgggdd|",
+"7|bbbbeeebbbbebgbbcbbbgbbcccggbfdaaggffdaaagfffaaag|",
+"7|adbbbbbadbbbccadffbbbddffbgbdefffgbdeeffggdeeffgg|",
+"7|gggggbbgggggddgedddddaecccccaaaaccfaccccffaaaccff|19:1,30:2",
+"7|ggggaaagggffbagggffbagddffbaggeefbageeebbceeeeeec|",
+"7|ffffdddfbdddcdbbbcccceebcgcceeggggceaagggcegggggg|",
+"7|ffffaabfffffabfffdaaaffdddddfedccddeegccddeggcccc|18:2,22:1",
+"7|eeggfffeeggfffeeeefffeeebfdaceebddaccbbdaabbbbbba|14:1,48:1",
+"8|ggggaaaagbbhhhaaggbhahaagfbdaaaagffddaaagffddddagcccddddggceeedd|",
+"8|eeehfbbbeehhffbbeedcccbbdeddcccgdddccccgdddccccgdddccgggaagggggg|",
+"8|beeeffffbeeeehhfbeeeeehdeeceechdecceacddeecaacccecccccccegggcccc|",
+"8|abbggggfabbggeffaggggeefagggggddaagggdddaggggccdaaaccccdhhaccccc|12:1,23:1,49:2",
+"8|hhhdddddhhhddddchhhdedcchhhheecahhhbbeeaghhfbeeaggfffeeeffffeeee|",
+"8|ahhceeeeahhcddeeahhcdgeeahfddggeahffbbeehhffbbbbhfffhbbbhhhhhbbb|",
+"8|ceebaaaacefbaaaaccfbaaaahhfffagghfffffgghffffffghhhfdfffhhffdddd|9:2,25:1,52:1",
+"8|aaadbbbhaaddbbhhaaabbbbbaaabbbcbgaabffccggggfccegggggceeggggeeee|",
+"8|bbbbbbeebbbbbbbeccbbbdddcbbdddddchhfddddchffdfaahhhfffaghffffggg|18:1,40:1,45:1",
+"8|aaadddbbaggedffbageeeefbgggeeffbgcccfffbcccfffffccffffffccffffhh|11:2,27:2,50:1",
+"8|cchhhaaagccchaaagggghaaaggggfdfagggffdfeggggfffeggggfffegbbfffff|",
+"8|ceebbbbbcceaaaahceeeaaaheeeaaaaaeeeeaaaaeeefddaaggfffddaggfdddda|21:1,33:1,50:1",
+"8|bbbaaahhbbbgaghcbdbggghcbdggggccddfffgggddffffggddddffggddeefggg|",
+"8|dddaahhhddbhhhhhcdbbhhhhccbbhhhhcceeehhhcceeeeehceeefffgcceffggg|10:2,14:1,49:1",
 "9|bdddhhhffbddeeehffbbbggehiibbbgeeeiibeegeeiiibeeeeccciaeeeeccccaeeeeecccaeecccccc|",
 "9|dddhhhhbbeddhhhfffehhhhhfffehhahhhhheaaahahhheaaaaahggeaaaaahageeiccaaageeiiccccg|",
-"9|ddddddddddddddfffddddgggeeeddddgggeeaaddgbbbbaaaagibbhaaciiibhhacciibbbhaacccbbhh|34:2,48:1,66:1,79:1",
-"9|fddddaaaefddddeeeeidddddeegidddeeeggiiieeeeegbieeeegggbiiechgggbbeechgggbbbbcccgg|",
+"9|iiiihhhaaiiiiggaaaiiiigggaaiigggggaaicgggeeadccggeeeedcccffeeeeccffeebbeccffeeeee|7:1,26:1,36:1,78:1",
 "9|bbbbbbeeebbbffbbeebbbbfbbeehbbffeeeehhhhieeeehahiieecehaaiagecehaaaaggdeaaaaadddd|",
-"9|aacccccccaccbcbbbcfccbbbcccffcgigcccfgggiggcceeegggggceeggggdddeeeggddhheeeeddhhh|12:1,30:2,64:1,78:1",
 "9|eeeeeeecceeeeeeecbaafeeeccbaafdeeeggfffdedgggddddddgdddhdidddddhhiiiiiddhhhhiiidd|",
-"9|cbbbffdddcbbbffffabbfffffaabbbfefffabbbbeefaabbgggeeaabbbbgeeaahbgggiiaahhgggiiia|",
-"9|cccccceddhcccceeeehcccceiiehhhccciibhghccfibbgghfffibbfgffffffbfffffffbbfffaaaffb|6:2,38:2,45:1,51:1",
 "9|aaaiiiiiiaaaggiiiiaaaggciifaaaggcgifaddhgggggadhhhggggddhgggbeehhhhggbebhhhgggbbb|",
+"9|eeeaccabbeeeaaaabbeeeeffabbeeeeffbbbdeefffbbbdeefhbbbgdddhhbiigddiiiiiiiiiiiiiiii|",
 "9|ggcccccccgbbhccccfgbhhccccfgaahccccfaaiiiccccaaididcccaaiddddccaaddddeeeaaaddddde|",
-"9|hhhhhhiiidhhhhhiiidhhhhhhccddhhfccccgghffeeccggffaeeecggffaaaccgffaaaaabgfaaaabbb|9:1,20:1,37:1,50:1",
-"9|fhddddddefhdddddeehhddcdddihhhcccdiihccccdddihcccccccaccccaaaaabbcbbgaaabbbbggaaa|",
-"9|iiccchhhhiiccffaheiiicfaaaeiiicffaeeccicccaaaccicccaaadcccaaaaadddddaaagdbbbbaagg|",
-"9|eeehbbbggfeehbbbbgfeehbbbbbfehhbbbbbeehcccbbceedcccbccedddccccceddiicaaaeediaaaaa|1:1,7:1,14:1,80:1",
 "9|fddddddbbfddddddbbffffdedebffhffeeeehfhffeeeehhhhfaeeechihfaeegccihfaeegciiaaaeee|",
 "9|ccccffhhhccfffhhhhcccfhhhhhccfffhhhdceffahhddcefaaaabbccaaaaabbciiaiaaaaggiiiaaaa|",
-"9|feeeeeeecfffeeeeecffiieceecddiieccecdgiccccccdgggcccccdddaaahhhdddbbaaahddddbaahh|13:2,46:2,71:1,76:1",
-"10|bbbbbbbbbhbbbbbggghhbbbbeggddhbbbeeegfffbibbbejjffbibeeejjjfbiieeeejjjbiaajjjjjjiicajjjjjjiicjjjjjjj|",
+"9|aaaggccccaggggeeccgggggeeciggggggeeifgggggeddffhdeeeddfhhdddeddhhhddddddhhbbbbddd|13:1,46:1,49:1,75:2",
+"9|aacccccccaccbcbbbcfccbbbcccffcgigcccfgggiggcceeegggggceeggggdddeeeggddhheeeeddhhh|12:1,30:2,64:1,78:1",
+"9|hhhhhhiiidhhhhhiiidhhhhhhccddhhfccccgghffeeccggffaeeecggffaaaccgffaaaaabgfaaaabbb|9:1,20:1,37:1,50:1",
+"9|eeehbbbggfeehbbbbgfeehbbbbbfehhbbbbbeehcccbbceedcccbccedddccccceddiicaaaeediaaaaa|1:1,7:1,14:1,80:1",
 "10|jjibbbbbggaaicbcggggaiicccggggeiicccggdgeiiicccdddeiiiiicdddeeiiiichdfeeiiiiihdfeeeieiihdfeeeeeihhff|",
-"10|cccccchhhhcccceejjhjcccccejjjjccicceeeeecciccgeeeebccgggeeedbccgfeeeedbbbfffdeddbbffffddddbffffaaadd|31:1,35:1,37:1,55:2,63:1",
 "10|ddjjjhhhccjjjjjaahccajjaaaccccaaaaabbcgcaaaaabccggaaaabbbcggaaaaiibffgiiiaiieffgiiiiieeefgiiiiiieeff|",
-"10|fffgggghhgfffgggggggfeffgeggggeefegeggggjeeeeeeiigjjjjeieiggjjdddiiiggjcddiiiibgjcccicaabbjjcccccaaa|",
-"10|dddddddddcadddddiiccadhhhhiiccaaaahhiicifaiiiiiiiifiiiiiiiiijjjjibiiiiggbbbbieieggbbbbbeeeggggggbbbe|9:1,16:1,54:1,60:2,94:1",
 "10|ibbbbbbbhhidbbbbbbahiddbbbbaahiidibbbeagiiiibbbeggfiiicgggggffiicccgggfiifcgggggffffjjjgggffffjjjggg|",
 "10|jjjjjjfaaadjjjjeffffdjjjceeeefdjcccceeeidjjjcgeieidhhhcgeiiidhhhgggiiidddhhbbbbiddddhbbiiidddhhhbbbi|",
-"10|aaaaaddddcaaaaaddddcjajeeddddgjjjjegggdgjijgggggggjigggggggfiiiggggfgfiiiggggfffibiiggghhhbbbbbbbhhh|16:1,24:1,29:1,76:1,93:1",
-"10|fbbffcccccfffffccccafffficcaaaggfficcaaaggggddaaaagggddaaahhgggdddeahhgggdddeehhgjgddeehhhgjjddeeehh|",
-"10|eeeeiffccceeeiiffggjeeeifffggjefeffffgjjeffffffgjgfffffffgjghhfafafggghhbaaaaggghhbdaggggghdddaagggg|",
-"10|aaaaajjiiiaaaajjjjjjaagjjjjjjjafgjccjjjjafgccbjeeeaffccbjeeeffffcbbbeeffbbbbbbeeffbbbhhbddffffbbhbbd|9:1,11:1,35:2,41:1,77:1",
 "10|ffdddddbbbhdddddggbbhhdhddgbbbhhhhdggbbbhhhhgggggghhhheggiiihhheeejjiihhhaaeccichhhaaacccchhaaaaaacc|",
 "10|jjjbbbbbhhejjjhbhhhhejjjhhhhhieejjjhiiiieeeejiiaffeeceeggafdeeccggaaddccccgaaaaacccccaaaaaccccccccaa|",
-"10|cccjjfffffccccjbfbffcccccbbbfficicdbbbbfiiiidbbbbfiddddaabbfddddddaaffddeeegahhhddeeegggghdddeggghhh|3:1,6:1,28:2,41:2,94:1",
 "10|aeeeejjjjjaagefjjjjjgggefjjcjjgggffjccjjhhgggcccbbhhccccbbbbhhhhccbcibcchcccccibccccddcdbbcccccddddd|",
+"10|cccccchhhhcccceejjhjcccccejjjjccicceeeeecciccgeeeebccgggeeedbccgfeeeedbbbfffdeddbbffffddddbffffaaadd|31:1,35:1,37:1,55:2,63:1",
+"10|aaaaaddddcaaaaaddddcjajeeddddgjjjjegggdgjijgggggggjigggggggfiiiggggfgfiiiggggfffibiiggghhhbbbbbbbhhh|16:1,24:1,29:1,76:1,93:1",
+"10|aaaaajjiiiaaaajjjjjjaagjjjjjjjafgjccjjjjafgccbjeeeaffccbjeeeffffcbbbeeffbbbbbbeeffbbbhhbddffffbbhbbd|9:1,11:1,35:2,41:1,77:1"],["7|cccggddcccgggaecegggaecebggaecebbgaeeebgggeefffgg|23:1,32:1",
+"7|ddggggedddgdeefddddcefdfddccffffdaafffaaaaffbbaaa|19:1,35:1",
+"7|bbbbbcdbbbbgcdbbbbgcdbfbccccffffffcfefaafcfeeeacc|",
+"7|cccccccggccdddeeeddadbeeffaabbefaaabbbbaaabbbbbaa|3:1,36:1",
+"7|aaaaggeadaageeadaaeeeaddffeeccddfeeccbbeeeccbbbbe|0:1,22:1",
+"7|gggccccggeeeecgggeeffgaaaeefgdaaaffbdbafffbbbafff|",
+"7|afgggggafggccgafaacccaaaadddbaaaaddbbaaaedbbeeeed|2:1,23:2",
+"7|eeeedcceeeedccaaeegccaeeegffaaagggfbbbggffggggggg|",
+"8|hhhhhggabbhhhggabbbfggaafffffgaaffeffgdaeeeffgdaeeffffcceeeefccc|",
+"8|hhcccccfhhhhffffhhggggbahhggeebaheeeeabaeeeeeaaaeeeeeaaaeeeeeedd|4:1,40:1,50:1",
+"8|ddddbbbhdgggggbhccgggbbhcgggggbbcggeeebecgaeeeeecfaaaeeecfaaaeee|21:1,25:1,38:2",
+"8|eaagggggeeggggggeeegggcceeeffgcceeeddgggehhhdggbeehhhbgbehhbbbbb|",
+"8|addcccccaaaccccchaaccccbhhhccccbhhhhccgbhhhhcegghhffeeeehhhheeee|3:1,27:1,54:1",
+"8|ggddddbbgdddebbbggddehhbfggghhbbffhhhhhbfffhhhhbcfffhhhacchhhhha|2:1,27:2,49:1",
+"8|fffhhgccfhhhgggcfhhhagcceeahagggeeaaagggeeegggbgdeegggbbddgggggb|",
+"8|bbbaahhhbbbbhhhhbbbbhhhhcbbehhfhcceeehffeeeeeffgddfffffgddddddfg|4:1,29:1,42:1",
+"8|dddcccccddhcggggddhcfffghhhccffghhccaafgbbeeeaaabaaaaaaabbaaaaaa|10:1,50:2,60:1",
+"8|dcccccccddchgcgcffhhgggcfffhhhgcbhhhhhhhbhbaahehbhbbahehbbbbaaaa|1:1,16:1,40:1",
+"8|ccccccgacccccdgacccdddgacccdhfaaddddhffadddhhhfhbbdhehhhbeeeeeeh|8:1,50:1,52:2",
+"8|fffffaahfffffhhhffffhhhhbbdddchhbbdcccchbbbcecchbbbgeeccbbgggecc|0:1,41:1,51:1",
+"8|ggggggaadddbgbbadddbbbbfdhdbbfffhhfbbfeehhfbfffehffffccchhffcccc|19:1,49:1,60:1",
+"8|fffffffefhffffeehhfffccchhffbbcaddfbbaaaddfgbbaaddagbaaadaaaaaaa|16:1,31:1,33:1",
+"9|bbbbbbgccbbbbbbgciddbbbbggiddbbiiigihddfiiiiihedffffffhefffffaaheeeffffaeeeefffaa|7:1,23:1,42:1,75:1",
+"9|eeeeeidcceeedeidcheeeddddhhaeeeddddhaaeeddddhafffddbbhafffddbhhggfffbbbbgffffbbbb|16:1,35:1,39:1,52:1",
+"9|cbbbffdddcbbbffffabbfffffaabbbfefffabbbbeefaabbgggeeaabbbbgeeaahbgggiiaahhgggiiia|",
+"9|fffddcccbfffdddccbhfccccccbhfgggcbbbhhghbbbbbhhhhbbbebhhhhbeeeahhiieeeeahiiieeeee|3:2,19:1,32:2,65:1",
+"9|ddddddddddddddfffddddgggeeeddddgggeeaaddgbbbbaaaagibbhaaciiibhhacciibbbhaacccbbhh|34:2,48:1,66:1,79:1",
+"9|ggggggghhggfabhhhhfffabbhhaffaabbbaafaaaaaaaafccaaaeeafccaiieeacccaideaacccaaddaa|2:1,40:2,42:2,66:1",
+"9|bbeeeefffbeeefffffbeeddafffeedddafcfehdddagcfhhhigggcfhhiigggcfhhgigggcchhggggccc|0:1,23:1,70:2,73:1",
+"9|feeeeeeecfffeeeeecffiieceecddiieccecdgiccccccdgggcccccdddaaahhhdddbbaaahddddbaahh|13:2,46:2,71:1,76:1",
+"9|eeeiggbbbeeiiigbaaeeeiggbbaefffbgbbafffbbbbaafbbbbbbaaffbddbhaabbbddhhhabdddddcca|23:1,37:1,74:1,80:1",
+"9|iiiedddbbiaaeddbbbaaeeeddbbaeeeeecbbaaeeccccbaafcchgggaaffchhggaaffhhhhgaafhhhhgg|20:2,34:1,60:1,73:1",
+"9|cffffffffcfcfgddddccccgdbdbccddddbdbccdadabbbhccaaaaibhccaaaaiieccaaaaiieeeaaaiii|14:2,25:2,44:1,75:1",
+"9|fhddddddefhdddddeehhddcdddihhhcccdiihccccdddihcccccccaccccaaaaabbcbbgaaabbbbggaaa|",
+"9|iiiibbbbbiiiiibbbbggaiebbeegaaaeeeeeghhaeeeeeffhheheecfffhhhhecffffhhhhhfffffhhdd|22:1,38:2,63:1,69:1",
+"9|hfffggggghaffggeeghaafgeeechadggeecchddgccccchhhhcccbbhchccbbbbhcccccbbiccccccbbi|20:1,36:1,58:1,69:1",
+"9|ddbcccccedbbccceeedbbbccccedbhhhcccebbhhffcccibhhhfaaaiiihffgaaigggfgggaiiggggaaa|17:1,23:1,38:2,71:1",
+"9|idddffeeeidfffffeeidfffffeeiifhffeechihhfgebchhhggggbchhhggggbbaaaaagggbaaaaagbbb|30:1,37:2,57:1,78:1",
+"10|cfffffffffchffffggffhhfffffggfhhbfbffgjfbbbbbiiijjbbbbbbiijjaaabebijjjaabbejjjjdaabeejjdjdajjjjjdddd|8:1,11:2,27:1,42:1,55:1",
+"10|fffgggghhgfffgggggggfeffgeggggeefegeggggjeeeeeeiigjjjjeieiggjjdddiiiggjcddiiiibgjcccicaabbjjcccccaaa|",
+"10|cccjjfffffccccjbfbffcccccbbbfficicdbbbbfiiiidbbbbfiddddaabbfddddddaaffddeeegahhhddeeegggghdddeggghhh|3:1,6:1,28:2,41:2,94:1",
+"10|ccciiiiiiiccccjjjaaacbccjjaajabbdddjjjjabddddddjeabddddheeeadddddheeeafddddeeeeefffddeeeggfffdeeeegg|3:2,11:1,30:1,38:1,76:2",
+"10|bbcccgggghfjcccgggghfjjjcgggghjjjjjghhhhjjjjeghihijjjeeggiiijjjjeeeaiijeeeeeaaaijjeeeeediieeeeeedddi|23:1,29:1,62:1,65:2,88:2",
+"10|aahhhddeeeaaaahdeeeeaaaaeeeeeeiaaaaaeeeeiiaaaaegfgbaaaagggfgbabaagggggbbbbcgggggbjjbcgggggbbbccccggg|4:1,37:1,40:1,67:1,93:1",
+"10|fbbffcccccfffffccccafffficcaaaggfficcaaaggggddaaaagggddaaahhgggdddeahhgggdddeehhgjgddeehhhgjjddeeehh|",
 "10|hhhffffdddhchhfffebdhccffffebdccccceeebdccgcciiebbcggcciibbbccgggiiijjagggggaiiiaaaagaaiiiaaaaaaiiii|",
+"10|jggggbbbiijjjjgggiiajjjgggggiajjjjgggggaeeeccggggaehhhcggdgahhhhhhgdgahhhhhhgggahhhhfhhaaafffffhhhaa|14:1,28:1,34:2,63:2,82:1",
 "10|jjeeeeecaajjeejjhcaajjjjjjhaaajjjjffhhaajjfffffaaajjfffffaaabbfffdaaaabbdfddaaggbddddddaagiidddddggg|14:2,18:1,35:2,62:2,82:2",
 "10|hhhhhhhhhhhhhhhhhhddffhfhhhcccfffffhfcicfgfffffiicggafifficcggajiiiiicggajjiiiicbaajjjjiecbbjjjjeeee|",
-"10|hhhfbbbbaahhffebbbbaeeefebbiiaeeeeebiiiaeeeebbbbiiebbbbgiiiieeejjgdiddeeeejgddddeeeeccdcddeeeeecccdd|"];
+"10|hhhfbbbbaahhffebbbbaeeefebbiiaeeeeebiiiaeeeebbbbiiebbbbgiiiieeejjgdiddeeeejgddddeeeeccdcddeeeeecccdd|"]];
+const LETTER = 'EMHX', TOTAL = LEVELS.flat().length;
+// where the first 80 quilts of the old single list moved to, so finished ones stay finished
+const WAS = ["E1","E4","E8","E11","E12","E25","E23","E26","M1","M11","M12","M9","M18","M20","M17","E43","M21","M23","H1","H3","M28","H5","H10","H2","M34","E50","M33","M36","M39","H19","M42","H15","H21","H18","H25","H24","X9","X12","X13","X15","M43","H29","H27","H28","X27","M44","H30","H38","H31","X25","M46","H32","H34","H39","X34","M45","H40","H35","H36","X30","M48","H41","H48","H42","X40","M50","H43","H44","H49","X45","M49","H50","H45","H46","X41","H47","X46","X48","X49","X50"];
+const newKey = k => { const m = /^L(\d+)$/.exec(k); return m && WAS[m[1] - 1] || k; };
+const levelOf = k => { const m = /^([EMHX])(\d+)$/.exec(k), t = m ? LETTER.indexOf(m[1]) : -1; return m && LEVELS[t][m[2] - 1] ? {t, i: +m[2] - 1} : null; };
 const unpack = t => {
   const [n, r, c] = t.split('|');
   const p = {n: +n, reg: [...r].map(x => x.charCodeAt(0) - 97), clue: Object.fromEntries(c ? c.split(',').map(x => x.split(':').map(Number)) : [])};
@@ -571,12 +702,15 @@ const buttonArt = k => `<ellipse cx="50" cy="56" rx="33" ry="32" fill="#3b2418" 
 
 // ---------- Saved progress ----------
 const $ = id => document.getElementById(id);
-const S = {solved: {}, boards: {}, last: 'L1', set: {sound: true, auto: true, clock: true}, at: 0};
+const S = {solved: {}, boards: {}, last: 'E1', set: {sound: true, auto: true, clock: true, track: 0}, at: 0};
+const locked = k => { const l = levelOf(k); return !!l && !S.solved[k] && l.i !== frontier(l.t); };
+const frontier = t => LEVELS[t].findIndex((_, i) => !S.solved[LETTER[t] + (i + 1)]);   // the one open quilt, -1 when all are done
+const track = () => [0, 1, 2, 3].includes(S.set.track) ? S.set.track : 0;
 const absorb = d => {              // merge, so no device ever loses a finished quilt
   if (!d || typeof d !== 'object') return;
-  for (const [k, v] of Object.entries(d.solved || {})) if (!S.solved[k] || v.s < S.solved[k].s) S.solved[k] = {s: +v.s || 0, h: +v.h || 0, c: +v.c || 0};
-  for (const [k, v] of Object.entries(d.boards || {})) if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})};
-  if (d.at > S.at) { S.last = String(d.last || 'L1'); Object.assign(S.set, d.set); S.at = d.at; }
+  for (const [o, v] of Object.entries(d.solved || {})) { const k = newKey(o); if (!S.solved[k] || v.s < S.solved[k].s) S.solved[k] = {s: +v.s || 0, h: +v.h || 0, c: +v.c || 0}; }
+  for (const [o, v] of Object.entries(d.boards || {})) { const k = newKey(o); if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})}; }
+  if (d.at > S.at) { S.last = newKey(String(d.last || 'E1')); Object.assign(S.set, d.set); S.at = d.at; }
 };
 try { absorb(JSON.parse(localStorage.getItem('quilt-foxes'))); } catch {}
 let cloud = null, cloudTimer = 0, cloudBusy = false;
@@ -620,7 +754,7 @@ function recipe(key) {
 }
 function puzzle(key) {
   let m;
-  if ((m = /^L(\d+)$/.exec(key)) && LEVELS[m[1] - 1]) return {p: unpack(LEVELS[m[1] - 1]), name: 'Quilt ' + m[1]};
+  if (m = levelOf(key)) return {p: unpack(LEVELS[m.t][m.i]), name: 'Quilt ' + (m.i + 1)};
   const q = recipe(key); if (!q) return;
   const ready = PACK[key] || S.boards[key]?.z, p = ready ? unpack(ready) : make(key, ...q);
   PACK[key] = pack(p);
@@ -630,7 +764,7 @@ function puzzle(key) {
 let loom = null;
 function sew(key) {
   return new Promise(done => {
-    if (key[0] === 'L' || PACK[key] || S.boards[key]?.z || !recipe(key)) return done();
+    if (levelOf(key) || PACK[key] || S.boards[key]?.z || !recipe(key)) return done();
     $('stage').className = 'sewing'; tip = {text: 'Sewing a fresh quilt…'}; $('say').textContent = tip.text; $('act').hidden = true; feel('think', 9000);
     const end = () => { $('stage').className = ''; feel('happy', 700); done(); };
     try {
@@ -642,14 +776,15 @@ function sew(key) {
   });
 }
 function open(key) {
-  let q = puzzle(key); if (!q?.p) { key = 'L1'; q = puzzle(key); }
+  if (locked(key)) key = LETTER[levelOf(key).t] + (frontier(levelOf(key).t) + 1);
+  let q = puzzle(key); if (!q?.p) { key = 'E1'; q = puzzle(key); }
   const {p, name} = q, size = p.n * p.n, b = S.boards[key];
   const m = b && b.m.length === size && /^[.xfw]+$/.test(b.m) ? b : null;
   G = {key, p, name, m: m ? [...m.m].map((v, i) => v === 'f' && !p.sol.includes(i) ? '.' : v) : Array(size).fill('.'), s: m?.s || 0, h: m?.h || 0, c: m?.c > 0 ? m.c : 3, past: [], won: false};
   const rnd = rngFrom('dye' + key);
   G.hard = TIER[tierOf(rate(p) || {top: 5})];
   G.tint = shuffled([...FAB.keys()], rnd); G.coat = rnd() * 4 | 0;
-  S.last = key;
+  S.last = key; if (levelOf(key)) S.set.track = levelOf(key).t;
   $('lvl').textContent = name;
   $('fabric').setAttribute('viewBox', `0 0 ${p.n * 100} ${p.n * 100}`);
   $('fabric').innerHTML = fabric(p.n, p.reg, G.tint);
@@ -741,7 +876,7 @@ function note(f, at = 0, len = .16, type = 'sine', vol = .13) {
 
 // ---------- The headboard fox ----------
 $('mate').innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${foxArt(0, 'peek')}</svg>`;
-$('paws').innerHTML = [172, 228].map(x => `<g transform="translate(${x} 9)"><path d="M-11 -3Q-11 -11 0 -11T11 -3V5Q11 13 0 13T-11 5Z" fill="#4a2115"/><path d="M-4 6V12M4 6V12" stroke="#2a0f08" stroke-width="1.800" stroke-linecap="round"/></g>`).join('');
+$('paws').innerHTML = [-24, 24].map(x => `<g transform="translate(${x} 0)"><path d="M-11 -3Q-11 -11 0 -11T11 -3V5Q11 13 0 13T-11 5Z" fill="#4a2115"/><path d="M-4 6V12M4 6V12" stroke="#2a0f08" stroke-width="1.800" stroke-linecap="round"/></g>`).join('');
 let moodT = 0, dozeT = 0;
 function feel(m, ms = 1500) {
   clearTimeout(moodT); clearTimeout(dozeT); const el = $('mate');
@@ -855,11 +990,12 @@ $('again').onclick = () => {
 };
 
 // ---------- Finished ----------
-const nextKey = () => {
-  const from = G.key[0] === 'L' ? +G.key.slice(1) : 0;
-  for (let k = 1; k <= LEVELS.length; k++) { const l = (from + k - 1) % LEVELS.length + 1; if (!S.solved['L' + l]) return 'L' + l; }
+const nextKey = () => {            // the open quilt of this difficulty, or of the next one once this is complete
+  const t = levelOf(G.key)?.t ?? track();
+  for (const k of [t, t + 1, t + 2, t + 3].map(x => x % 4)) if (frontier(k) >= 0) return LETTER[k] + (frontier(k) + 1);
   return null;
 };
+const title = k => { const l = levelOf(k); return `${TIER[l.t]} quilt ${l.i + 1}`; };
 // 53 random bits from the phone's own random source; expert boards above 7 always get buttons, plain ones are too rare
 const newFree = () => `F${F.n}${F.h === 3 && F.n > 7 ? 1 : F.b}${F.h}-${[...crypto.getRandomValues(new Uint32Array(2))].map(x => x.toString(36)).join('')}`;
 function celebrate(old) {
@@ -870,9 +1006,10 @@ function celebrate(old) {
 ${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${k * 60}" y="${112 + (k % 2) * 4}" width="60" height="44" fill="${FAB[G.tint[k]][1]}" stroke="#3b2418" stroke-width="3"/>`).join('')}
 ${[0, 1, 2].map(k => `<g transform="translate(${26 + k * 106} ${40 + (k % 2) * 6}) scale(.92)">${foxArt(G.coat + k, 'sleep')}</g>`).join('')}</svg>`;
   const t = mmss(G.s);
-  $('winSay').textContent = `${G.name} finished in ${t}` + (G.h ? ` with ${G.h} hint${G.h > 1 ? 's' : ''}.` : ' without a single hint.') + (G.c === 3 ? ' All three hearts intact!' : ` ${G.c} heart${G.c > 1 ? 's' : ''} left.`) + (old && G.s >= old.s ? ` Your best is ${mmss(best.s)}.` : old ? ' A new best time!' : '');
+  $('winSay').textContent = `${levelOf(key) ? title(key) : G.name} finished in ${t}` + (G.h ? ` with ${G.h} hint${G.h > 1 ? 's' : ''}.` : ' without a single hint.') + (G.c === 3 ? ' All three hearts intact!' : ` ${G.c} heart${G.c > 1 ? 's' : ''} left.`) + (old && G.s >= old.s ? ` Your best is ${mmss(best.s)}.` : old ? ' A new best time!' : '');
   const nk = key[0] === 'F' ? null : nextKey();
-  $('next').textContent = nk ? 'Play quilt ' + nk.slice(1) : 'Sew a new quilt';
+  if (levelOf(key) && !old && nk) $('winSay').textContent += levelOf(nk).t === levelOf(key).t ? ` Quilt ${levelOf(nk).i + 1} is unlocked!` : ` You finished every ${TIER[levelOf(key).t]} quilt!`;
+  $('next').textContent = nk ? 'Play ' + title(nk) : 'Sew a new quilt';
   $('next').onclick = () => { $('win').close(); go(nk || newFree()); };
   tip = {text: 'Every fox has a patch!'}; feel('happy', 2400);
   const mine = G;
@@ -903,11 +1040,23 @@ $('rules').innerHTML = [
   [mini(3, '001022122', [0, 4], true), 'Foxes never touch, not even at the corners.'],
   [mini(3, '000111222', [0, 5], false, `<g transform="translate(100 100)">${buttonArt(2)}</g>`), 'A button shows how many foxes touch it. No fox sleeps on a button.'],
 ].map(([a, t]) => `<div class="rule">${a}<p>${t}</p></div>`).join('') + '<p>Difficulty is graded by the hardest thinking a quilt needs: Easy takes single steps, Hard makes patches share rows, Expert asks “what if?”</p><p style="margin-top:10px">Tap to cross a square out, tap again to clear it. Drag to cross out many. Double-tap to lay a fox.</p><p style="margin-top:10px">Every quilt has one answer and three hearts. A fox on a wrong square costs a heart. Lose all three and the quilt starts over.</p>';
+const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 7V5a3.500 3.500 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.500" y="7" width="11" height="8" rx="2" fill="currentColor"/></svg>';
+const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8.500 6.500 12.500 13.500 4" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function shelf() {                 // the quilts of the chosen difficulty: finished, open or locked
+  const t = track(), f = frontier(t);
+  $('tabs').innerHTML = TIER.map((n, k) => `<button data-t="${k}" aria-pressed="${k === t}">${n}<small>${LEVELS[k].filter((_, i) => S.solved[LETTER[k] + (i + 1)]).length}/${LEVELS[k].length}</small></button>`).join('');
+  $('why').textContent = f < 0 ? `Every ${TIER[t]} quilt is finished. Replay any you like.` : `Finish quilt ${f + 1} to unlock the next one.`;
+  $('levels').innerHTML = LEVELS[t].map((_, i) => {
+    const l = LETTER[t] + (i + 1), st = S.solved[l] ? 'done' : i === f ? 'open' : 'lock';
+    return `<button data-k="${l}" class="${st} ${G.key === l ? 'here' : ''}" ${st === 'lock' ? 'aria-disabled="true"' : ''} aria-label="Quilt ${i + 1}, ${{done: 'finished', open: 'ready to play', lock: 'locked'}[st]}">${{done: TICK, open: '', lock: LOCK}[st]}${i + 1}</button>`;
+  }).join('');
+}
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { S.set.track = +b.dataset.t; shelf(); save(); } };
 function book() {
   const d = 'D' + today(), k = streak(), done = S.solved[d];
   $('daily').innerHTML = svg(foxArt(0, done ? 'sleep' : 'joy')) + `<div><b>Today's quilt</b><span>${done ? 'Finished in ' + mmss(done.s) : `${DAY[new Date().getDay()][0]} × ${DAY[new Date().getDay()][0]}, new every day`}${k ? `. ${k} day${k > 1 ? 's' : ''} in a row` : ''}</span></div>`;
-  $('count').textContent = `${LEVELS.filter((_, i) => S.solved['L' + (i + 1)]).length} of ${LEVELS.length} finished`;
-  $('levels').innerHTML = LEVELS.map((_, i) => { const l = 'L' + (i + 1), s = S.solved[l]; return `<button data-k="${l}" class="${s ? 'done' : ''} ${G.key === l ? 'here' : ''}" aria-label="Quilt ${i + 1}${s ? ', finished' : ''}">${i + 1}</button>`; }).join('');
+  $('count').textContent = `${LEVELS.flatMap((l, t) => l.filter((_, i) => S.solved[LETTER[t] + (i + 1)])).length} of ${TOTAL} finished`;
+  shelf();
   pick('pSize', [5, 6, 7, 8, 9, 10].map(n => [n, n]), 'n'); pick('pHard', TIER.map((t, i) => [i, t]), 'h'); pick('pBtn', [[0, 'No buttons'], [1, 'With buttons']], 'b');
   $('sets').innerHTML = [['auto', 'Shade squares a fox rules out'], ['clock', 'Show the timer'], ['sound', 'Sound']].map(([k, t]) => `<button class="row" role="switch" data-k="${k}" aria-checked="${!!S.set[k]}">${t}<span class="sw"></span></button>`).join('');
 }
@@ -917,11 +1066,17 @@ document.querySelectorAll('.close').forEach(b => b.onclick = () => b.closest('di
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 let want = '';
 const go = async key => {
+  if (locked(key)) return;
   $('book').close(); if (key === G.key && !G.won) return;
   want = key; if (S.solved[key]) delete S.boards[key];
   await sew(key); if (want === key) { open(key); save(); }
 };
-$('levels').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.k); };
+$('levels').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!locked(b.dataset.k)) return go(b.dataset.k);
+  $('why').textContent = `Quilt ${levelOf(b.dataset.k).i + 1} is locked. Finish quilt ${frontier(track()) + 1} first.`;
+  b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); note(180, 0, .1, 'triangle');
+};
 $('daily').onclick = () => go('D' + today());
 $('free').onclick = () => go(newFree());
 document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.won && S.boards[G.key]) { S.boards[G.key].s = G.s; save(); clearTimeout(cloudTimer); push(); } });

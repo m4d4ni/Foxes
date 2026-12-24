@@ -8,25 +8,37 @@ const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].
 scripts.forEach(code => new vm.Script(code));
 
 const engine = html.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
-const {make, solutions, rate} = vm.runInNewContext(`${engine};({make, solutions, rate})`);
-const levels = JSON.parse(html.match(/const LEVELS = (\[[\s\S]*?\]);/)[1]);
+const {make, solutions, rate, tierOf, TIER} = vm.runInNewContext(`${engine};({make, solutions, rate, tierOf, TIER})`);
+const ladders = JSON.parse(html.match(/const LEVELS = (\[[\s\S]*?\]);/)[1]);
 
 function check(p, name) {
   assert.strictEqual(solutions(p, 3).length, 1, `${name}: must have exactly one answer`);
   assert.ok(rate(p), `${name}: must be solvable without guessing`);
 }
 
-assert.strictEqual(levels.length, 80, 'expected 80 quilts');
-assert.strictEqual(new Set(levels).size, levels.length, 'quilts must not repeat');
-levels.forEach((text, i) => {
-  const [n, patches, buttons] = text.split('|');
-  assert.strictEqual(patches.length, n * n, `Quilt ${i + 1}: wrong number of squares`);
-  check({
-    n: +n,
-    reg: [...patches].map(c => c.charCodeAt(0) - 97),
-    clue: Object.fromEntries(buttons ? buttons.split(',').map(b => b.split(':').map(Number)) : []),
-  }, `Quilt ${i + 1}`);
+const all = ladders.flat();
+assert.strictEqual(ladders.length, 4, 'expected one ladder per difficulty');
+assert.strictEqual(new Set(all).size, all.length, 'quilts must not repeat');
+ladders.forEach((ladder, tier) => {
+  assert.strictEqual(ladder.length, 50, `${TIER[tier]}: expected 50 quilts`);
+  ladder.forEach((text, i) => {
+    const name = `${TIER[tier]} quilt ${i + 1}`, [n, patches, buttons] = text.split('|');
+    assert.strictEqual(patches.length, n * n, `${name}: wrong number of squares`);
+    const p = {
+      n: +n,
+      reg: [...patches].map(c => c.charCodeAt(0) - 97),
+      clue: Object.fromEntries(buttons ? buttons.split(',').map(b => b.split(':').map(Number)) : []),
+    };
+    check(p, name);
+    assert.strictEqual(TIER[tierOf(rate(p))], TIER[tier], `${name}: graded at the wrong difficulty`);
+  });
 });
+
+// every quilt of the old single list must still point at a real quilt, so saved progress survives
+const was = JSON.parse(html.match(/const WAS = (\[[\s\S]*?\]);/)[1]);
+assert.strictEqual(was.length, 80, 'old progress map is incomplete');
+assert.strictEqual(new Set(was).size, 80, 'old progress map has repeats');
+was.forEach(k => assert.ok(ladders['EMHX'.indexOf(k[0])]?.[k.slice(1) - 1], `old progress points at missing ${k}`));
 
 let made = 0;
 for (const n of [5, 6, 7, 8, 9]) for (const tier of [0, 1, 2, 3]) for (let k = 0; k < 5; k++) {
@@ -36,4 +48,4 @@ for (const n of [5, 6, 7, 8, 9]) for (const tier of [0, 1, 2, 3]) for (let k = 0
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
 manifest.icons.forEach(i => assert.ok(fs.existsSync(path.join(root, i.src)), `missing ${i.src}`));
-console.log(`OK: ${levels.length} quilts and ${made} random boards checked.`);
+console.log(`OK: ${all.length} quilts and ${made} random boards checked.`);
