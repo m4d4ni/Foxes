@@ -3693,7 +3693,7 @@ ${[[0, 28, 66, '#45aa9f', '#fbeed3'], [2, 146, 50, '#e2474b', '#ffcf5a', won.hat
   setTimeout(() => {               // the foxes dance on the board first, then the card pops up
     mine.party = false; if (G !== mine || !G.won) return;
     tip = {text: 'Everyone\'s asleep.', act: 'Next quilt', go: () => $('next').click()}; draw();
-    if (!$('win').open) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('win').showModal(); $('win').scrollTop = 0; confetti(); showGold(won.got); if (won.list.length) [1047, 1397, 1760, 2093].forEach((f, i) => note(f, 1.6 + i * .09, 1.4, .45)); }
+    if (!$('win').open && !door.open) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('win').showModal(); $('win').scrollTop = 0; confetti(); showGold(won.got); if (won.list.length) [1047, 1397, 1760, 2093].forEach((f, i) => note(f, 1.6 + i * .09, 1.4, .45)); }
   }, 1300);
 }
 $('look').onclick = () => $('win').close();
@@ -3749,6 +3749,7 @@ function confetti() {
 $('loseArt').innerHTML = `<svg viewBox="0 0 400 150" aria-hidden="true">${[...Array(9).keys()].map(k => `<path d="M${k * 50 - 25} ${126 - 9 * Math.sin(k * .39)}h50v60h-50Z" fill="${FAB[(k + 3) % 10][1]}" stroke="#3b2418" stroke-width="2.500"/>`).join('')}${[0, 2, 3].map((c, k) => `<g transform="translate(${36 + k * 114} ${24 - (k % 2) * 10}) scale(1)">${foxArt(c, 'up')}</g>`).join('')}</svg>`;
 const canSave = () => !G.g && gold() > 0;
 function outOfHearts() {            // a gold heart carries on from here, otherwise the quilt starts over
+  if (door.open) return;
   const n = gold(), save = canSave(), shut = f => () => { $('lose').close(); f(); };
   $('loseSay').textContent = save ? `You have ${n} gold heart${n > 1 ? 's' : ''}. Use one to carry on from here.` : G.g === 2 ? 'That was your gold heart for this try. Same quilt, fresh start?' : 'The foxes are wide awake. Same quilt, fresh start?';
   $('loseMain').innerHTML = save ? goldHeart('') + 'Use a gold heart' : 'Try again'; $('loseMain').onclick = shut(save ? rescue : relight);
@@ -3849,6 +3850,7 @@ function tour() {
 // Everything on stage is worked out from one clock, T, so a tap can jump straight to the end.
 const door = {open: false};
 function opening() {
+  $('sign').innerHTML = [...'QuiltFoxes'].map((c, i) => `<span style="background:${FAB[[1, 2, 7, 5, 4, 0, 1, 6, 3, 2][i]][1]}">${c}</span>`).join('');
   const el = $('splash'), cv = $('cloth'), g = cv.getContext('2d'), tiles = [...$('sign').children], END = 4.3, POP = 2.35;
   const actors = [[0, .5, 1, POP], [2, .2, .78, 3.05], [3, .8, .78, 3.3]].map(([coat, at, size, t]) => {
     const n = document.createElement('div'); n.className = 'actor'; n.style.zIndex = size === 1 ? 2 : 1;
@@ -3962,6 +3964,28 @@ function opening() {
   });
 }
 
+// It plays every time the game is opened. Phones and apps often keep the page in memory, so "opened" also means
+// coming back to it: from another app, from a closed panel, or with the browser's back button.
+const curtain = {
+  fresh: $('splash').cloneNode(true), left: 0,
+  up() {
+    if (S.set.intro === false) { $('splash')?.remove(); return; }
+    if (door.open) return;
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    if (!$('splash')) $('app').before(curtain.fresh.cloneNode(true));
+    opening();
+  },
+  away() { curtain.left ||= Date.now(); },
+  home(sure) {                     // a glance at a message for a second or two is not a new visit
+    if (document.hidden) return;
+    const gone = curtain.left && Date.now() - curtain.left; curtain.left = 0;
+    if (sure || gone > 3000) curtain.up();
+  },
+};
+document.addEventListener('visibilitychange', () => document.hidden ? curtain.away() : curtain.home());
+addEventListener('pageshow', e => { if (e.persisted) curtain.home(true); });
+new IntersectionObserver(([e]) => e.isIntersecting ? curtain.home() : curtain.away()).observe($('app'));
+
 // ---------- Quilt book ----------
 function streak() {
   const d = new Date(), key = () => `D${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -4028,8 +4052,7 @@ $('free').onclick = () => go(newFree());
 document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.won && (S.boards[G.key] || inRun())) { keep(); save(); clearTimeout(cloudTimer); push(); } });
 
 open(S.last); feel(); radio(); dress(); welcome();
-$('sign').innerHTML = [...'QuiltFoxes'].map((c, i) => `<span style="background:${FAB[[1, 2, 7, 5, 4, 0, 1, 6, 3, 2][i]][1]}">${c}</span>`).join('');
-if (S.set.intro === false) $('splash').remove(); else opening();
+curtain.up();
 connect().catch(() => {});
 }
 </script><script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
