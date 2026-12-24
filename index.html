@@ -33,28 +33,31 @@ p{margin:0}
 #splash .sky{position:absolute;inset:0;background:linear-gradient(#0b2a32,#174f59 70%)}
 #splash .sky i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6e6;animation:star 3s ease-in-out infinite}@keyframes star{50%{opacity:.25;transform:scale(.6)}}
 #splash .moon{position:absolute;right:8%;top:calc(env(safe-area-inset-top,0px) + 2.500%);--m:clamp(40px,11vmin,80px);width:var(--m);aspect-ratio:1;border-radius:50%;box-shadow:inset calc(var(--m)*-.3) calc(var(--m)*-.1) 0 0 #ffcf5a;transform:rotate(12deg)}
-#sign{--t:min(15.500vw,11.500vh,96px);position:absolute;left:50%;top:max(calc(env(safe-area-inset-top,0px) + 15.500%),62px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,var(--t));z-index:1}
+#splash{--top:max(calc(env(safe-area-inset-top,0px) + 15.500vh),62px)}
+#sign{--t:min(15.500vw,11.500vh,96px);position:absolute;left:50%;top:var(--top);transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,var(--t));z-index:1}
 #sign span{width:var(--t);height:var(--t);display:grid;place-items:center;font:800 calc(var(--t)*.68)/1 Grandstander,"Arial Rounded MT Bold",sans-serif;padding-top:.12em;color:#3b2418;border-radius:calc(var(--t)*.12);box-shadow:inset 0 0 0 2px #3b2418,0 3px 0 #08222a;position:relative;opacity:0;will-change:transform}
 #sign span::after{content:"";position:absolute;inset:calc(var(--t)*.085);border:1.500px dashed #fffaf0;border-radius:calc(var(--t)*.08);opacity:.85}
-#stitch{position:absolute;left:50%;top:max(calc(env(safe-area-inset-top,0px) + 15.500%),62px);--t:min(15.500vw,11.500vh,96px);width:calc(var(--t)*6);height:calc(var(--t)*2.8);margin-left:calc(var(--t)*-3);margin-top:calc(var(--t)*-.4);z-index:1;overflow:visible;pointer-events:none}
+#sign::before{content:"";position:absolute;inset:calc(var(--t)*-.2);z-index:-1;border-radius:calc(var(--t)*.3);background:#c23b3b;box-shadow:inset 0 0 0 calc(var(--t)*.045) #9e2b30,0 calc(var(--t)*.09) 0 #7d1f27,0 calc(var(--t)*.18) 0 #08222a;opacity:0;transform:scale(.9);transition:opacity .25s,transform .45s cubic-bezier(.3,1.7,.5,1)}#splash.bound #sign::before{opacity:1;transform:none}
+#stitch{position:absolute;left:50%;top:var(--top);--t:min(15.500vw,11.500vh,96px);width:calc(var(--t)*5.4);height:calc(var(--t)*2.4);margin-left:calc(var(--t)*-2.7);margin-top:calc(var(--t)*-.2);z-index:1;overflow:visible;pointer-events:none}
 #cast{position:absolute;inset:0;z-index:2}.actor{position:absolute;left:0;top:0;will-change:transform}.actor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scout .pu{transform:translateX(var(--lx,0));transition:transform .12s}.scout .fx,.scout .eo{animation:none}.grip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform}.grip svg{display:block;width:100%}
 .actor .joy{animation:none}.actor .up .hd{animation:look 5s ease-in-out infinite}.actor>svg+svg,.actor.calm>svg:first-child{opacity:0}.actor.calm>svg+svg{opacity:1}
-#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-#door{position:absolute;inset:auto 0 max(calc(env(safe-area-inset-bottom,0px) + 5%),18px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:3}.grip{z-index:4}
+#door{position:absolute;inset:auto 0 max(calc(env(safe-area-inset-bottom,0px) + 5%),18px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 20px;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1)}
 #splash.ready #door{opacity:1;transform:none;pointer-events:auto}#splash.leaving #door{opacity:0;transform:translateY(30px);pointer-events:none;transition-duration:.18s}
 #door button{width:min(100%,300px);min-height:56px;border-radius:18px;color:#3b2418;box-shadow:0 0 0 3px #3b2418,0 7px 0 3px #3b2418}#door button:active{transform:translateY(4px);box-shadow:0 0 0 3px #3b2418,0 3px 0 3px #3b2418}
 #play1{background:#ffcf5a;padding:8px 14px}#play1 b{display:block;font:800 25px/1.1 Grandstander,sans-serif;padding-top:3px}#play1 span{font-size:15px;font-weight:600}
 #play2{background:#fbeed6;font-size:17px}#play2 small{font-size:14px;font-weight:600;color:#75503c}
 #splash.fresh #play2{animation:nudge 2s 1.5s ease-in-out infinite}
-#splash.bare .sky,#splash.bare #sign,#splash.bare #stitch,#splash.bare #cast{visibility:hidden}
-@media(max-height:480px){#sign,#stitch{top:max(calc(env(safe-area-inset-top,0px) + 6%),18px)}#door{flex-direction:row;justify-content:center;bottom:max(env(safe-area-inset-bottom,0px),16px)}#door button{width:auto;min-width:190px;min-height:50px;padding:6px 18px}}
+#splash.bare .sky,#splash.bare #sign,#splash.bare #stitch,#splash.bare #cast,#splash.leaving .grip{visibility:hidden}
+@media(max-height:480px){#splash{--top:max(calc(env(safe-area-inset-top,0px) + 7.500vh),24px)}#door{flex-direction:row;justify-content:center;gap:16px;bottom:max(env(safe-area-inset-bottom,0px),18px)}#door button{width:auto;min-width:190px;min-height:50px;padding:6px 18px}}
 </style>
 <div id="splash">
 <div class="sky"><div class="moon"></div><i style="left:12%;top:9%"></i><i style="left:30%;top:5%;animation-delay:-1s"></i><i style="left:66%;top:8%;animation-delay:-2s"></i><i style="left:7%;top:33%;animation-delay:-.6s"></i><i style="left:93%;top:36%;animation-delay:-1.700s"></i><i style="left:20%;top:47%;animation-delay:-2.400s"></i><i style="left:80%;top:50%;animation-delay:-.3s"></i><i style="left:50%;top:7%;animation-delay:-1.400s"></i></div>
 <div id="sign" role="img" aria-label="Quilt Foxes"></div>
-<svg id="stitch" viewBox="0 0 600 280" aria-hidden="true"><defs><mask id="sewnMask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="720" height="400"><path id="sewn" d="M470 265C360 256 210 256 110 264S12 232 22 150 30 18 120 18 420 26 500 18 592 60 578 140 596 236 560 262 520 290 536 318" fill="none" stroke="#fff" stroke-width="16"/></mask></defs>
-<path id="thread" d="M470 265C360 256 210 256 110 264S12 232 22 150 30 18 120 18 420 26 500 18 592 60 578 140 596 236 560 262 520 290 536 318" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 13" mask="url(#sewnMask)"/>
-<g id="needle" style="opacity:0"><path d="M-46 0Q-10-5.500 34 0Q-10 5.500-46 0Z" fill="#e8f0f2" stroke="#3b2418" stroke-width="2.500" stroke-linejoin="round"/><ellipse cx="-32" cy="0" rx="6" ry="1.600" fill="#3b2418"/></g></svg>
+<svg id="stitch" viewBox="0 0 540 240" aria-hidden="true"><defs><mask id="sewnMask" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="240"><path id="sewn" d="M36 10H504Q530 10 530 36V204Q530 230 504 230H36Q10 230 10 204V36Q10 10 36 10" fill="none" stroke="#fff" stroke-width="14"/></mask><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9db2ba"/></linearGradient></defs>
+<path d="M36 10H504Q530 10 530 36V204Q530 230 504 230H36Q10 230 10 204V36Q10 10 36 10" pathLength="600" fill="none" stroke="#ffd9c7" stroke-width="3.600" stroke-linecap="round" stroke-dasharray="6 4" mask="url(#sewnMask)"/>
+<g id="needle" style="opacity:0"><path fill-rule="evenodd" d="M-9 0C-9-5-2-6 5-5.500L84-1.200Q90 0 84 1.200L5 5.500C-2 6-9 5-9 0ZM-3 0C-3 1.800 2 2.200 9 2.200S15 1 15 0 14-2.200 9-2.200-3-1.800-3 0Z" fill="url(#steel)"/></g></svg>
 <div id="cast"></div><canvas id="cloth" aria-hidden="true"></canvas>
 <div id="door"><button id="play1"></button><button id="play2">How to play <small>in 30 seconds</small></button></div>
 </div>
@@ -3846,16 +3849,20 @@ function tour() {
   shown = Array(16); jump(0); pause(false); box.showModal(); box.scrollTop = 0; last = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
 }
 
-// ---------- Opening scene: something with ears runs about under the blanket ----------
+// ---------- Opening scene: a pair of ears runs along behind the blanket, peeks, ducks and jumps out ----------
 // Everything on stage is worked out from one clock, T, so a tap can jump straight to the end.
+const PAWS = `<svg viewBox="-40 -13.500 80 27" aria-hidden="true">${[-26, 26].map(x => `<g transform="translate(${x} 0)"><path d="M-11 -3Q-11 -11 0 -11T11 -3V5Q11 13 0 13T-11 5Z" fill="#4a2115"/><path d="M-4 6V12M4 6V12" stroke="#2a0f08" stroke-width="1.800" stroke-linecap="round"/></g>`).join('')}</svg>`;
 const door = {open: false};
 function opening() {
   $('sign').innerHTML = [...'QuiltFoxes'].map((c, i) => `<span style="background:${FAB[[1, 2, 7, 5, 4, 0, 1, 6, 3, 2][i]][1]}">${c}</span>`).join('');
   const el = $('splash'), cv = $('cloth'), g = cv.getContext('2d'), tiles = [...$('sign').children], END = 4.3, POP = 2.35;
   const actors = [[0, .5, 1, POP], [2, .2, .78, 3.05], [3, .8, .78, 3.3]].map(([coat, at, size, t]) => {
     const n = document.createElement('div'); n.className = 'actor'; n.style.zIndex = size === 1 ? 2 : 1;
-    n.innerHTML = svg(foxArt(coat, 'joy')) + svg(foxArt(coat, 'up')); $('cast').append(n); return {n, at, size, t, hop: -9};
+    n.innerHTML = svg(foxArt(coat, 'joy')) + svg(foxArt(coat, 'up')); $('cast').append(n);
+    const paws = document.createElement('div'); paws.className = 'grip'; paws.innerHTML = PAWS; $('door').before(paws); return {n, paws, at, size, t, hop: -9};
   });
+  const scout = document.createElement('div'); scout.className = 'actor scout'; scout.innerHTML = svg(foxArt(0, 'peek')); $('cast').append(scout);
+  const scoutPaws = document.createElement('div'); scoutPaws.className = 'grip'; scoutPaws.innerHTML = PAWS; $('door').before(scoutPaws);
   let W, H, edge, P, F, slots, T = 0, last = 0, exit = 0, then = null, raf = 0;
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), part = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
   const back = x => { x = Math.min(1, Math.max(0, x)); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
@@ -3863,25 +3870,23 @@ function opening() {
     W = el.clientWidth; H = el.clientHeight; const q = Math.min(2, devicePixelRatio || 1);
     cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0);
     edge = H * (H < 480 ? .6 : .64); P = Math.max(46, Math.min(104, W / 6.5)); F = Math.max(96, Math.min(W * .36, H * .25, 230));
-    actors.forEach(a => { a.n.style.width = a.n.style.height = F * a.size + 'px'; });
+    actors.forEach(a => { a.n.style.width = a.n.style.height = F * a.size + 'px'; a.paws.style.width = F * a.size * .5 + 'px'; }); scout.style.width = scout.style.height = F * .86 + 'px'; scoutPaws.style.width = F * .6 + 'px';
     slots = tiles.map(t => { t.style.transform = ''; const r = t.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
   }
   const spread = () => Math.min(W, F * 5.2), stage = at => W / 2 + (at - .5) * spread();
-  // where the lump is, how tall, and how perky its ears are
-  function lump() {
-    if (T < .25 || T > POP) return null;
-    const a = -.2, b = .76, x = T < 1.3 ? a + (b - a) * ease(part(.25, 1.3)) : T < 1.6 ? b : b + (.5 - b) * ease(part(1.6, 2.02));
-    const running = T < 1.3 || T > 1.6 && T < 2.02, crouch = 1 - .62 * ease(part(2.04, 2.2)) + .5 * ease(part(2.27, POP));
-    return {x: W * x, h: F * .5 * crouch * (running ? .86 + .2 * Math.abs(Math.sin(T * 17)) : 1), w: F * .4, ear: T > 1.3 && T < 1.6 ? 1 + .5 * Math.sin(T * 34) : 1};
+  // the fox before it jumps: x across the stage, up = how far it shows (0 hidden, .3 ears, .72 eyes), swell = the soft rise in the cloth
+  function sneak() {
+    if (T < .15 || T > POP) return null;
+    const from = -.3, far = .84, x = T < 1.6 ? from + (far - from) * ease(part(.15, 1.08)) : far + (.5 - far) * ease(part(1.68, 2.1));
+    const run = T < 1.08 || T > 1.68 && T < 2.1, bob = run ? .055 * Math.abs(Math.sin(T * 13)) : 0;
+    const eyes = ease(part(1.12, 1.27)) - ease(part(1.56, 1.68)), gone = ease(part(2.08, 2.22));
+    return {x: stage(x), up: (.27 * ease(part(.15, .35)) + bob) * (1 - gone) + .42 * eyes, eyes, lean: run ? (T < 1.1 ? 7 : -9) : 0, look: T < 1.36 ? 0 : T < 1.46 ? -1 : 1, swell: F * (.1 + .07 * gone) * ease(part(.15, .4))};
   }
-  function lift(x, L) {              // how far the blanket is raised at x
-    let y = Math.sin(x / W * 5 + T * 1.1) * 5 + Math.sin(x / W * 11 - T * .8) * 2.5;
-    if (L) {
-      const d = (x - L.x) / L.w; y += L.h * Math.exp(-d * d * 1.3);
-      for (const s of [-.5, .5]) y += L.h * .42 * L.ear * Math.max(0, 1 - Math.abs(d - s) / .24) ** 1.3;
-    }
-    for (const a of actors) {        // rings run outward when a fox jumps out, or hops
-      for (const [t0, size] of [[a.t, a.size], [a.hop, .45]]) { const u = T - t0; if (u > 0 && u < 1.6) { const d = Math.abs(x - stage(a.at)); y += F * .2 * size * Math.sin(d / 26 - u * 15) * Math.exp(-u * 3.2 - d / (F * 1.5)); } }
+  function lift(x, s) {              // how far the blanket is raised at x: always long, soft curves
+    let y = Math.sin(x / W * 5 + T * 1.1) * 4 + Math.sin(x / W * 9 - T * .7) * 2;
+    if (s) { const d = Math.abs(x - s.x) / (F * 1.05); if (d < 1) y += s.swell * (.5 + .5 * Math.cos(d * Math.PI)); }
+    for (const a of actors) for (const [t0, size] of [[a.t, a.size], [a.hop, .6]]) {   // one gentle ring when a fox jumps out or hops
+      const u = T - t0; if (u > 0 && u < 1.8) { const d = Math.hypot(x - stage(a.at), F * .4) / F; y += F * .1 * size * Math.cos(6.28 * (d / 1.5 - u * 1.25)) * Math.exp(-u * 2.6 - d * d / 2.2) * Math.min(1, u * 8); }
     }
     return y;
   }
@@ -3889,14 +3894,14 @@ function opening() {
     g.clearRect(0, 0, W, H);
     let top = edge;                  // leaving: up over everything, a short rest, then down and away
     if (exit) top = exit < .5 ? edge + (-P * 1.2 - edge) * ease(exit / .5) : exit < .66 ? -P * 1.2 : -P * 1.2 + (H + P * 2.4) * ((exit - .66) / .62) ** 2;
-    const L = lump(), n = Math.ceil(W / P) + 1, x0 = (W - n * P) / 2, S = 10, hem = P * .2, sink = (x, d) => top + d - lift(x, L) * Math.exp(-d / (P * 1.7)) * (exit ? 1 - Math.min(1, exit * 2.4) : 1);
+    const L = sneak(), n = Math.ceil(W / P) + 1, x0 = (W - n * P) / 2, S = 10, hem = P * .2, sink = (x, d) => top + d - lift(x, L) * Math.exp(-d / (P * 1.7)) * (exit ? 1 - Math.min(1, exit * 2.4) : 1);
     for (let r = 0; top + r * P < H + P; r++) for (let c = 0; c < n; c++) {
       const a = x0 + c * P, y1 = r * P + hem, y2 = y1 + P + 1, tops = [], shade = g.createLinearGradient(a, 0, a + P, 0); let shaded = false;
       for (let k = 0; k <= S; k++) tops.push(sink(a + k / S * P, y1));
       const patchPath = () => { g.beginPath(); tops.forEach((y, k) => g.lineTo(a + k / S * P, y)); for (let k = S; k >= 0; k--) g.lineTo(a + k / S * P, sink(a + k / S * P, y2)); g.fill(); };
       g.fillStyle = FAB[(c * 3 + r * 7 + (c * r) % 3) % 10][1]; patchPath();
       for (let k = 0; k < S; k++) {   // light falls from the left
-        const slope = (tops[k + 1] - tops[k]) / (P / S), v = Math.min(.34, Math.abs(slope) * .3); if (v > .02) shaded = true;
+        const slope = (tops[k + 1] - tops[k]) / (P / S), v = Math.min(.2, Math.abs(slope) * .55); if (v > .02) shaded = true;
         shade.addColorStop((k + .5) / S, slope < 0 ? `rgba(255,250,235,${v})` : `rgba(30,12,8,${v})`);
       }
       if (shaded) { g.fillStyle = shade; patchPath(); }
@@ -3909,6 +3914,12 @@ function opening() {
     band(hem * .5, hem, '#c23b3b'); band(hem * 1.02, 2.5, '#8f2830'); band(hem * .5, 2, '#ffd9c7', [8, 8]);
   }
   function cast() {
+    const s = sneak(), hemAt = x => edge - lift(x, s) - P * .02;
+    scout.style.opacity = s ? 1 : 0;
+    if (s) {
+      const w = F * .86; scout.style.transform = `translate(${s.x - w / 2}px,${hemAt(s.x) - w * s.up}px) rotate(${s.lean}deg)`; scout.style.setProperty('--lx', s.look * 5 + 'px');
+    }
+    scoutPaws.style.opacity = s && s.eyes > .5 ? 1 : 0; if (s) scoutPaws.style.transform = `translate(${s.x - F * .3}px,${hemAt(s.x) - F * .055 + (1 - s.eyes) * 14}px)`;
     for (const a of actors) {
       const s = F * a.size, u = T - a.t, main = a.size === 1, x = stage(a.at), rest = edge - s * .72;
       let y = edge + s * .4, r = 0, sx = 1;
@@ -3919,7 +3930,8 @@ function opening() {
       const h = T - a.hop; if (h > 0 && h < .55) { y -= F * .5 * Math.sin(h / .55 * 3.14); r = Math.sin(h * 11) * 8; }
       if (exit) y += H * 1.6 * exit * exit * 4;
       a.n.style.transform = `translate(${x - s / 2}px,${y}px) rotate(${r}deg) scale(${sx},${2 - sx})`;
-      a.n.classList.toggle('calm', u > (main ? .95 : .6) && !(h > 0 && h < .6));
+      const calm = u > (main ? .95 : .6) && !(h > 0 && h < .6); a.n.classList.toggle('calm', calm);
+      a.paws.style.opacity = calm && !exit ? 1 : 0; a.paws.style.transform = `translate(${x - s * .25}px,${hemAt(x) - s * .045}px)`;
     }
     const sx = stage(.5), sy = edge - F * .1;
     tiles.forEach((t, i) => {        // the thrown patches tumble up and land as the name
@@ -3928,9 +3940,12 @@ function opening() {
       t.style.opacity = v ? 1 : 0;
       t.style.transform = `translate(${px - x}px,${py - y}px) rotate(${(1 - e) * (i % 2 ? 400 : -400) + (i * 37 % 7 - 3) * v}deg) scale(${(.35 + .65 * e) * squash})`;
     });
-    const sew = part(3.35, 4.2), path = $('thread'), len = path.getTotalLength(), p = path.getPointAtLength(len * sew), p2 = path.getPointAtLength(Math.min(len, len * sew + 1)), p1 = path.getPointAtLength(Math.max(0, len * sew - 1));
-    $('sewn').style.strokeDashoffset = len * (1 - sew); $('sewn').style.strokeDasharray = len;
-    $('needle').setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(p2.y - p1.y, p2.x - p1.x) * 57.3 + (sew === 1 ? Math.sin(T * 2.2) * 7 : 0)}) scale(1.35)`); $('needle').style.opacity = sew ? 1 : 0;
+    // a red binding slips in behind the patches, a needle stitches once round it and leaves
+    el.classList.toggle('bound', T > 3.05);
+    const sew = part(3.3, 4.15), off = ease(part(4.15, 4.5)), path = $('sewn'), len = path.getTotalLength(), at = path.getPointAtLength(len * sew), next = path.getPointAtLength(Math.min(len, len * sew + 2)), prev = path.getPointAtLength(Math.max(0, len * sew - 2));
+    path.style.strokeDasharray = len; path.style.strokeDashoffset = len * (1 - sew);
+    const turn = Math.atan2(next.y - prev.y, next.x - prev.x) * 57.3;
+    $('needle').setAttribute('transform', `translate(${at.x + off * 60} ${at.y - off * 120}) rotate(${turn})`); $('needle').style.opacity = sew && off < 1 ? 1 - off : 0;
     if (T >= 3.7) el.classList.add('ready');
   }
   function frame(now) {
