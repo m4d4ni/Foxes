@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Quilt Foxes</title>
-<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and fabric patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 80 quilts up to 10 by 10, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
+<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 80 quilts up to 10 by 10, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="A cosy logic puzzle: settle one sleepy fox in every row, column and patch of the quilt.">
@@ -27,7 +27,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-
 
 <style>
 #app{height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top,0px)) 14px max(12px,env(safe-area-inset-bottom,0px))}
@@ -124,8 +123,8 @@ p{margin:0}
 @keyframes groove{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 .today .joy{animation-duration:1.1s}
 #grid .fox{position:relative;z-index:1;width:104%;height:104%}
-.see::before,.aim::before{content:"";position:absolute;inset:2px;border-radius:7px;pointer-events:none}
-.see::before{background:#fff8;}
+.aim::before{content:"";position:absolute;inset:2px;border-radius:7px;pointer-events:none}
+#grid.focus button:not(.see):not(.aim)::before{content:"";position:absolute;inset:0;background:#0c2f3694;pointer-events:none;z-index:2}
 .aim::before{box-shadow:0 0 0 4px #3b2418,inset 0 0 0 4px var(--sun);animation:aim 1s ease-in-out infinite;z-index:2}
 @keyframes aim{50%{transform:scale(.9)}}
 </style>
@@ -500,39 +499,27 @@ const unpack = t => {
   p.sol = solutions(p, 1)[0]; return p;
 };
 
-// ---------- Fabrics (one colour and one weave per patch) ----------
+// ---------- Patch colours: plain, with the everyday names that hints use ----------
 const FAB = [
-  ['teal', '#56aaa2', '<path d="M0 10H40M0 30H40" stroke="#3f928a" stroke-width="6"/>'],
-  ['butter', '#f6cf62', '<circle cx="10" cy="10" r="4.500" fill="#e0a92f"/><circle cx="30" cy="30" r="4.500" fill="#e0a92f"/>'],
-  ['rose', '#f3a5b2', '<path d="M20 0V40M0 20H40" stroke="#e27f92" stroke-width="7" opacity=".7"/>'],
-  ['denim', '#6f93cf', '<path d="M-10 30 30 -10M10 50 50 10" stroke="#567bb9" stroke-width="5"/>'],
-  ['cream', '#f8ead0', '<path d="M10 5v10M5 10h10M30 25v10M25 30h10" stroke="#d6b27a" stroke-width="3.500"/>'],
-  ['leaf', '#a5c46f', '<path d="M0 14 10 6 20 14 30 6 40 14M0 34 10 26 20 34 30 26 40 34" fill="none" stroke="#86a84f" stroke-width="4"/>'],
-  ['plum', '#a77bb3', '<path d="M10 0V40M30 0V40" stroke="#8f619c" stroke-width="4"/>'],
-  ['sky', '#b4e1ea', '<path d="M20 8 32 20 20 32 8 20Z" fill="none" stroke="#83c3d2" stroke-width="4"/>'],
-  ['cocoa', '#a27c62', '<path d="M8 12h10M28 32h8M26 10h8M6 30h8" stroke="#866048" stroke-width="4" stroke-linecap="round"/>'],
-  ['cherry', '#cf5a57', '<path d="M20 0V40M0 20H40" stroke="#b04043" stroke-width="3"/>'],
+  ['teal', '#45aa9f'], ['yellow', '#f8d262'], ['pink', '#f7a6bd'], ['blue', '#5b86d4'], ['cream', '#fbeed3'],
+  ['green', '#9ccb68'], ['purple', '#a57ac6'], ['light blue', '#b3e3f4'], ['brown', '#a37a5a'], ['red', '#dd6058'],
 ];
-const DEFS = FAB.map((f, i) => `<pattern id="f${i}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${f[1]}"/>${f[2]}</pattern>`).join('');
 
 function fabric(n, reg, tint) {
   const at = (r, c) => r < 0 || c < 0 || r >= n || c >= n ? -1 : reg[r * n + c];
-  let fill = '', thin = '', seam = '', stitch = '';
+  let fill = '', thin = '', seam = '';
   for (let i = 0; i < n * n; i++) {
     const r = i / n | 0, c = i % n, g = reg[i], x = c * 100, y = r * 100;
-    fill += `<rect x="${x - .5}" y="${y - .5}" width="101" height="101" fill="url(#f${tint[g]})"/>`;
+    fill += `<rect x="${x - .5}" y="${y - .5}" width="101" height="101" fill="${FAB[tint[g]][1]}"/>`;
     // each side: outward step, and the two directions along it
     for (const [dr, dc, ar, ac] of [[-1, 0, 0, 1], [1, 0, 0, 1], [0, -1, 1, 0], [0, 1, 1, 0]]) {
       const other = at(r + dr, c + dc) !== g;
       const X = x + (dc > 0 ? 100 : 0), Y = y + (dr > 0 ? 100 : 0);
       if (!other) { if (dr > 0 || dc > 0) thin += `M${X} ${Y}l${ac * 100} ${ar * 100}`; continue; }
       if (dr > 0 || dc > 0) if (at(r + dr, c + dc) >= 0) seam += `M${X} ${Y}l${ac * 100} ${ar * 100}`;
-      const end = s => at(r + ar * s, c + ac * s) !== g ? 11 : at(r + ar * s + dr, c + ac * s + dc) === g ? -11 : 0;
-      const a = end(-1), b = end(1), ix = X - dc * 11, iy = Y - dr * 11;
-      stitch += `M${ix + ac * a} ${iy + ar * a}L${ix + ac * (100 - b)} ${iy + ar * (100 - b)}`;
     }
   }
-  return `<defs>${DEFS}</defs>${fill}<path d="${thin}" stroke="#3b2418" stroke-opacity=".28" stroke-width="2.500"/><path d="${seam}" stroke="#3b2418" stroke-width="6" stroke-linecap="square"/><path d="${stitch}" stroke="#fffaf0" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" fill="none"/>`;
+  return `${fill}<path d="${thin}" stroke="#3b2418" stroke-opacity=".22" stroke-width="2.500"/><path d="${seam}" stroke="#3b2418" stroke-width="6" stroke-linecap="square"/>`;
 }
 
 // ---------- Foxes: one rig, five coats, four moods (sleep, up, joy, peek) ----------
@@ -674,7 +661,7 @@ function open(key) {
 const foxes = () => G.m.flatMap((v, i) => v === 'f' ? [i] : []);
 const patch = k => FAB[G.tint[k]][0];
 // every patch keeps its own fox, and pale foxes avoid pale cloth
-const coatOf = k => { const c = (G.coat + k) % COATS.length; return c === 1 && [4, 7].includes(G.tint[k]) ? 2 : c === 3 && [1, 4].includes(G.tint[k]) ? 0 : c === 4 && [8, 9].includes(G.tint[k]) ? 1 : c; };
+const coatOf = k => { const c = (G.coat + k) % COATS.length; return c === 1 && [4, 7].includes(G.tint[k]) ? 2 : c === 3 && [1, 4].includes(G.tint[k]) ? 0 : c === 4 && [8, 9].includes(G.tint[k]) ? 1 : c === 0 && G.tint[k] === 9 ? 1 : c; };
 function shaded() {                 // squares a placed fox already rules out
   const {n, reg} = G.p, out = new Set();
   if (S.set.auto) for (const a of foxes()) for (let j = 0; j < n * n; j++)
@@ -695,6 +682,7 @@ function draw() {
     el.setAttribute('aria-label', `Row ${i / n + 1 | 0}, column ${i % n + 1}, ${patch(reg[i])} patch: ` + (look[0] === 'b' ? `button ${clue[i]}` : look[0] === 'f' ? 'fox' : look === 'w' ? 'wrong square' : look ? 'crossed' : 'empty'));
     G.seen[i] = look;
   }
+  $('grid').classList.toggle('focus', !!tip?.show);
   clock(); $('undo').disabled = !G.past.length || G.won;
   $('act').hidden = !tip?.act; $('act').textContent = tip?.act || '';
   $('say').textContent = tip?.text || idle();
@@ -706,7 +694,7 @@ function idle() {
   if (f) return `${n - f} more fox${n - f > 1 ? 'es' : ''} to settle.`;
   if (G.m.includes('x')) return 'Sure about a square? Double-tap it to lay a fox.';
   if (Object.keys(G.p.clue).length) return 'A button counts the foxes touching it, corners included. No fox sleeps on a button.';
-  return 'One fox in every row, column and patch, never touching. Tap to cross out, double-tap for a fox.';
+  return 'One fox in every row, column and color, never touching. Tap to cross out, double-tap for a fox.';
 }
 const mmss = s => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
 function clock() { 
@@ -877,9 +865,9 @@ const newFree = () => `F${F.n}${F.h === 3 && F.n > 7 ? 1 : F.b}${F.h}-${[...cryp
 function celebrate(old) {
   [523, 659, 784, 1047].forEach((f, i) => note(f, i * .13, .4));
   const key = G.key, p = G.p, best = S.solved[key];
-  $('winArt').innerHTML = `<svg viewBox="0 0 360 150" aria-hidden="true"><defs>${DEFS}</defs><circle cx="296" cy="36" r="22" fill="#ffcf5a"/><circle cx="286" cy="30" r="20" fill="#123f47"/>
+  $('winArt').innerHTML = `<svg viewBox="0 0 360 150" aria-hidden="true"><circle cx="296" cy="36" r="22" fill="#ffcf5a"/><circle cx="286" cy="30" r="20" fill="#123f47"/>
 <g fill="#fff6e6"><circle cx="40" cy="34" r="2.500"/><circle cx="96" cy="16" r="2"/><circle cx="196" cy="20" r="2.500"/><circle cx="336" cy="74" r="2"/><circle cx="244" cy="44" r="2"/></g>
-${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${k * 60}" y="${112 + (k % 2) * 4}" width="60" height="44" fill="url(#f${G.tint[k]})" stroke="#3b2418" stroke-width="3"/>`).join('')}
+${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${k * 60}" y="${112 + (k % 2) * 4}" width="60" height="44" fill="${FAB[G.tint[k]][1]}" stroke="#3b2418" stroke-width="3"/>`).join('')}
 ${[0, 1, 2].map(k => `<g transform="translate(${26 + k * 106} ${40 + (k % 2) * 6}) scale(.92)">${foxArt(G.coat + k, 'sleep')}</g>`).join('')}</svg>`;
   const t = mmss(G.s);
   $('winSay').textContent = `${G.name} finished in ${t}` + (G.h ? ` with ${G.h} hint${G.h > 1 ? 's' : ''}.` : ' without a single hint.') + (G.c === 3 ? ' All three hearts intact!' : ` ${G.c} heart${G.c > 1 ? 's' : ''} left.`) + (old && G.s >= old.s ? ` Your best is ${mmss(best.s)}.` : old ? ' A new best time!' : '');
@@ -911,7 +899,7 @@ function streak() {
 }
 const mini = (n, letters, foxAt, awake, extra = '') => `<svg viewBox="0 0 ${n * 100} ${n * 100}" aria-hidden="true">${fabric(n, [...letters].map(Number), [0, 1, 2, 3, 4])}${foxAt.map((i, k) => `<g transform="translate(${i % n * 100} ${(i / n | 0) * 100})">${foxArt(k, awake ? 'up' : 'sleep')}</g>`).join('')}${extra}</svg>`;
 $('rules').innerHTML = [
-  [mini(3, '001021221', [1, 5, 6], false), 'Lay one fox in every row, every column and every fabric patch.'],
+  [mini(3, '001021221', [1, 5, 6], false), 'Lay one fox in every row, every column and every color patch.'],
   [mini(3, '001022122', [0, 4], true), 'Foxes never touch, not even at the corners.'],
   [mini(3, '000111222', [0, 5], false, `<g transform="translate(100 100)">${buttonArt(2)}</g>`), 'A button shows how many foxes touch it. No fox sleeps on a button.'],
 ].map(([a, t]) => `<div class="rule">${a}<p>${t}</p></div>`).join('') + '<p>Difficulty is graded by the hardest thinking a quilt needs: Easy takes single steps, Hard makes patches share rows, Expert asks “what if?”</p><p style="margin-top:10px">Tap to cross a square out, tap again to clear it. Drag to cross out many. Double-tap to lay a fox.</p><p style="margin-top:10px">Every quilt has one answer and three hearts. A fox on a wrong square costs a heart. Lose all three and the quilt starts over.</p>';
