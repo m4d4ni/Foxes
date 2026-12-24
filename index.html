@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Quilt Foxes</title>
-<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 2,400 quilts from 5 by 5 to 10 by 10, 50 for each size, difficulty and button choice, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo, a gentle original lullaby, a confetti party for every finished quilt, gold hearts to earn, 48 hats for the fox, and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
+<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 2,400 quilts from 5 by 5 to 10 by 10, 50 for each size, difficulty and button choice, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo, a gentle original lullaby, an animated opening with a fox running under the blanket, a 30-second tutorial, a confetti party for every finished quilt, gold hearts to earn, 48 hats for the fox, and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="A cosy logic puzzle: settle one sleepy fox in every row, column and patch of the quilt.">
@@ -27,6 +27,38 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outli
 p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:50;overflow:hidden;touch-action:manipulation;cursor:pointer}
+#splash .sky{position:absolute;inset:0;background:linear-gradient(#0b2a32,#174f59 70%)}
+#splash .sky i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6e6;animation:star 3s ease-in-out infinite}@keyframes star{50%{opacity:.25;transform:scale(.6)}}
+#splash .moon{position:absolute;right:8%;top:calc(env(safe-area-inset-top,0px) + 2.500%);--m:clamp(40px,11vmin,80px);width:var(--m);aspect-ratio:1;border-radius:50%;box-shadow:inset calc(var(--m)*-.3) calc(var(--m)*-.1) 0 0 #ffcf5a;transform:rotate(12deg)}
+#sign{--t:min(15.500vw,11.500vh,96px);position:absolute;left:50%;top:max(calc(env(safe-area-inset-top,0px) + 15.500%),62px);transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,var(--t));z-index:1}
+#sign span{width:var(--t);height:var(--t);display:grid;place-items:center;font:800 calc(var(--t)*.68)/1 Grandstander,"Arial Rounded MT Bold",sans-serif;padding-top:.12em;color:#3b2418;border-radius:calc(var(--t)*.12);box-shadow:inset 0 0 0 2px #3b2418,0 3px 0 #08222a;position:relative;opacity:0;will-change:transform}
+#sign span::after{content:"";position:absolute;inset:calc(var(--t)*.085);border:1.500px dashed #fffaf0;border-radius:calc(var(--t)*.08);opacity:.85}
+#stitch{position:absolute;left:50%;top:max(calc(env(safe-area-inset-top,0px) + 15.500%),62px);--t:min(15.500vw,11.500vh,96px);width:calc(var(--t)*6);height:calc(var(--t)*2.8);margin-left:calc(var(--t)*-3);margin-top:calc(var(--t)*-.4);z-index:1;overflow:visible;pointer-events:none}
+#cast{position:absolute;inset:0;z-index:2}.actor{position:absolute;left:0;top:0;will-change:transform}.actor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.actor .joy{animation:none}.actor .up .hd{animation:look 5s ease-in-out infinite}.actor>svg+svg,.actor.calm>svg:first-child{opacity:0}.actor.calm>svg+svg{opacity:1}
+#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+#door{position:absolute;inset:auto 0 max(calc(env(safe-area-inset-bottom,0px) + 5%),18px);z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+#splash.ready #door{opacity:1;transform:none;pointer-events:auto}#splash.leaving #door{opacity:0;transform:translateY(30px);pointer-events:none;transition-duration:.18s}
+#door button{width:min(100%,300px);min-height:56px;border-radius:18px;color:#3b2418;box-shadow:0 0 0 3px #3b2418,0 7px 0 3px #3b2418}#door button:active{transform:translateY(4px);box-shadow:0 0 0 3px #3b2418,0 3px 0 3px #3b2418}
+#play1{background:#ffcf5a;padding:8px 14px}#play1 b{display:block;font:800 25px/1.1 Grandstander,sans-serif;padding-top:3px}#play1 span{font-size:15px;font-weight:600}
+#play2{background:#fbeed6;font-size:17px}#play2 small{font-size:14px;font-weight:600;color:#75503c}
+#splash.fresh #play2{animation:nudge 2s 1.5s ease-in-out infinite}
+#splash.bare .sky,#splash.bare #sign,#splash.bare #stitch,#splash.bare #cast{visibility:hidden}
+@media(max-height:480px){#sign,#stitch{top:max(calc(env(safe-area-inset-top,0px) + 6%),18px)}#door{flex-direction:row;justify-content:center;bottom:max(env(safe-area-inset-bottom,0px),16px)}#door button{width:auto;min-width:190px;min-height:50px;padding:6px 18px}}
+</style>
+<div id="splash">
+<div class="sky"><div class="moon"></div><i style="left:12%;top:9%"></i><i style="left:30%;top:5%;animation-delay:-1s"></i><i style="left:66%;top:8%;animation-delay:-2s"></i><i style="left:7%;top:33%;animation-delay:-.6s"></i><i style="left:93%;top:36%;animation-delay:-1.700s"></i><i style="left:20%;top:47%;animation-delay:-2.400s"></i><i style="left:80%;top:50%;animation-delay:-.3s"></i><i style="left:50%;top:7%;animation-delay:-1.400s"></i></div>
+<div id="sign" role="img" aria-label="Quilt Foxes"></div>
+<svg id="stitch" viewBox="0 0 600 280" aria-hidden="true"><defs><mask id="sewnMask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="720" height="400"><path id="sewn" d="M470 265C360 256 210 256 110 264S12 232 22 150 30 18 120 18 420 26 500 18 592 60 578 140 596 236 560 262 520 290 536 318" fill="none" stroke="#fff" stroke-width="16"/></mask></defs>
+<path id="thread" d="M470 265C360 256 210 256 110 264S12 232 22 150 30 18 120 18 420 26 500 18 592 60 578 140 596 236 560 262 520 290 536 318" fill="none" stroke="#ffcf5a" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 13" mask="url(#sewnMask)"/>
+<g id="needle" style="opacity:0"><path d="M-46 0Q-10-5.500 34 0Q-10 5.500-46 0Z" fill="#e8f0f2" stroke="#3b2418" stroke-width="2.500" stroke-linejoin="round"/><ellipse cx="-32" cy="0" rx="6" ry="1.600" fill="#3b2418"/></g></svg>
+<div id="cast"></div><canvas id="cloth" aria-hidden="true"></canvas>
+<div id="door"><button id="play1"></button><button id="play2">How to play <small>in 30 seconds</small></button></div>
+</div>
+
 
 <style>
 /* --B is the board's width. The headboard, fox, hearts, lettering and borders are all fractions of it,
@@ -230,9 +262,9 @@ dialog::backdrop{background:#061c21cc}
 .row label{flex:1}.row input{flex:0 1 46%;height:44px;accent-color:#23757f;touch-action:pan-y}
 .rule{display:flex;gap:14px;align-items:center;padding:8px 0}.rule svg{width:78px;height:78px;flex:none;overflow:visible}
 /* pop-ups in the middle of the screen: the dialog is the whole screen, the card sits in its centre */
-#win,#lose{max-width:none;max-height:none;width:100%;height:100%;margin:0;border-radius:0;background:none;overflow:hidden auto;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
-#win[open],#lose[open]{display:grid;place-items:center}
-#win::backdrop,#lose::backdrop{background:#061c21d9;animation:dim .4s}@keyframes dim{from{opacity:0}}
+#win,#lose,#tour{max-width:none;max-height:none;width:100%;height:100%;margin:0;border-radius:0;background:none;overflow:hidden auto;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+#win[open],#lose[open],#tour[open]{display:grid;place-items:center}
+#win::backdrop,#lose::backdrop,#tour::backdrop{background:#061c21d9;animation:dim .4s}@keyframes dim{from{opacity:0}}
 .card{position:relative;width:min(100%,clamp(400px,min(36vw,62vh),480px));border-radius:30px;background:var(--linen);color:var(--thread);text-align:center;box-shadow:0 0 0 8px #c23b3b,0 0 0 11px #8f2830,0 18px 0 8px #061c2180;animation:card .75s cubic-bezier(.2,1.5,.4,1) both}
 .card::after{content:"";position:absolute;inset:-4.500px;border:2px dashed #ffd9c7;border-radius:34px;pointer-events:none;opacity:.8}
 @keyframes card{0%{transform:translateY(60px) scale(.3) rotate(-7deg);opacity:0}55%{opacity:1}100%{transform:none}}
@@ -252,11 +284,24 @@ dialog::backdrop{background:#061c21cc}
 .drop{animation:drop .8s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.35s + var(--i)*.14s)}@keyframes drop{from{transform:translateY(-190px)}}
 .flag{transform-box:fill-box;transform-origin:50% 0;animation:flap 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.23s)}@keyframes flap{50%{transform:rotate(9deg) scaleY(.93)}}
 .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 1.7s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}@keyframes twinkle{50%{transform:scale(.35);opacity:.4}}
+#tour .card{--L:min(100vw - 72px,340px,100vh - 372px);display:flex;flex-direction:column;align-items:center;padding:0 0 18px}#tour .words{width:100%;padding:14px 18px 10px;display:flex;flex-direction:column}
+#steps{display:flex;gap:4px}#steps i{flex:1;height:5px;border-radius:3px;background:#e2caa0;overflow:hidden}#steps b{display:block;height:100%;width:0;background:#e8751f}
+.tourTop{display:flex;align-items:center;gap:10px;margin-top:8px}.words .tourTop h2{outline:0;font-size:clamp(17px,5.600vw,23px);padding-top:4px;flex:1;text-align:start}#lessonHearts{display:flex;gap:2px}#lessonHearts svg{width:23px;height:21px;overflow:visible}#lessonHearts .snap{animation:crack .9s ease-out}
+.tourTop .close{flex:none}
+#lessonSay{font-size:17px;line-height:1.35;min-height:4.4em;padding-top:.3em;text-wrap:balance}#lessonSay b{color:#b8431a}
+#lessonNav{display:flex;justify-content:center;gap:10px}#lessonNav button{width:58px;height:44px;border-radius:14px;background:#f1dcb6;display:grid;place-items:center}#lessonNav button:disabled{opacity:.35}#lessonNav svg{width:22px;height:22px}#lessonNav[hidden]{display:none}
+#tour.ended #lessonSay{min-height:0;font:800 22px/1.2 Grandstander,sans-serif;padding:6px 0 0}#lessonEnd p{font-size:15px;color:#75503c;margin:0 0 12px}
+#lessonBox{position:relative;width:var(--L);height:var(--L);border-radius:16px;box-shadow:0 0 0 7px #c23b3b,0 0 0 9px #8f2830;flex:none;margin:8px 0 2px;background:var(--linen)}#reach{position:absolute;inset:-60px -40px -14px;overflow:hidden;pointer-events:none;z-index:3}
+#lessonCloth{position:absolute;inset:0;width:100%;height:100%;border-radius:12px}
+#lesson{position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);touch-action:manipulation}#lesson button{position:relative;touch-action:manipulation}#lesson button svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}#lesson button::after{content:"";position:absolute;inset:0;pointer-events:none;transition:background .2s,box-shadow .2s}
+#lesson .dim::after{background:#0c2f369c}#lesson .lit::after{box-shadow:inset 0 0 0 4px #fffaf0}#lesson .beckon::after{box-shadow:inset 0 0 0 5px var(--sun);animation:aim 1s ease-in-out infinite}#lesson .no{animation:no .35s}
+#hand{position:absolute;width:calc(var(--L)*.17);height:calc(var(--L)*.31);margin-left:calc(var(--L)*-.085);margin-top:calc(var(--L)*-.02);pointer-events:none;transition:opacity .25s;z-index:3}#hand>svg{width:100%;height:100%;overflow:visible;transition:transform .09s;transform-origin:50% 100%}#hand.hit>svg{transform:scale(.9) translateY(-4%)}
+.ring{position:absolute;left:50%;top:14%;width:calc(var(--L)*.24);height:calc(var(--L)*.24);margin:calc(var(--L)*-.12);border-radius:50%;border:4px solid #fffaf0;animation:ring .55s ease-out both;z-index:-1}@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.25);opacity:0}}
 #party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #lose .scene{aspect-ratio:400/160;background:#0c2f36}
 @media(max-height:600px) and (max-width:519px){.scene{aspect-ratio:400/176}.words{padding:8px 16px 12px}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0 10px}.words .quiet{min-height:40px;margin-top:4px}.two{margin-top:10px}.two button{min-height:42px}#prize:not(.yes){display:none}#prize{margin:0 0 8px;font-size:13.500px}#prize.yes{padding:5px 10px}.rich #winName,.rich #winSay{display:none}.rich #prize{margin-top:8px}}
-@media(max-height:560px) and (min-width:520px){.scene>svg:not(.bunt){width:112%;left:-6%}.card{width:min(100%,640px);display:grid;grid-template-columns:44% 1fr}.scene,#lose .scene{aspect-ratio:auto;min-height:100%;border-radius:30px 0 0 30px}.words{padding:12px 16px;align-self:center}.words h2{font-size:clamp(20px,3.700vw,27px)}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0}.words .wide{min-height:44px}.words .quiet{min-height:38px;margin-top:4px}.two{margin-top:8px}.two button{min-height:40px}#prize:not(.yes){display:none}#prize{margin:0 0 6px;font-size:13.500px}#prize.yes{padding:4px 10px}#prize .capz{width:36px;height:33px}.rich #winName,.rich #winSay{display:none}.rich #prize{margin-top:8px}}
-@media(max-height:350px) and (min-width:520px){#win .stats div{font-size:12.500px;padding:3px}#win .stats b{height:21px;font-size:17px}#win .words{padding:6px 12px}#prize.yes{font-size:12.500px;line-height:1.2}}
+@media(max-height:560px) and (min-width:520px){#tour .card{--L:min(46vw,100vh - 76px,300px);width:min(100%,720px);display:grid;grid-template-columns:auto 1fr;padding:14px 0 14px 20px;align-items:center}#lessonBox{grid-area:1/1;margin:8px}#tour .words{grid-area:1/2;padding:4px 16px}#lessonSay{font-size:16px}#lessonEnd p{font-size:14px;margin-bottom:8px}.scene>svg:not(.bunt){width:112%;left:-6%}.card{width:min(100%,640px);display:grid;grid-template-columns:44% 1fr}.scene,#lose .scene{aspect-ratio:auto;min-height:100%;border-radius:30px 0 0 30px}.words{padding:12px 16px;align-self:center}.words h2{font-size:clamp(20px,3.700vw,27px)}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0}.words .wide{min-height:44px}.words .quiet{min-height:38px;margin-top:4px}.two{margin-top:8px}.two button{min-height:40px}#prize:not(.yes){display:none}#prize{margin:0 0 6px;font-size:13.500px}#prize.yes{padding:4px 10px}#prize .capz{width:36px;height:33px}.rich #winName,.rich #winSay{display:none}.rich #prize{margin-top:8px}}
+@media(max-height:350px) and (min-width:520px){#lessonEnd p{display:none}.words .tourTop h2{font-size:15px}#lessonHearts svg{width:19px;height:18px}#tour.ended #lessonSay{margin-bottom:10px}#win .stats div{font-size:12.500px;padding:3px}#win .stats b{height:21px;font-size:17px}#win .words{padding:6px 12px}#prize.yes{font-size:12.500px;line-height:1.2}}
 #prize{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14.500px;line-height:1.25;color:#75503c;margin:-4px 0 14px;text-align:start}#prize svg{flex:none;width:28px;height:26px;overflow:visible}
 #prize.yes{background:#ffe29a;box-shadow:inset 0 0 0 2px #e8ab22;border-radius:14px;padding:8px 12px;color:var(--thread);font-weight:600;animation:chip .6s 1.5s cubic-bezier(.3,1.7,.5,1) both}#prize.yes>svg{animation:spin 1.1s 1.7s cubic-bezier(.3,1.4,.5,1) both}#prize .capz{width:44px;height:40px}
 @keyframes spin{from{transform:rotateY(540deg) scale(.4)}}.pips{display:flex;gap:2px}.pips svg{width:17px!important;height:16px!important}
@@ -278,10 +323,15 @@ claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:
 <button id="free" class="cta wide">Sew a new quilt</button>
 <h3 id="goldT">Gold hearts <small id="goldN"></small></h3><div id="goldBox"></div>
 <h3>Fox hats <small id="hatN"></small></h3><div id="hats"></div>
-<h3>How to play</h3><div id="rules"></div>
+<h3>How to play</h3><button id="again1" class="cta wide">Watch the 30-second tour</button><div id="rules"></div>
 <h3>Settings</h3><div id="sets"></div>
 <div class="foot"><span id="sync">Progress is saved on this device.</span><claude-share></claude-share></div>
 </div></dialog>
+<dialog id="tour" aria-labelledby="tourT"><div class="card"><div class="words"><div id="steps" aria-hidden="true"></div><div class="tourTop"><h2 id="tourT" tabindex="-1" autofocus>How to play</h2><div id="lessonHearts" role="img" aria-label="Three hearts"></div><button id="lessonX" class="close" aria-label="Close">✕</button></div><p id="lessonSay" aria-live="polite"></p>
+<div id="lessonNav"><button id="back1" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5 8 12 15 19" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="pause1"></button><button id="fwd1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div id="lessonEnd" hidden><p>Stuck later? Tap <b>Hint</b> and it explains the next step. A button with a number counts the foxes touching it.</p><button id="lessonGo" class="cta wide"></button><button id="lessonAgain" class="quiet">Watch it again</button></div></div>
+<div id="lessonBox"><svg id="lessonCloth" aria-hidden="true"></svg><div id="lesson"></div><div id="reach" aria-hidden="true"><div id="hand"><svg viewBox="0 0 60 110"><path d="M13 30Q13 6 30 6T47 30L50 112H10Z" fill="#f07a32"/><path d="M12 48Q10 6 30 6T48 48Q30 60 12 48Z" fill="#4a2115"/><ellipse cx="30" cy="33" rx="9" ry="7.500" fill="#ff8f7a"/><circle cx="19" cy="21" r="4.200" fill="#ff8f7a"/><circle cx="30" cy="16.500" r="4.500" fill="#ff8f7a"/><circle cx="41" cy="21" r="4.200" fill="#ff8f7a"/></svg></div></div></div></div></dialog>
+
 <dialog id="win" aria-labelledby="winT"><canvas id="party" aria-hidden="true"></canvas><div class="card"><div class="scene" id="winArt"></div><div class="words"><h2 id="winT" aria-label="All foxes found!"></h2><p id="winName"></p><div class="stats" id="stats"></div><p id="winSay"></p><div id="prize"></div><button id="next" class="cta wide"></button><div class="two"><button id="shelfBtn">Quilt list</button><button id="look">See the board</button></div></div></div></dialog>
 
 <dialog id="lose" aria-labelledby="loseT"><div class="card"><div class="scene" id="loseArt"></div><div class="words"><h2 id="loseT">Out of hearts</h2><p id="loseSay">The foxes are wide awake. Same quilt, fresh start?</p><button id="loseMain" class="cta wide"></button><div class="two"><button id="loseAlt"></button><button id="other">Quilt list</button></div></div></div></dialog>
@@ -3115,7 +3165,7 @@ function hatArt(c) {                // drawn on the fox's head: its crown is nea
 
 // ---------- Saved progress ----------
 const $ = id => document.getElementById(id);
-const S = {solved: {}, boards: {}, earn: {}, used: {}, last: '5Ep1', set: {sound: true, auto: true, clock: true, music: true, vol: 50, list: '5Ep', hat: '', run: 0, on: ''}, at: 0};
+const S = {solved: {}, boards: {}, earn: {}, used: {}, last: '5Ep1', set: {sound: true, auto: true, clock: true, music: true, vol: 50, list: '5Ep', hat: '', run: 0, on: '', intro: true}, at: 0};
 const locked = k => { const l = levelOf(k); return !!l && !S.solved[k] && l.i !== frontier(l.c); };
 const frontier = c => LEVELS[c].findIndex((_, i) => !S.solved[c + (i + 1)]);   // the one open quilt of a list, -1 when all are done
 const doneIn = c => LEVELS[c].filter((_, i) => S.solved[c + (i + 1)]).length;
@@ -3245,6 +3295,7 @@ async function connect() {
   cloud = doc; dress(); welcome();
   $('sync').textContent = 'Progress is saved to your Claude account.';
   if (got.exists && !moved) { if (fresh) open(S.last); else if (S.boards[G.key]) open(G.key); }
+  if (door.open) door.label();
   if (S.at) push();
 }
 
@@ -3360,7 +3411,7 @@ function clock() {
     $('wax').setAttribute('aria-label', G.g === 1 ? 'Playing on a gold heart' : `${G.c} of 3 hearts left`); G.shown = G.c + '|' + G.g;
   }
 }
-setInterval(() => { if (G && !G.won && (moved || inRun()) && !document.hidden && !document.querySelector('dialog[open]')) { G.s++; clock(); if (inRun() && G.e + G.s === RUSH) lateRun(); } }, 1000);
+setInterval(() => { if (G && !G.won && (moved || inRun()) && !door.open && !document.hidden && !document.querySelector('dialog[open]')) { G.s++; clock(); if (inRun() && G.e + G.s === RUSH) lateRun(); } }, 1000);
 
 function change(edits) {            // edits: [[cell, value]]
   edits = edits.filter(([i, v]) => !(i in G.p.clue) && !'fw'.includes(G.m[i]) && G.m[i] !== v);
@@ -3667,7 +3718,7 @@ function pop(x, y, count, aim, spread) {   // aim: sideways push, spread: how wi
 }
 const heartPath = new Path2D('M0 9C-8 3-10-1-10-4C-10-8-7-9.500-5-9.500C-2.500-9.500-.8-8 0-6C.8-8 2.500-9.500 5-9.500C7-9.500 10-8 10-4C10-1 8 3 0 9Z'), starPath = new Path2D(STAR);
 function fly(now) {
-  const cv = $('party'), dt = Math.min(.034, (now - flying) / 1000), q = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  const cv = $('party'), dt = Math.max(0, Math.min(.034, (now - flying) / 1000)), q = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
   if (!$('win').open || !flakes.length) { flakes = []; flying = 0; cv.width = cv.width; return; }
   flying = now;
   if (cv.width !== Math.round(W * q) || cv.height !== Math.round(H * q)) { cv.width = Math.round(W * q); cv.height = Math.round(H * q); }
@@ -3711,6 +3762,206 @@ function rescue() {
 }
 $('other').onclick = () => { $('lose').close(); toShelf(); };
 
+// ---------- How to play in 30 seconds: a tiny quilt that plays itself, then hands over ----------
+const LESSON = {n: 4, reg: [2, 0, 1, 1, 2, 2, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3], tint: [1, 3, 5, 2], sol: [1, 7, 8, 14]};
+const SCENES = [
+  [0, 'One fox hides in every <b>color</b>, every <b>row</b> and every <b>column</b>.'],
+  [5.5, 'Yellow has only one square, so its fox must be there. <b>Double-tap</b> to lay it.'],
+  [11.5, 'Foxes never share a row or column, and they <b>never touch</b>. Those squares get crossed out.'],
+  [17, 'Now blue has only one square left. Double-tap again!'],
+  [21.5, 'Want to rule a square out yourself? <b>Tap once</b> to cross it out.'],
+  [25.5, 'Careful: a fox on a wrong square costs you <b>one of your 3 hearts</b>.'],
+  [30, 'Your turn! Two foxes are left. <b>Double-tap</b> where they sleep.'],
+];
+function tour() {
+  const {n, reg, tint, sol} = LESSON, box = $('tour'), grid = $('lesson'), T0 = SCENES.map(s => s[0]), YOU = T0[6];
+  const near = i => nbs(n)[i], ruled = f => reg.map((k, j) => j !== f && (k === reg[f] || (j / n | 0) === (f / n | 0) || j % n === f % n || near(f).includes(j)));
+  // what happens when: [time, square, mark]
+  const plot = [[8.6, 1, 'f'], ...[0, 2, 3].map((j, k) => [12.4 + k * .2, j, 'a']), ...[5, 9, 13].map((j, k) => [13.6 + k * .2, j, 'a']), ...[4, 6].map((j, k) => [14.8 + k * .3, j, 'a']), [19.3, 7, 'f'], ...[10, 11, 15].map((j, k) => [20 + k * .2, j, 'a']), [23.6, 12, 'x']];
+  const taps = [8.3, 8.55, 19, 19.25, 23.55], paw = [[6.2, 2, 5.2], [7.7, 1.5, .5], [9.1, 1.5, .5], [9.9, 2.6, 5.2], [17.6, 3.4, 5.2], [18.6, 3.5, 1.5], [19.8, 3.5, 1.5], [20.6, 3.2, 5.2], [22.3, 1.4, 5.2], [23.1, .5, 3.5], [24.1, .5, 3.5], [24.9, 1, 5.2]];
+  const spot = t => {                // which squares are in the light
+    if (t > .7 && t < 2.5) return reg.map(k => k === ((t - .7) / .45 | 0));
+    if (t > 2.6 && t < 3.8) return reg.map((_, j) => (j / n | 0) === ((t - 2.6) / .3 | 0));
+    if (t > 3.9 && t < 5.1) return reg.map((_, j) => j % n === ((t - 3.9) / .3 | 0));
+    if (t > 5.8 && t < 8.6) return reg.map(k => k === 0);
+    if (t > 17.2 && t < 19.3) return reg.map(k => k === 1);
+  };
+  let t = 0, last = 0, paused = false, marks = [], mine = {}, shown = [], scene = -1, press = {i: -1, t: 0}, waiting = 0, done = false, raf = 0, heart = 3;
+  $('lessonCloth').setAttribute('viewBox', `0 0 ${n * 100} ${n * 100}`); $('lessonCloth').innerHTML = fabric(n, reg, tint);
+  grid.innerHTML = reg.map((_, i) => `<button data-i="${i}" aria-label="Row ${(i / n | 0) + 1}, column ${i % n + 1}, ${FAB[tint[reg[i]]][0]}"></button>`).join('');
+  $('steps').innerHTML = SCENES.map(() => '<i><b></b></i>').join('');
+  const hearts = k => { heart = k; $('lessonHearts').innerHTML = [0, 1, 2].map(j => HEART.replace('FILL', j < k ? '#e2474b' : '#cdb48c').replace('<svg', `<svg class="${j === k ? 'snap' : ''}"`)).join(''); };
+  hearts(3);
+  function paint() {
+    const now = Array(n * n).fill(''); plot.forEach(([at, j, m]) => { if (t >= at) now[j] = m; });
+    if (t >= YOU) for (const f in mine) { now[f] = 'f'; ruled(+f).forEach((r, j) => { if (r && !now[j]) now[j] = 'a'; }); }
+    const lit = spot(t), cells = grid.children;
+    now.forEach((m, j) => {
+      const look = m + (m === 'f' && done ? 'joy' : ''), el = cells[j], cls = lit ? lit[j] ? 'lit' : 'dim' : t >= YOU && waiting > 6 && !done && !m ? 'beckon' : '';
+      if (el.className !== cls) el.className = cls;
+      if (shown[j] === look) return;
+      el.innerHTML = m === 'f' ? svg(foxArt([0, 2, 3, 4][reg[j]], done ? 'joy' : 'sleep'), shown[j] === undefined ? 'fox' : 'fox land').replace('<svg', `<svg style="--d:${(j / n | 0) * .09}s"`) : m ? svg(CROSS, m === 'x' ? 'x pop' : 'x auto pop') : '';
+      shown[j] = look;
+    });
+    // the paw glides between its marks and presses on each tap
+    let a = paw[0], b = paw[0]; for (const p of paw) { if (p[0] <= t) a = p; if (p[0] >= t) { b = p; break; } }
+    const u = b[0] === a[0] ? 0 : (t - a[0]) / (b[0] - a[0]), e = u * u * (3 - 2 * u), hit = taps.some(k => t >= k && t < k + .13);
+    $('hand').style.opacity = t > paw[0][0] && t < paw.at(-1)[0] ? 1 : 0;
+    $('hand').style.left = `calc(40px + var(--L)*${(a[1] + (b[1] - a[1]) * e) / 4})`; $('hand').style.top = `calc(60px + var(--L)*${(a[2] + (b[2] - a[2]) * e) / 4})`; $('hand').classList.toggle('hit', hit);
+    const want = t >= 26.8 && t < YOU ? 2 : 3; if (want !== heart) { hearts(want); if (want === 2) note(196, 0, .6); }
+    [...$('steps').children].forEach((s, k) => s.firstChild.style.width = 100 * Math.max(0, Math.min(1, (t - T0[k]) / ((T0[k + 1] || YOU + .001) - T0[k]))) + '%');
+    const k = T0.findLastIndex(x => t >= x);
+    if (k !== scene) { scene = k; if (!done) $('lessonSay').innerHTML = SCENES[k][1]; $('back1').disabled = !k; $('fwd1').disabled = k > 5; $('pause1').disabled = k > 5; }
+  }
+  function tick(now) {
+    if (!box.open) { raf = 0; return; }
+    const dt = Math.max(0, Math.min(.1, (now - last) / 1000 || 0)), before = t; last = now;
+    if (!paused && t < YOU) t = Math.min(YOU, t + dt); else if (t >= YOU && !done) waiting += dt;
+    for (const k of taps) if (before < k && t >= k) { note(k === 8.55 || k === 19.25 ? 698 : 440, 0, .6, .7); $('hand').insertAdjacentHTML('beforeend', '<i class="ring"></i>'); setTimeout(() => $('hand').querySelector('.ring')?.remove(), 600); }
+    paint(); raf = requestAnimationFrame(tick);
+  }
+  const jump = k => { t = T0[Math.max(0, Math.min(6, k))]; mine = {}; done = false; waiting = 0; shown = shown.map(() => undefined); scene = -1; $('lessonEnd').hidden = true; $('lessonNav').hidden = false; box.classList.remove('ended'); paint(); };
+  const pause = v => { paused = v; $('pause1').setAttribute('aria-label', v ? 'Play' : 'Pause'); $('pause1').innerHTML = v ? '<svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4V20M17 4V20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>'; };
+  $('back1').onclick = () => jump(t - T0[Math.max(0, scene)] < 1.2 ? scene - 1 : scene); $('fwd1').onclick = () => jump(scene + 1); $('pause1').onclick = () => pause(!paused);
+  const say = x => { $('lessonSay').innerHTML = x; };
+  function lay(i) {
+    if (!sol.includes(i) || shown[i] === 'f') return refuse(i);
+    mine[i] = 1; waiting = 0; paint(); note(523, 0, .9); note(698, .09, 1.1);
+    if (Object.keys(mine).length < 2) return say('Yes! One more.');
+    done = true; S.set.toured = 1; save();
+    setTimeout(() => { if (!box.open || !done) return; fanfare(); shown = shown.map(v => v[0] === 'f' ? '?' : v); say('You know how to play!'); $('lessonNav').hidden = true; $('lessonEnd').hidden = false; box.classList.add('ended'); paint(); $('lessonGo').focus({preventScroll: true}); }, 900);
+  }
+  function refuse(i) { const c = grid.children[i]; c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); note(196, 0, .3); if (shown[i][0] !== 'f') say('That square is already crossed out. Try an empty one.'); }
+  grid.onclick = e => {
+    const b = e.target.closest('button'); if (!b || t < YOU || done) return;
+    const i = +b.dataset.i, now = performance.now(), twice = press.i === i && now - press.t < 420; waiting = 0;
+    if (shown[i]) { press.i = -1; return refuse(i); }
+    if (twice || e.detail === 0) { press.i = -1; return lay(i); }
+    press = {i, t: now}; note(349, 0, .3, .7); setTimeout(() => { if (press.i === i && press.t === now && !done) say('Almost! Tap that square <b>twice, quickly</b>.'); }, 480);
+  };
+  const close = () => box.close();
+  $('lessonGo').textContent = Object.keys(S.solved).length ? 'Back to my quilt' : 'Play my first quilt'; $('lessonGo').onclick = close; $('lessonX').onclick = close; $('lessonAgain').onclick = () => { pause(false); jump(0); };
+  document.querySelectorAll('dialog[open]').forEach(d => d.close()); tip = null; draw();
+  shown = Array(16); jump(0); pause(false); box.showModal(); box.scrollTop = 0; last = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
+}
+
+// ---------- Opening scene: something with ears runs about under the blanket ----------
+// Everything on stage is worked out from one clock, T, so a tap can jump straight to the end.
+const door = {open: false};
+function opening() {
+  const el = $('splash'), cv = $('cloth'), g = cv.getContext('2d'), tiles = [...$('sign').children], END = 4.3, POP = 2.35;
+  const actors = [[0, .5, 1, POP], [2, .2, .78, 3.05], [3, .8, .78, 3.3]].map(([coat, at, size, t]) => {
+    const n = document.createElement('div'); n.className = 'actor'; n.style.zIndex = size === 1 ? 2 : 1;
+    n.innerHTML = svg(foxArt(coat, 'joy')) + svg(foxArt(coat, 'up')); $('cast').append(n); return {n, at, size, t, hop: -9};
+  });
+  let W, H, edge, P, F, slots, T = 0, last = 0, exit = 0, then = null, raf = 0;
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), part = (a, b) => Math.max(0, Math.min(1, (T - a) / (b - a)));
+  const back = x => { x = Math.min(1, Math.max(0, x)); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
+  function measure() {
+    W = el.clientWidth; H = el.clientHeight; const q = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0);
+    edge = H * (H < 480 ? .6 : .64); P = Math.max(46, Math.min(104, W / 6.5)); F = Math.max(96, Math.min(W * .36, H * .25, 230));
+    actors.forEach(a => { a.n.style.width = a.n.style.height = F * a.size + 'px'; });
+    slots = tiles.map(t => { t.style.transform = ''; const r = t.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  }
+  const spread = () => Math.min(W, F * 5.2), stage = at => W / 2 + (at - .5) * spread();
+  // where the lump is, how tall, and how perky its ears are
+  function lump() {
+    if (T < .25 || T > POP) return null;
+    const a = -.2, b = .76, x = T < 1.3 ? a + (b - a) * ease(part(.25, 1.3)) : T < 1.6 ? b : b + (.5 - b) * ease(part(1.6, 2.02));
+    const running = T < 1.3 || T > 1.6 && T < 2.02, crouch = 1 - .62 * ease(part(2.04, 2.2)) + .5 * ease(part(2.27, POP));
+    return {x: W * x, h: F * .5 * crouch * (running ? .86 + .2 * Math.abs(Math.sin(T * 17)) : 1), w: F * .4, ear: T > 1.3 && T < 1.6 ? 1 + .5 * Math.sin(T * 34) : 1};
+  }
+  function lift(x, L) {              // how far the blanket is raised at x
+    let y = Math.sin(x / W * 5 + T * 1.1) * 5 + Math.sin(x / W * 11 - T * .8) * 2.5;
+    if (L) {
+      const d = (x - L.x) / L.w; y += L.h * Math.exp(-d * d * 1.3);
+      for (const s of [-.5, .5]) y += L.h * .42 * L.ear * Math.max(0, 1 - Math.abs(d - s) / .24) ** 1.3;
+    }
+    for (const a of actors) {        // rings run outward when a fox jumps out, or hops
+      for (const [t0, size] of [[a.t, a.size], [a.hop, .45]]) { const u = T - t0; if (u > 0 && u < 1.6) { const d = Math.abs(x - stage(a.at)); y += F * .2 * size * Math.sin(d / 26 - u * 15) * Math.exp(-u * 3.2 - d / (F * 1.5)); } }
+    }
+    return y;
+  }
+  function blanket() {
+    g.clearRect(0, 0, W, H);
+    let top = edge;                  // leaving: up over everything, a short rest, then down and away
+    if (exit) top = exit < .5 ? edge + (-P * 1.2 - edge) * ease(exit / .5) : exit < .66 ? -P * 1.2 : -P * 1.2 + (H + P * 2.4) * ((exit - .66) / .62) ** 2;
+    const L = lump(), n = Math.ceil(W / P) + 1, x0 = (W - n * P) / 2, S = 10, hem = P * .2, sink = (x, d) => top + d - lift(x, L) * Math.exp(-d / (P * 1.7)) * (exit ? 1 - Math.min(1, exit * 2.4) : 1);
+    for (let r = 0; top + r * P < H + P; r++) for (let c = 0; c < n; c++) {
+      const a = x0 + c * P, y1 = r * P + hem, y2 = y1 + P + 1, tops = [], shade = g.createLinearGradient(a, 0, a + P, 0); let shaded = false;
+      for (let k = 0; k <= S; k++) tops.push(sink(a + k / S * P, y1));
+      const patchPath = () => { g.beginPath(); tops.forEach((y, k) => g.lineTo(a + k / S * P, y)); for (let k = S; k >= 0; k--) g.lineTo(a + k / S * P, sink(a + k / S * P, y2)); g.fill(); };
+      g.fillStyle = FAB[(c * 3 + r * 7 + (c * r) % 3) % 10][1]; patchPath();
+      for (let k = 0; k < S; k++) {   // light falls from the left
+        const slope = (tops[k + 1] - tops[k]) / (P / S), v = Math.min(.34, Math.abs(slope) * .3); if (v > .02) shaded = true;
+        shade.addColorStop((k + .5) / S, slope < 0 ? `rgba(255,250,235,${v})` : `rgba(30,12,8,${v})`);
+      }
+      if (shaded) { g.fillStyle = shade; patchPath(); }
+    }
+    g.lineWidth = 2.5; g.strokeStyle = '#3b2418'; g.globalAlpha = .75;
+    for (let r = 1; top + r * P < H + P; r++) { g.beginPath(); for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, sink(x, r * P + hem)); g.stroke(); }
+    for (let c = 0; c <= n; c++) { const x = x0 + c * P; g.beginPath(); for (let d = hem; top + d < H + P; d += P / 4) g.lineTo(x, sink(x, d)); g.stroke(); }
+    g.globalAlpha = 1;
+    const band = (d, w, col, dash) => { g.lineWidth = w; g.strokeStyle = col; g.setLineDash(dash || []); g.lineCap = dash ? 'round' : 'butt'; g.beginPath(); for (let x = -4; x <= W + 5; x += 5) g.lineTo(x, sink(x, d)); g.stroke(); g.setLineDash([]); };
+    band(hem * .5, hem, '#c23b3b'); band(hem * 1.02, 2.5, '#8f2830'); band(hem * .5, 2, '#ffd9c7', [8, 8]);
+  }
+  function cast() {
+    for (const a of actors) {
+      const s = F * a.size, u = T - a.t, main = a.size === 1, x = stage(a.at), rest = edge - s * .72;
+      let y = edge + s * .4, r = 0, sx = 1;
+      if (u > 0) {
+        if (main && u < .85) { const v = u / .85; y = edge + s * .3 + (rest - edge - s * .3) * v - Math.min(F * 1.25, edge * .5) * 4 * v * (1 - v); r = Math.sin(v * 6.28) * -13; sx = 1 - .1 * Math.sin(v * 9.4); }
+        else y = main ? rest + Math.sin(Math.min(1, (u - .85) / .35) * 3.14) * s * .07 : edge + s * .4 + (rest - edge - s * .4) * back(u / .5);
+      }
+      const h = T - a.hop; if (h > 0 && h < .55) { y -= F * .5 * Math.sin(h / .55 * 3.14); r = Math.sin(h * 11) * 8; }
+      if (exit) y += H * 1.6 * exit * exit * 4;
+      a.n.style.transform = `translate(${x - s / 2}px,${y}px) rotate(${r}deg) scale(${sx},${2 - sx})`;
+      a.n.classList.toggle('calm', u > (main ? .95 : .6) && !(h > 0 && h < .6));
+    }
+    const sx = stage(.5), sy = edge - F * .1;
+    tiles.forEach((t, i) => {        // the thrown patches tumble up and land as the name
+      const at = POP + .1 + (i % 5) * .11 + (i > 4 ? .06 : .3), v = part(at, at + .62), [x, y] = slots[i], e = 1 - (1 - v) ** 2;
+      const px = sx + (x - sx) * e, py = sy + (y - sy) * e - Math.sin(v * 3.14) * H * .1, u = T - at - .62, squash = u > 0 && u < .3 ? 1 + .16 * Math.sin(u / .3 * 3.14) : 1;
+      t.style.opacity = v ? 1 : 0;
+      t.style.transform = `translate(${px - x}px,${py - y}px) rotate(${(1 - e) * (i % 2 ? 400 : -400) + (i * 37 % 7 - 3) * v}deg) scale(${(.35 + .65 * e) * squash})`;
+    });
+    const sew = part(3.35, 4.2), path = $('thread'), len = path.getTotalLength(), p = path.getPointAtLength(len * sew), p2 = path.getPointAtLength(Math.min(len, len * sew + 1)), p1 = path.getPointAtLength(Math.max(0, len * sew - 1));
+    $('sewn').style.strokeDashoffset = len * (1 - sew); $('sewn').style.strokeDasharray = len;
+    $('needle').setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${Math.atan2(p2.y - p1.y, p2.x - p1.x) * 57.3 + (sew === 1 ? Math.sin(T * 2.2) * 7 : 0)}) scale(1.35)`); $('needle').style.opacity = sew ? 1 : 0;
+    if (T >= 3.7) el.classList.add('ready');
+  }
+  function frame(now) {
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now;
+    if (exit) { exit += dt; if (exit > .5) { el.classList.add('bare'); if (then) { then(); then = null; } } if (exit > 1.3) return finish(); }
+    T += dt; blanket(); cast();
+    raf = T < 40 || exit ? requestAnimationFrame(frame) : 0;            // rest the battery if nobody is there
+  }
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function finish() { door.open = false; cancelAnimationFrame(raf); removeEventListener('resize', resized); el.remove(); $('app').inert = false; fit(); }
+  const resized = () => { measure(); blanket(); cast(); };
+  function leave(next) {
+    if (exit) return; then = next; T = Math.max(T, END); el.classList.add('leaving');
+    [349, 440, 523, 698].forEach((f, i) => note(f, i * .07, .8, .7));
+    if (calm.matches) { then?.(); then = null; return finish(); }
+    exit = .001; run();
+  }
+  door.open = true; $('app').inert = true; measure();
+  document.fonts?.ready.then(() => { if (door.open && !exit) resized(); });
+  addEventListener('resize', resized);
+  if (calm.matches) { T = 20; resized(); el.classList.add('ready'); } else run();
+  door.label = () => { const l = levelOf(G.key), fresh = !Object.keys(S.solved).length; $('play1').innerHTML = `<b>${fresh ? 'Play' : 'Continue'}</b>${fresh ? '' : `<span>${l ? title(G.key) : G.name + `, ${G.p.n} × ${G.p.n}`}</span>`}`; el.classList.toggle('fresh', fresh && !S.set.toured); };
+  door.label();
+  $('play1').onclick = () => leave(() => { if (!Object.keys(S.solved).length && !S.set.toured && !G.m.some(v => v !== '.')) { tip = {text: 'New here? A 30-second tour shows you how to play.', act: 'Show me', go: tour}; draw(); } });
+  $('play2').onclick = () => leave(tour);
+  el.addEventListener('pointerdown', e => {
+    if (exit || e.target.closest('button')) return;
+    if (T < 3.7) { T = END; run(); return; }                                // a tap skips ahead
+    const a = actors.map(a => [Math.hypot(e.clientX - stage(a.at), e.clientY - (edge - F * a.size * .3)), a]).sort((p, q) => p[0] - q[0])[0];
+    if (a[0] < F * .7 && T - a[1].hop > .6) { a[1].hop = T; run(); note([523, 587, 698][actors.indexOf(a[1])], 0, .8); note(880, .1, .9, .6); }
+  });
+}
+
 // ---------- Quilt book ----------
 function streak() {
   const d = new Date(), key = () => `D${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -3751,7 +4002,7 @@ function book() {
   $('daily').innerHTML = svg(foxArt(0, done ? 'sleep' : 'joy')) + `<div><b>Today's quilt</b><span>${done ? 'Finished in ' + mmss(done.s) + (done.c ? ` with ${hearts(done.c)}` : '') : `${DAY[new Date().getDay()][0]} × ${DAY[new Date().getDay()][0]}, new every day`}</span><span class="more">${streakLine(k, done)}</span></div>`;
   $('count').textContent = `${LISTS.reduce((a, c) => a + doneIn(c), 0).toLocaleString('en')} of ${TOTAL.toLocaleString('en')} finished`;
   shelf(); treasure();
-  $('sets').innerHTML = [['music', 'Music'], ['sound', 'Sound effects'], ['auto', 'Shade squares a fox rules out'], ['clock', 'Show the timer']].map(([k, t]) => `<button class="row" role="switch" data-k="${k}" aria-checked="${!!S.set[k]}">${t}<span class="sw"></span></button>`).join('').replace('</button>', `</button><div class="row"><label for="vol">Music volume</label><input id="vol" type="range" min="5" max="100" value="${+S.set.vol || 50}"></div>`);
+  $('sets').innerHTML = [['music', 'Music'], ['sound', 'Sound effects'], ['auto', 'Shade squares a fox rules out'], ['clock', 'Show the timer'], ['intro', 'Opening scene when the game starts']].map(([k, t]) => `<button class="row" role="switch" data-k="${k}" aria-checked="${!!S.set[k]}">${t}<span class="sw"></span></button>`).join('').replace('</button>', `</button><div class="row"><label for="vol">Music volume</label><input id="vol" type="range" min="5" max="100" value="${+S.set.vol || 50}"></div>`);
 }
 $('sets').onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; S.set[k] = !S.set[k]; b.setAttribute('aria-checked', S.set[k]); if (k === 'music') { radio(); tune(); } save(); draw(); };
 $('sets').oninput = e => { if (e.target.id === 'vol') { S.set.vol = +e.target.value; tune(); save(); } };
@@ -3771,11 +4022,14 @@ $('levels').onclick = e => {
   $('why').textContent = `Quilt ${levelOf(b.dataset.k).i + 1} is locked. Finish quilt ${frontier(chosen()) + 1} first.`;
   b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); note(175, 0, .3);
 };
+$('again1').onclick = () => tour();
 $('daily').onclick = () => go('D' + today());
 $('free').onclick = () => go(newFree());
 document.addEventListener('visibilitychange', () => { if (document.hidden && G && !G.won && (S.boards[G.key] || inRun())) { keep(); save(); clearTimeout(cloudTimer); push(); } });
 
 open(S.last); feel(); radio(); dress(); welcome();
+$('sign').innerHTML = [...'QuiltFoxes'].map((c, i) => `<span style="background:${FAB[[1, 2, 7, 5, 4, 0, 1, 6, 3, 2][i]][1]}">${c}</span>`).join('');
+if (S.set.intro === false) $('splash').remove(); else opening();
 connect().catch(() => {});
 }
 </script><script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
