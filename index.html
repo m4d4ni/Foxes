@@ -246,8 +246,9 @@ dialog::backdrop{background:#061c21cc}
 .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 1.7s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}@keyframes twinkle{50%{transform:scale(.35);opacity:.4}}
 #party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #lose .scene{aspect-ratio:400/160;background:#0c2f36}
-@media(max-height:600px) and (max-width:519px){.scene{aspect-ratio:400/176}.words{padding:8px 16px 12px}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0 10px}.words .quiet{min-height:40px;margin-top:4px}}
-@media(max-height:560px) and (min-width:520px){.scene>svg:not(.bunt){width:112%;left:-6%}.card{width:min(100%,640px);display:grid;grid-template-columns:44% 1fr}.scene,#lose .scene{aspect-ratio:auto;min-height:100%;border-radius:30px 0 0 30px}.words{padding:12px 16px;align-self:center}.words h2{font-size:clamp(20px,3.700vw,27px)}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0}.words .wide{min-height:44px}.words .quiet{min-height:38px;margin-top:4px}}
+@media(max-height:600px) and (max-width:519px){.scene{aspect-ratio:400/176}.words{padding:8px 16px 12px}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0 10px}.words .quiet{min-height:40px;margin-top:4px}.two{margin-top:10px}.two button{min-height:42px}}
+@media(max-height:560px) and (min-width:520px){.scene>svg:not(.bunt){width:112%;left:-6%}.card{width:min(100%,640px);display:grid;grid-template-columns:44% 1fr}.scene,#lose .scene{aspect-ratio:auto;min-height:100%;border-radius:30px 0 0 30px}.words{padding:12px 16px;align-self:center}.words h2{font-size:clamp(20px,3.700vw,27px)}.stats{margin-top:8px}.stats div{padding:5px 4px}#winSay{margin:8px 0}.words .wide{min-height:44px}.words .quiet{min-height:38px;margin-top:4px}.two{margin-top:10px}.two button{min-height:40px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.two button{min-height:46px;border-radius:14px;background:#f1dcb6;color:var(--thread);font-size:15px;padding:0 4px}.two button:active{background:#e6cb9b}
 .quiet{min-height:46px;margin-top:10px;width:100%;color:#75503c}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:14px;color:#75503c}
 claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:12px;--claude-height:44px}
@@ -266,7 +267,7 @@ claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:
 <h3>Settings</h3><div id="sets"></div>
 <div class="foot"><span id="sync">Progress is saved on this device.</span><claude-share></claude-share></div>
 </div></dialog>
-<dialog id="win" aria-labelledby="winT"><canvas id="party" aria-hidden="true"></canvas><div class="card"><div class="scene" id="winArt"></div><div class="words"><h2 id="winT" aria-label="All foxes found!"></h2><p id="winName"></p><div class="stats" id="stats"></div><p id="winSay"></p><button id="next" class="cta wide"></button><button id="look" class="quiet">Look at the quilt</button></div></div></dialog>
+<dialog id="win" aria-labelledby="winT"><canvas id="party" aria-hidden="true"></canvas><div class="card"><div class="scene" id="winArt"></div><div class="words"><h2 id="winT" aria-label="All foxes found!"></h2><p id="winName"></p><div class="stats" id="stats"></div><p id="winSay"></p><button id="next" class="cta wide"></button><div class="two"><button id="shelfBtn">Quilt list</button><button id="look">See the board</button></div></div></div></dialog>
 
 <dialog id="lose" aria-labelledby="loseT"><div class="card"><div class="scene" id="loseArt"></div><div class="words"><h2 id="loseT">Out of hearts</h2><p id="loseSay">The foxes are wide awake. Same quilt, fresh start?</p><button id="retry" class="cta wide">Try again</button><button id="other" class="quiet">Choose another quilt</button></div></div></dialog>
 <script id="quilt-data">
@@ -3501,6 +3502,10 @@ ${[[0, 28, 66, '#45aa9f', '#fbeed3'], [2, 146, 50, '#e2474b', '#ffcf5a'], [3, 26
   }, 1300);
 }
 $('look').onclick = () => $('win').close();
+$('shelfBtn').onclick = () => {     // back to the list, at the quilt that is open now
+  $('win').close(); $('menu').click();
+  document.querySelector('#levels .open, #levels .here')?.scrollIntoView({block: 'center'});
+};
 $('winArt').onclick = () => { if (flakes.length < 260) { pop(innerWidth / 2, innerHeight * .4, 60, 0, 2); note(698, 0, .8); note(1047, .1, 1); } };
 
 // ---------- Confetti: patches, hearts, buttons, stars and ribbons ----------
