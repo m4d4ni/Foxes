@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Quilt Foxes</title>
-<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 2,400 quilts from 5 by 5 to 10 by 10, 50 for each size, difficulty and button choice, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, hints that explain the logic, undo, a gentle original lullaby, an animated opening with a fox running under the blanket, a 30-second tutorial, a confetti party for every finished quilt, gold hearts to earn, 48 hats for the fox, and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
+<meta name="claude:search" content="Quilt Foxes is a cosy logic puzzle game for phones. You settle one sleepy fox in every row, column and color patch of a quilt so that no two foxes touch, with numbered buttons as extra clues. It has 2,400 quilts from 5 by 5 to 10 by 10, 50 for each size, difficulty and button choice, unlocked one by one, a daily quilt, endless free play, three hearts per quilt that wrong foxes cost you, one free hint per quilt that explains the logic, undo, a gentle original lullaby, an animated opening with a fox running under the blanket, a 30-second tutorial, a confetti party for every finished quilt, gold hearts to earn that pay for mistakes and extra hints, 48 hats for the fox, and saved progress. It is drawn as a patchwork bed on a dark teal night. A one-per-region logic puzzle, in the star battle family.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="A cosy logic puzzle: settle one sleepy fox in every row, column and patch of the quilt.">
@@ -25,6 +25,8 @@ h1,h2,h3,.disp{font-family:Grandstander,"Arial Rounded MT Bold",system-ui,sans-s
 button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 p{margin:0}
+/* as a home screen app, iOS can report a page shorter than the screen (by the height of its status bar) */
+@media (display-mode:standalone){#app{position:fixed!important;inset:0;height:auto!important}#app,#splash,dialog,dialog::backdrop{bottom:calc(100% - 100vh)!important}#win,#lose,#tour{height:100vh!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#ring.on .fill{stroke-dashoffset:0!important}}
 </style></head><body>
 
@@ -32,7 +34,7 @@ p{margin:0}
 #splash{position:fixed;inset:0;z-index:50;overflow:hidden;touch-action:manipulation;cursor:pointer}
 #splash .sky{position:absolute;inset:0;background:linear-gradient(#0b2a32,#174f59 70%)}
 #splash .sky i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6e6;animation:star 3s ease-in-out infinite}@keyframes star{50%{opacity:.25;transform:scale(.6)}}
-#splash .moon{position:absolute;right:8%;top:calc(env(safe-area-inset-top,0px) + 2.500%);--m:clamp(40px,11vmin,80px);width:var(--m);aspect-ratio:1;border-radius:50%;box-shadow:inset calc(var(--m)*-.3) calc(var(--m)*-.1) 0 0 #ffcf5a;transform:rotate(12deg)}
+#splash .moon{position:absolute;right:8%;top:calc(env(safe-area-inset-top,0px) + 2.500%);--m:clamp(40px,11vmin,80px);width:var(--m);height:var(--m);transform:rotate(12deg)}
 #splash{--top:max(calc(env(safe-area-inset-top,0px) + 15.500vh),62px)}
 #sign{--t:min(15.500vw,11.500vh,96px);position:absolute;left:50%;top:var(--top);transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,var(--t));z-index:1}
 #sign span{width:var(--t);height:var(--t);display:grid;place-items:center;font:800 calc(var(--t)*.68)/1 Grandstander,"Arial Rounded MT Bold",sans-serif;padding-top:.12em;color:#3b2418;border-radius:calc(var(--t)*.12);box-shadow:inset 0 0 0 2px #3b2418,0 3px 0 #08222a;position:relative;opacity:0;will-change:transform}
@@ -42,7 +44,7 @@ p{margin:0}
 #cast{position:absolute;inset:0;z-index:2}.actor{position:absolute;left:0;top:0;will-change:transform}.actor svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .scout .pu{transform:translateX(var(--lx,0));transition:transform .12s}.scout .fx,.scout .eo{animation:none}.grip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;will-change:transform}.grip svg{display:block;width:100%}
 .actor .joy{animation:none}.actor .up .hd{animation:look 5s ease-in-out infinite}.actor>svg+svg,.actor.calm>svg:first-child{opacity:0}.actor.calm>svg+svg{opacity:1}
-#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:3}.grip{z-index:4}
+#cloth{position:absolute;left:0;top:0;z-index:3}.grip{z-index:4}
 #door{position:absolute;inset:auto 0 max(calc(env(safe-area-inset-bottom,0px) + 5%),18px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 20px;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.3,1.6,.5,1)}
 #splash.ready #door{opacity:1;transform:none;pointer-events:auto}#splash.leaving #door{opacity:0;transform:translateY(30px);pointer-events:none;transition-duration:.18s}
 #door button{width:min(100%,300px);min-height:56px;border-radius:18px;color:#3b2418;box-shadow:0 0 0 3px #3b2418,0 7px 0 3px #3b2418}#door button:active{transform:translateY(4px);box-shadow:0 0 0 3px #3b2418,0 3px 0 3px #3b2418}
@@ -53,7 +55,7 @@ p{margin:0}
 @media(max-height:480px){#splash{--top:max(calc(env(safe-area-inset-top,0px) + 7.500vh),24px)}#door{flex-direction:row;justify-content:center;gap:16px;bottom:max(env(safe-area-inset-bottom,0px),18px)}#door button{width:auto;min-width:190px;min-height:50px;padding:6px 18px}}
 </style>
 <div id="splash">
-<div class="sky"><div class="moon"></div><i style="left:12%;top:9%"></i><i style="left:30%;top:5%;animation-delay:-1s"></i><i style="left:66%;top:8%;animation-delay:-2s"></i><i style="left:7%;top:33%;animation-delay:-.6s"></i><i style="left:93%;top:36%;animation-delay:-1.700s"></i><i style="left:20%;top:47%;animation-delay:-2.400s"></i><i style="left:80%;top:50%;animation-delay:-.3s"></i><i style="left:50%;top:7%;animation-delay:-1.400s"></i></div>
+<div class="sky"><svg class="moon" viewBox="0 0 40 40"><path d="M20 0A20 20 0 1 1 8 36A20 20 0 0 0 20 0Z" fill="#ffcf5a"/></svg><i style="left:12%;top:9%"></i><i style="left:30%;top:5%;animation-delay:-1s"></i><i style="left:66%;top:8%;animation-delay:-2s"></i><i style="left:7%;top:33%;animation-delay:-.6s"></i><i style="left:93%;top:36%;animation-delay:-1.700s"></i><i style="left:20%;top:47%;animation-delay:-2.400s"></i><i style="left:80%;top:50%;animation-delay:-.3s"></i><i style="left:50%;top:7%;animation-delay:-1.400s"></i></div>
 <div id="sign" role="img" aria-label="Quilt Foxes"></div>
 <svg id="stitch" viewBox="0 0 540 240" aria-hidden="true"><defs><mask id="sewnMask" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="240"><path id="sewn" d="M36 10H504Q530 10 530 36V204Q530 230 504 230H36Q10 230 10 204V36Q10 10 36 10" fill="none" stroke="#fff" stroke-width="14"/></mask><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9db2ba"/></linearGradient></defs>
 <path d="M36 10H504Q530 10 530 36V204Q530 230 504 230H36Q10 230 10 204V36Q10 10 36 10" pathLength="600" fill="none" stroke="#ffd9c7" stroke-width="3.600" stroke-linecap="round" stroke-dasharray="6 4" mask="url(#sewnMask)"/>
@@ -116,7 +118,7 @@ min-height:100%;display:flex;flex-direction:column;align-items:center}
 #wax{position:absolute;inset:0;pointer-events:none}#wax svg,#gold svg{--w:calc(var(--B)*.073);position:absolute;width:var(--w);height:calc(var(--w)*.93);margin-left:calc(var(--w)/-2);overflow:visible}
 #wax svg:nth-child(1){left:68.5%;bottom:calc(var(--hb)*.892 - 1px)}#wax svg:nth-child(2){left:76.2%;bottom:calc(var(--hb)*.862 - 1px)}#wax svg:nth-child(3){left:83.9%;bottom:calc(var(--hb)*.838 - 1px)}
 #gold{position:absolute;left:93.2%;bottom:calc(var(--hb)*.8 - 1px);width:max(38px,var(--B)*.11);height:max(40px,var(--B)*.12);transform:translateX(-50%)}
-#gold svg{--w:calc(var(--B)*.088);left:50%;bottom:calc(var(--hb)*.018)}#gold.none svg{opacity:.55}#gold.gain svg{animation:gain 1s cubic-bezier(.3,1.6,.5,1) 2}@keyframes gain{40%{transform:scale(1.7) rotate(-12deg)}}
+#gold svg{--w:calc(var(--B)*.088);left:50%;bottom:calc(var(--hb)*.018)}#gold.none svg{opacity:.55}#gold svg.ghost{opacity:0;animation:pay 1.5s ease-out}@keyframes pay{0%{opacity:1;transform:scale(1)}20%{opacity:1;transform:scale(1.5) rotate(-12deg)}35%{transform:scale(1.45) rotate(12deg)}100%{opacity:0;transform:translateY(-190%) scale(1.2)}}#gold.gain svg{animation:gain 1s cubic-bezier(.3,1.6,.5,1) 2}@keyframes gain{40%{transform:scale(1.7) rotate(-12deg)}}
 #radio{position:absolute;left:17.5%;bottom:calc(var(--hb)*.835);width:max(44px,var(--B)*.15);height:max(40px,var(--B)*.13);transform:translateX(-50%) rotate(-3deg);display:grid;place-items:end center}
 #radio svg{width:calc(var(--B)*.128);height:calc(var(--B)*.1);overflow:visible;display:block}
 #radio .nt{opacity:0}#radio[aria-pressed=true] .nt{animation:float 3.2s ease-out infinite}#radio[aria-pressed=true] .nt+.nt{animation-delay:1.6s}
@@ -218,12 +220,13 @@ min-height:100%;display:flex;flex-direction:column;align-items:center}
 #tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
 #tools button{background:var(--deep);border-radius:16px;height:var(--tool);display:grid;place-items:center;align-content:center;gap:3px;font-size:14px}
 #tools button:active{background:#08252b}#tools button:disabled{opacity:.45}
+#hint{position:relative}#price{position:absolute;left:min(calc(50% + 7px),calc(100% - 25px));top:max(calc(50% - 25px),4px);min-width:19px;height:19px;border-radius:10px;background:#fff6e6;color:#3b2418;font-size:12.500px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2.500px var(--deep)}#hint:not([data-cost=free]) #price{background:none;box-shadow:none;width:23px;height:21px;margin:-1px 0 0 -1px}#tools #price svg{display:block;width:23px;height:21px;stroke:none;overflow:visible}#hint[data-cost=none] #price{opacity:.6}
 #tools svg{width:24px;height:24px;fill:none;stroke:var(--sun);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <div id="talk"><p id="say" aria-live="polite"></p><button id="act" class="cta" hidden></button></div>
 <nav id="tools">
 <button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></svg>Undo</button>
-<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M8.5 15A7 7 0 1 1 15.500 15v0H8.500Z"/></svg>Hint</button>
+<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M8.5 15A7 7 0 1 1 15.500 15v0H8.500Z"/></svg>Hint<span id="price" aria-hidden="true"></span></button>
 <button id="again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg>Restart</button>
 <button id="menu"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Quilts</button>
 </nav>
@@ -344,7 +347,7 @@ claude-share{--claude-color:#3b2418;--claude-background:#f1dcb6;--claude-radius:
 
 <dialog id="win" aria-labelledby="winT"><canvas id="party" aria-hidden="true"></canvas><div class="card"><div class="scene" id="winArt"></div><div class="words"><h2 id="winT" aria-label="All foxes found!"></h2><p id="winName"></p><div class="stats" id="stats"></div><p id="winSay"></p><div id="prize"></div><button id="next" class="cta wide"></button><div class="two"><button id="shelfBtn">Quilt list</button><button id="look">See the board</button></div></div></div></dialog>
 
-<dialog id="lose" aria-labelledby="loseT"><div class="card"><div class="scene" id="loseArt"></div><div class="words"><h2 id="loseT">Out of hearts</h2><p id="loseSay">The foxes are wide awake. Same quilt, fresh start?</p><button id="loseMain" class="cta wide"></button><div class="two"><button id="loseAlt"></button><button id="other">Quilt list</button></div></div></div></dialog>
+<dialog id="lose" aria-labelledby="loseT"><div class="card"><div class="scene" id="loseArt"></div><div class="words"><h2 id="loseT">Out of hearts</h2><p id="loseSay">The foxes are wide awake. Same quilt, fresh start?</p><button id="loseMain" class="cta wide">Try again</button><div class="two"><button id="loseAlt">See the board</button><button id="other">Quilt list</button></div></div></div></dialog>
 <script id="quilt-data">
 // 50 quilts for every size, difficulty and button choice.
 // Key: size + E, M, H or X (easy to expert) + p or b (plain or buttons).
@@ -3191,7 +3194,7 @@ const absorb = d => {              // merge, so no device ever loses a finished 
   }
   for (const [k, v] of Object.entries(d.earn || {})) S.earn[k] = Math.max(S.earn[k] || 0, Math.min(3, +v || 0));
   for (const k of Object.keys(d.used || {})) S.used[k] = 1;
-  for (const [o, v] of Object.entries(d.boards || {})) { const k = newKey(o); if (!k) continue; if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, g: v.g === 1 ? 1 : 0, k: +v.k || 0, w: +v.w || 0, e: +v.e || 0, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})}; }
+  for (const [o, v] of Object.entries(d.boards || {})) { const k = newKey(o); if (!k) continue; if (!S.boards[k] || v.t > S.boards[k].t) S.boards[k] = {m: String(v.m), s: +v.s || 0, h: +v.h || 0, c: v.c ?? 3, g: v.g === 1 ? 1 : 0, y: +v.y || 0, n: /^[fx.][\d,]+$/.test(v.n) ? v.n : '', k: +v.k || 0, w: +v.w || 0, e: +v.e || 0, t: +v.t || 0, ...(/^\d+\|[a-j]+\|[\d:,]*$/.test(v.z) ? {z: v.z} : {})}; }
   if (d.at > S.at) { S.last = newKey(String(d.last || '')) || '5Ep1'; Object.assign(S.set, d.set); S.at = d.at; }
 };
 try { absorb(JSON.parse(localStorage.getItem('quilt-foxes'))); } catch {}
@@ -3202,6 +3205,7 @@ try { absorb(JSON.parse(localStorage.getItem('quilt-foxes'))); } catch {}
 const MOST = 5, HEARTD = 'M15 26C5 19 2 14 2 9C2 4 6 2 9 2C12 2 14 4 15 6C16 4 18 2 21 2C24 2 28 4 28 9C28 14 25 19 15 26Z';
 const goldHeart = (n, cls = '', off) => `<svg viewBox="0 0 30 28" class="${cls}" aria-hidden="true"><path d="${HEARTD}" fill="${off ? '#d9c49c' : '#ffc53a'}" stroke="${off ? '#a98d62' : '#7a4a08'}" stroke-width="2" stroke-linejoin="round"/>${off ? '' : '<path d="M6.500 10C6 7 7.500 5.500 9.500 5.500" fill="none" stroke="#fff6d8" stroke-width="2.200" stroke-linecap="round"/>'}${n === '' ? '' : `<text x="15" y="18.500" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="15" fill="#3b2418">${n}</text>`}</svg>`;
 const gold = () => Math.max(0, Math.min(MOST, Object.values(S.earn).reduce((a, n) => a + n, 0) - Object.keys(S.used).length));
+const spend = () => { S.used[Date.now().toString(36) + '.' + Object.keys(S.used).length] = 1; showGold(-1); };    // pays for a wrong square or an extra hint
 const BIG = 8, RUSH = 180, LISTPAY = [0, 1, 2, 3];      // smallest board that counts, seconds per run quilt, hearts per finished list by difficulty
 const perfects = () => Object.values(S.solved).filter(v => v.p).length;
 const isBig = () => G.p.n >= BIG && (G.hard === 'Hard' || G.hard === 'Expert');
@@ -3232,7 +3236,7 @@ function rewards(old) {             // called once for every finished quilt, bef
   if (key[0] === 'D' && !old) { const k = streak(); if (k && k % 7 === 0) grant(key, 1, `${k} days in a row`, out); if (k && k % 30 === 0) grant('M' + key.slice(1), 3, 'a whole month of daily quilts', out); }
   const racing = !old && G.hard === 'Expert' && G.p.n >= BIG;
   if (racing) {
-    S.set.run = !G.k && time < RUSH && G.g !== 1 ? (S.set.run || 0) + 1 : 0; S.set.on = '';
+    S.set.run = !G.k && time < RUSH ? (S.set.run || 0) + 1 : 0; S.set.on = '';
     if (S.set.run >= 3) { S.set.run = 0; grant('R' + key, 1, 'three Expert quilts in a row under 3 minutes', out); }
   }
   if (out.hat) dress();
@@ -3254,7 +3258,8 @@ function prizeLine({list: won, hat: c, got, racing, first}) {
 }
 function showGold(gained) {
   const n = gold(), b = $('gold'); b.innerHTML = goldHeart(n, '', !n); b.className = n ? '' : 'none'; b.setAttribute('aria-label', `${n} gold heart${n === 1 ? '' : 's'} saved. How to earn more`);
-  if (gained) { void b.offsetWidth; b.classList.add('gain'); }
+  if (gained < 0) b.innerHTML += goldHeart('−1', 'ghost');
+  if (gained > 0) { void b.offsetWidth; b.classList.add('gain'); }
 }
 $('gold').onclick = () => { $('menu').click(); $('goldT').scrollIntoView(); };
 function welcome() {                // quilts finished before gold hearts existed are paid once
@@ -3263,13 +3268,13 @@ function welcome() {                // quilts finished before gold hearts existe
   const got = out.reduce((a, p) => a + p.got, 0);
   if (out.length) { save(); if (out.hat) dress(); }
   showGold(got);
-  if (got && G && !tip) { tip = {text: `You have earned ${got} gold heart${got > 1 ? 's' : ''} for quilts you already finished. They can save you when you run out.`}; draw(); }
+  if (got && G && !tip) { tip = {text: `You have earned ${got} gold heart${got > 1 ? 's' : ''} for quilts you already finished. They pay for wrong squares and extra hints.`}; draw(); }
 }
 const streakLine = (k, done) => { const left = 7 - k % 7; return (k ? `${k} day${k > 1 ? 's' : ''} in a row. ` : '') + (left === 1 && !done ? 'Play today for a gold heart!' : `${left} ${k ? 'more ' : ''}day${left > 1 ? 's' : ''}${k ? '' : ' in a row'} for a gold heart.`); };
 function treasure() {               // the Gold hearts and Fox hats parts of the Quilts page
   const n = gold(), p = perfects() % 5, k = streak(), near = LISTS.filter(c => frontier(c) >= 0).sort((a, b) => doneIn(b) - doneIn(a))[0], l = near && listOf(near), bar = x => `<div class="bar"><i style="width:${x}%"></i></div>`;
   $('goldN').textContent = `${n} of ${MOST} saved`;
-  $('goldBox').innerHTML = `<div class="jar">${[...Array(MOST).keys()].map(i => goldHeart('', '', i >= n)).join('')}</div><p>When you lose your last heart, you can use a gold one and carry on. One per try. Only new quilts count toward earning them.</p>` + [
+  $('goldBox').innerHTML = `<div class="jar">${[...Array(MOST).keys()].map(i => goldHeart('', '', i >= n)).join('')}</div><p>A fox on a wrong square uses a gold heart first, so your red ones stay safe. Each hint after a quilt's free one costs a gold heart too. Only new quilts count toward earning them.</p>` + [
     ['Finish 5 perfect big quilts', `Hard or Expert, ${BIG} × ${BIG} or larger, no hints and no mistakes. ${p} of 5`, 1, p * 20],
     ['Finish 3 Expert quilts in a row, each under 3 minutes', `${BIG} × ${BIG} or larger, no hints. ${S.set.run || 0} of 3`, 1, (S.set.run || 0) / .03],
     ['Play the daily quilt 7 days in a row', `Day ${k % 7} of 7`, 1, k % 7 / .07],
@@ -3350,7 +3355,7 @@ function open(key) {
   let q = puzzle(key); if (!q?.p) { key = '5Ep1'; q = puzzle(key); }
   const {p, name} = q, size = p.n * p.n, b = S.boards[key];
   const m = b && b.m.length === size && /^[.xfwt]+$/.test(b.m) ? b : null;
-  G = {key, p, name, m: m ? [...m.m].map((v, i) => v === 'f' && !p.sol.includes(i) ? '.' : v) : Array(size).fill('.'), s: m?.s || 0, h: m?.h || 0, c: m ? m.c > 0 ? m.c : m.g ? 0 : 3 : 3, g: m && !(m.c > 0) && m.g ? 1 : 0, k: m?.k || 0, w: m?.w || 0, e: m?.e || 0, past: [], won: false};
+  G = {key, p, name, m: m ? [...m.m].map((v, i) => v === 'f' && !p.sol.includes(i) ? '.' : v) : Array(size).fill('.'), s: m?.s || 0, h: m?.h || 0, c: m ? m.c > 0 ? m.c : m.g ? 1 : 3 : 3, y: m?.y || 0, n: m?.n || '', k: m?.k || 0, w: m?.w || 0, e: m?.e || 0, past: [], won: false};
   const rnd = rngFrom('dye' + key);
   G.hard = TIER[tierOf(rate(p) || {top: 5})];
   G.tint = shuffled([...FAB.keys()], rnd); G.coat = rnd() * 4 | 0;
@@ -3404,8 +3409,7 @@ addEventListener('resize', () => G && fit());
 function idle() {
   const f = foxes().length, n = G.p.n;
   if (G.won) return '';
-  if (G.g === 1) return 'Playing on a gold heart. Be sure before you lay a fox.';
-  if (G.c === 1) return 'Last heart. Be sure before you lay a fox.';
+  if (G.c === 1 && !gold()) return 'Last heart. Be sure before you lay a fox.';
   if (f) return `${n - f} more fox${n - f > 1 ? 'es' : ''} to settle.`;
   if (!f && inRun() && S.set.run && !G.k && G.e + G.s < RUSH) return `Expert run, ${S.set.run} of 3 done. Finish this one under 3 minutes with no hints.`;
   const teach = !S.set.mused && G.hard !== 'Easy';
@@ -3419,13 +3423,18 @@ function clock() {
   $('sub').textContent = `${G.p.n} × ${G.p.n} · ${G.hard}`;
   $('tallyN').textContent = `${foxes().length}/${G.p.n}` + (S.set.clock ? ' · ' + mmss(G.s) : '');
   $('tallyN').setAttribute('aria-label', `${foxes().length} of ${G.p.n} foxes found`);
-  if (G.shown !== G.c + '|' + G.g) {
-    const before = G.shown === undefined ? G.c : parseInt(G.shown);
+  if (G.shown !== G.c) {
+    const before = G.shown ?? G.c;
     $('wax').innerHTML = [0, 1, 2].map(k => {
-      const on = k < G.c, golden = !k && G.g === 1, gone = !on && !golden && (k === G.c && before > G.c || !k && G.g === 2);
-      return golden ? goldHeart('', 'last') : `<svg viewBox="0 0 30 28" class="${on && G.c === 1 ? 'last' : gone ? 'gone' : ''}"><path d="${HEARTD}" fill="${on ? '#e2474b' : '#5b3a22'}" stroke="#3b1c10" stroke-width="2"/>${on ? '<path d="M15 21.500C8.500 16.500 6 13 6 9.500C6 7 8 6 9.500 6C11.500 6 13.500 8 15 10.500C16.500 8 18.500 6 20.500 6C22 6 24 7 24 9.500C24 13 21.500 16.500 15 21.500Z" fill="none" stroke="#ffd9c7" stroke-width="1.500" stroke-dasharray="2.500 2"/>' : '<path d="M15 6 12 12 17 15 14 21" fill="none" stroke="#a9632f" stroke-width="2"/>'}</svg>`;
+      const on = k < G.c, gone = !on && k === G.c && before > G.c;
+      return `<svg viewBox="0 0 30 28" class="${on && G.c === 1 ? 'last' : gone ? 'gone' : ''}"><path d="${HEARTD}" fill="${on ? '#e2474b' : '#5b3a22'}" stroke="#3b1c10" stroke-width="2"/>${on ? '<path d="M15 21.500C8.500 16.500 6 13 6 9.500C6 7 8 6 9.500 6C11.500 6 13.500 8 15 10.500C16.500 8 18.500 6 20.500 6C22 6 24 7 24 9.500C24 13 21.500 16.500 15 21.500Z" fill="none" stroke="#ffd9c7" stroke-width="1.500" stroke-dasharray="2.500 2"/>' : '<path d="M15 6 12 12 17 15 14 21" fill="none" stroke="#a9632f" stroke-width="2"/>'}</svg>`;
     }).join('');
-    $('wax').setAttribute('aria-label', G.g === 1 ? 'Playing on a gold heart' : `${G.c} of 3 hearts left`); G.shown = G.c + '|' + G.g;
+    $('wax').setAttribute('aria-label', `${G.c} of 3 hearts left`); G.shown = G.c;
+  }
+  const free = !G.k, n = gold(), look = free ? 'free' : n ? 'pay' : 'none';      // what the next hint costs
+  if ($('hint').dataset.cost !== look) {
+    $('hint').dataset.cost = look; $('price').innerHTML = free ? '1' : goldHeart(n ? 1 : '', '', !n);
+    $('hint').setAttribute('aria-label', free ? 'Hint, one free' : n ? 'Hint, costs one gold heart' : 'Hint, needs a gold heart');
   }
 }
 setInterval(() => { if (G && !G.won && (moved || inRun()) && !door.open && !document.hidden && !document.querySelector('dialog[open]')) { G.s++; clock(); if (inRun() && G.e + G.s === RUSH) lateRun(); } }, 1000);
@@ -3438,7 +3447,7 @@ function change(edits) {            // edits: [[cell, value]]
   edits.forEach(([i, v]) => G.m[i] = v);
   settle(); return true;
 }
-const keep = (over = {}) => S.boards[G.key] = {m: G.m.join(''), s: G.s, h: G.h, c: G.c, g: G.g === 1 ? 1 : 0, k: G.k, w: G.w, e: G.e, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {}), ...over};
+const keep = (over = {}) => S.boards[G.key] = {m: G.m.join(''), s: G.s, h: G.h, c: G.c, y: G.y, n: G.n, k: G.k, w: G.w, e: G.e, t: Date.now(), ...(PACK[G.key] ? {z: PACK[G.key]} : {}), ...over};
 function settle() {
   expertStart();
   moved = true; tip = null;
@@ -3448,7 +3457,7 @@ function settle() {
     G.won = G.party = true; delete S.boards[G.key];
     const old = S.solved[G.key], best = !old || G.s < old.s;
     const c = Math.max(G.c, old?.c || 0);
-    S.solved[G.key] = {s: best ? G.s : old.s, h: best ? G.h : old.h, c, ...(!c && (G.g || old?.g) ? {g: 1} : {}), ...(old?.p ? {p: 1} : {})};
+    S.solved[G.key] = {s: best ? G.s : old.s, h: best ? G.h : old.h, c, ...(old?.p ? {p: 1} : {})};
     celebrate(old);
   } else keep();
   save(); draw();
@@ -3595,18 +3604,19 @@ function tap(i, step) {            // tap: cross on or off. Double-tap: lay a fo
 function lay(i) {
   if (G.p.sol.includes(i)) { change([[i, 'f']]); note(523, 0, .9); note(698, .09, 1.1); note(880, .18, 1.3); if (!G.won) feel('happy', 700); return; }
   // wrong square: the fox startles and leaves, one heart breaks, the square stays marked
-  const g = G; G.w++; expertStart(); if (G.c) G.c--; else G.g = 2;
+  const g = G, paid = gold() > 0; G.w++; expertStart(); if (paid) { G.y++; spend(); } else G.c--;      // gold hearts pay first
   G.m[i] = 'w'; G.oops = i; moved = true; feel('oops');
   note(220, 0, .5, 1.2); note(175, .16, .8, 1.2);
-  tip = {text: G.c ? `Wrong square. ${G.c} heart${G.c > 1 ? 's' : ''} left.` : 'That was the last heart.'};
+  tip = {text: paid ? gold() ? `Wrong square. A gold heart paid for it. You have ${gold()} more.` : 'Wrong square. Your last gold heart paid for it.' : G.c ? `Wrong square. ${G.c} heart${G.c > 1 ? 's' : ''} left.` : 'That was the last heart.'};
   if (G.c) keep();
-  else { G.won = G.lost = true; endRun(); keep({m: '.'.repeat(G.m.length), s: 0, h: 0, c: 3, g: 0, e: G.e + G.s}); }
+  else { G.won = G.lost = true; endRun(); keep({m: '.'.repeat(G.m.length), s: 0, h: 0, c: 3, y: 0, e: G.e + G.s}); }
   save(); draw();
   setTimeout(() => { if (g.oops === i) g.oops = -1; if (G === g) draw(); }, 1250);
-  if (!G.c) setTimeout(() => { if (G !== g || !g.lost) return; tip = canSave() ? {text: 'Out of hearts.', act: 'What now?', go: outOfHearts} : {text: 'Out of hearts.', act: 'Try again', go: relight}; draw(); outOfHearts(); }, 1700);
+  if (!G.c) setTimeout(() => { if (G !== g || !g.lost) return; tip = {text: 'Out of hearts.', act: 'Try again', go: relight}; draw(); outOfHearts(); }, 1700);
 }
 function relight() {               // same quilt from the beginning, three hearts
-  G.m.fill('.'); G.past = []; G.won = G.lost = G.party = false; G.oops = -1; G.e += G.s; G.s = G.h = G.g = 0; G.c = 3; settle();
+  if (G.won && !G.lost) { G.k = G.w = G.e = G.s = 0; G.n = ''; }     // playing a finished quilt again is a new game. A restart is not, so its free hint stays used
+  G.m.fill('.'); G.past = []; G.won = G.lost = G.party = false; G.oops = -1; G.e += G.s; G.s = G.h = G.y = 0; G.c = 3; settle();
 }
 function think(i) {                 // leave a thinking fox, or take it back. It costs nothing and gives nothing away
   if (G.won || i in G.p.clue) return;
@@ -3688,7 +3698,21 @@ function findHint() {
   const aim = q.put || q.cut;
   return {text, show: q.show, aim, act: q.put ? (aim.length > 1 ? 'Lay them' : 'Lay fox') : 'Cross out', edits: aim.map(i => [i, q.put ? 'f' : 'x'])};
 }
-$('hint').onclick = () => { if (G.won || tip?.act) return; tip = findHint(); if (tip) { G.h++; G.k++; endRun(); moved = true; note(698, 0, .8); note(784, .1, .8); feel('think', 4000); } draw(); };
+function giveHint(t) {
+  tip = t; G.h++; G.k++; G.n = (t.edits[0][1]) + t.aim; endRun(); moved = true; keep(); save();
+  note(698, 0, .8); note(784, .1, .8); feel('think', 4000); draw();
+}
+$('hint').onclick = () => {          // the first hint of a quilt is free, each one after that costs a gold heart
+  if (G.won || tip?.act) return;
+  const t = findHint(); if (!t) { tip = null; draw(); return; }
+  const had = G.n.slice(1).split(',').map(Number);
+  if (G.k && G.n[0] === t.edits[0][1] && t.aim.every(i => had.includes(i))) { tip = t; note(698, 0, .8); feel('think', 4000); draw(); return; }   // the same hint again is not paid twice
+  if (!G.k) return giveHint(t);
+  const n = gold(); note(294, 0, .3, .7);
+  tip = n ? {text: `This quilt's free hint is used. Another costs a gold heart. You have ${n}.`, act: 'Use one', go: () => { if (!gold()) { tip = null; return draw(); } spend(); giveHint(t); }}
+    : {text: 'This quilt\'s free hint is used. Another costs a gold heart, and you have none yet.', act: 'Earn one', go: () => { tip = null; draw(); $('gold').click(); }};
+  draw();
+};
 $('act').onclick = () => { const t = tip; if (!t) return; if (t.edits) { const fox = t.edits[0][1] === 'f'; change(t.edits); if (!G.won) note(fox ? 523 : 349, 0, .6); } else if (t.go) t.go(); };
 $('undo').onclick = () => {
   if (G.won) return;
@@ -3726,10 +3750,10 @@ ${[...Array(9).keys()].map(k => `<path d="M${k * 50 - 25} ${166 - 9 * Math.sin(k
 ${[[0, 28, 66, '#45aa9f', '#fbeed3'], [2, 146, 50, '#e2474b', '#ffcf5a', won.hat], [3, 264, 66, '#a57ac6', '#f7a6bd']].map(([c, x, y, a, b, prize], i) => `<g class="drop" style="--i:${i}"><g transform="translate(${x} ${y}) scale(1.08)" style="--d:${-i * .17}s">${foxArt(c, 'joy', prize ? hatArt(prize) : hat(a, b))}</g></g>`).join('')}</svg>`;
   $('winT').innerHTML = [...'All foxes found!'].map((ch, i) => ch === ' ' ? ' ' : `<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
   $('winName').textContent = lv ? title(key) : key[0] === 'D' ? 'Daily quilt, ' + G.name : `Free play, ${TIER.includes(G.hard) ? G.hard + ' ' : ''}${G.p.n} × ${G.p.n}`;
-  $('stats').innerHTML = [[mmss(G.s), record ? 'New best!' : old ? 'Best ' + mmss(best.s) : 'Time'], [[0, 1, 2].map(k => !k && G.g === 1 ? goldHeart('') : HEART.replace('FILL', k < G.c ? '#e2474b' : '#cdb48c')).join(''), G.g === 1 ? 'Gold heart' : 'Hearts'], [G.h, G.h === 1 ? 'Hint' : 'Hints']].map(([a, b], i) => `<div style="--i:${i}"><b>${a}</b>${b}</div>`).join('');
+  $('stats').innerHTML = [[mmss(G.s), record ? 'New best!' : old ? 'Best ' + mmss(best.s) : 'Time'], [[0, 1, 2].map(k => HEART.replace('FILL', k < G.c ? '#e2474b' : '#cdb48c')).join(''), G.y ? G.y + ' gold used' : 'Hearts'], [G.h, G.h === 1 ? 'Hint' : 'Hints']].map(([a, b], i) => `<div style="--i:${i}"><b>${a}</b>${b}</div>`).join('');
   const nk = key[0] === 'F' ? null : nextKey();
   $('winSay').textContent = lv && !old && nk ? levelOf(nk).c === lv.c ? `Quilt ${levelOf(nk).i + 1} is unlocked!` : `You finished all ${LEVELS[lv.c].length} quilts in this list!`
-    : G.g === 1 ? 'Saved by a gold heart!' : G.c === 3 && !G.h ? 'Perfect: no hints and every heart.' : record ? 'Your fastest time yet.' : 'Sweet dreams, little foxes.';
+    : G.c === 3 && !G.h && !G.y ? 'Perfect: no hints and every heart.' : record ? 'Your fastest time yet.' : 'Sweet dreams, little foxes.';
   $('prize').className = won.list.length ? 'yes' : ''; $('prize').innerHTML = prizeLine(won); $('win').classList.toggle('rich', !!won.list.length);
   $('next').textContent = nk ? 'Play ' + (lv?.c === levelOf(nk).c ? 'quilt ' + (levelOf(nk).i + 1) : title(nk)) : 'Sew a new quilt';
   $('next').onclick = () => { $('win').close(); go(nk || newFree()); };
@@ -3792,19 +3816,11 @@ function confetti() {
 }
 
 $('loseArt').innerHTML = `<svg viewBox="0 0 400 150" aria-hidden="true">${[...Array(9).keys()].map(k => `<path d="M${k * 50 - 25} ${126 - 9 * Math.sin(k * .39)}h50v60h-50Z" fill="${FAB[(k + 3) % 10][1]}" stroke="#3b2418" stroke-width="2.500"/>`).join('')}${[0, 2, 3].map((c, k) => `<g transform="translate(${36 + k * 114} ${24 - (k % 2) * 10}) scale(1)">${foxArt(c, 'up')}</g>`).join('')}</svg>`;
-const canSave = () => !G.g && gold() > 0;
-function outOfHearts() {            // a gold heart carries on from here, otherwise the quilt starts over
+function outOfHearts() {
   if (door.open) return;
-  const n = gold(), save = canSave(), shut = f => () => { $('lose').close(); f(); };
-  $('loseSay').textContent = save ? `You have ${n} gold heart${n > 1 ? 's' : ''}. Use one to carry on from here.` : G.g === 2 ? 'That was your gold heart for this try. Same quilt, fresh start?' : 'The foxes are wide awake. Same quilt, fresh start?';
-  $('loseMain').innerHTML = save ? goldHeart('') + 'Use a gold heart' : 'Try again'; $('loseMain').onclick = shut(save ? rescue : relight);
-  $('loseAlt').textContent = save ? 'Try again' : 'See the board'; $('loseAlt').onclick = shut(save ? relight : () => {});
+  const shut = f => () => { $('lose').close(); f(); };
+  $('loseMain').onclick = shut(relight); $('loseAlt').onclick = shut(() => {});
   $('lose').showModal();
-}
-function rescue() {
-  if (!canSave()) return relight();
-  S.used[Date.now().toString(36)] = 1; G.g = 1; G.won = G.lost = false; keep(); save(); tip = null; draw(); showGold(); feel('happy', 1500);
-  [698, 880, 1047, 1397].forEach((f, i) => note(f, i * .1, 1.2));
 }
 $('other').onclick = () => { $('lose').close(); toShelf(); };
 
@@ -3910,7 +3926,7 @@ function opening() {
   const back = x => { x = Math.min(1, Math.max(0, x)); return 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2; };
   function measure() {
     W = el.clientWidth; H = el.clientHeight; const q = Math.min(2, devicePixelRatio || 1);
-    cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0);
+    cv.width = W * q; cv.height = H * q; cv.style.width = W + 'px'; cv.style.height = H + 'px'; g.setTransform(q, 0, 0, q, 0, 0);
     edge = H * (H < 480 ? .6 : .64); P = Math.max(46, Math.min(104, W / 6.5)); F = Math.max(96, Math.min(W * .36, H * .25, 230));
     actors.forEach(a => { a.n.style.width = a.n.style.height = F * a.size + 'px'; a.paws.style.width = F * a.size * .5 + 'px'; }); scout.style.width = scout.style.height = F * .86 + 'px'; scoutPaws.style.width = F * .6 + 'px';
     slots = tiles.map(t => { t.style.transform = ''; const r = t.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
@@ -3993,11 +4009,12 @@ function opening() {
   function frame(now) {
     const dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now;
     if (exit) { exit += dt; if (exit > .5) { el.classList.add('bare'); if (then) { then(); then = null; } } if (exit > 1.3) return finish(); }
+    if (el.clientWidth !== W || el.clientHeight !== H) measure();        // phones can resize a page while it starts, without saying so
     T += dt; blanket(); cast();
     raf = T < 40 || exit ? requestAnimationFrame(frame) : 0;            // rest the battery if nobody is there
   }
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  function finish() { door.open = false; cancelAnimationFrame(raf); removeEventListener('resize', resized); el.remove(); $('app').inert = false; fit(); }
+  function finish() { door.open = false; cancelAnimationFrame(raf); eye.disconnect(); el.remove(); $('app').inert = false; fit(); }
   const resized = () => { measure(); blanket(); cast(); };
   function leave(next) {
     if (exit) return; then = next; T = Math.max(T, END); el.classList.add('leaving');
@@ -4007,7 +4024,7 @@ function opening() {
   }
   door.open = true; $('app').inert = true; measure();
   document.fonts?.ready.then(() => { if (door.open && !exit) resized(); });
-  addEventListener('resize', resized);
+  const eye = new ResizeObserver(() => { if (el.clientWidth !== W || el.clientHeight !== H) resized(); }); eye.observe(el);
   if (calm.matches) { T = 20; resized(); el.classList.add('ready'); } else run();
   door.label = () => { const l = levelOf(G.key), fresh = !Object.keys(S.solved).length; $('play1').innerHTML = `<b>${fresh ? 'Play' : 'Continue'}</b>${fresh ? '' : `<span>${l ? title(G.key) : G.name + `, ${G.p.n} × ${G.p.n}`}</span>`}`; el.classList.toggle('fresh', fresh && !S.set.toured); };
   door.label();
@@ -4056,7 +4073,7 @@ $('rules').innerHTML = [
   [mini(3, '001022122', [0, 4], true), 'Foxes never touch, not even at the corners.'],
   [mini(3, '000111222', [0, 5], false, `<g transform="translate(100 100)">${buttonArt(2)}</g>`), 'A button shows how many foxes touch it. No fox sleeps on a button.'],
   [mini(3, '001011222', [], false, `<g transform="translate(100 100)">${museArt(0)}</g>${[0, 1, 2, 3, 5, 6, 7, 8].map(i => `<g class="x maybe" transform="translate(${i % 3 * 100} ${(i / 3 | 0) * 100})">${CROSS}</g>`).join('')}`), 'Not sure? Hold a square to leave a thinking fox. Dots show what it would rule out. It costs nothing and never says if you are right.'],
-].map(([a, t]) => `<div class="rule">${a}<p>${t}</p></div>`).join('') + '<p>Difficulty is graded by the hardest thinking a quilt needs: Easy takes single steps, Hard makes patches share rows, Expert asks “what if?”</p><p style="margin-top:10px">Tap to cross a square out, tap again to clear it. Drag to cross out many. Double-tap to lay a fox. Hold, or right-click, for a thinking fox.</p><p style="margin-top:10px">Every quilt has one answer and three hearts. A fox on a wrong square costs a heart. Lose all three and the quilt starts over, unless you use a gold heart.</p>';
+].map(([a, t]) => `<div class="rule">${a}<p>${t}</p></div>`).join('') + '<p>Difficulty is graded by the hardest thinking a quilt needs: Easy takes single steps, Hard makes patches share rows, Expert asks “what if?”</p><p style="margin-top:10px">Tap to cross a square out, tap again to clear it. Drag to cross out many. Double-tap to lay a fox. Hold, or right-click, for a thinking fox.</p><p style="margin-top:10px">Every quilt has one answer, three hearts and one free hint. A fox on a wrong square costs a heart, and gold hearts are used first. Lose all three red ones and the quilt starts over. Each extra hint costs a gold heart.</p>';
 const LOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.500 7V5a3.500 3.500 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2.500" y="7" width="11" height="8" rx="2" fill="currentColor"/></svg>';
 const badge = (c, g) => c || g ? `<svg class="won" viewBox="0 0 30 28" aria-hidden="true"><path d="M15 26C5 19 2 14 2 9C2 4 6 2 9 2C12 2 14 4 15 6C16 4 18 2 21 2C24 2 28 4 28 9C28 14 25 19 15 26Z" fill="${c ? '#d42f3c' : '#ffc53a'}" stroke="${c ? '#fbeed6' : '#8a5a0a'}" stroke-width="${c ? 2.5 : 2}" stroke-linejoin="round"/><text x="15" y="17.500" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="700" font-size="14" fill="${c ? '#fff' : '#3b2418'}">${c || 1}</text></svg>` : '';
 const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.500 8.500 6.500 12.500 13.500 4" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
