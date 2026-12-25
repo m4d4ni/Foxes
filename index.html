@@ -25,8 +25,6 @@ h1,h2,h3,.disp{font-family:Grandstander,"Arial Rounded MT Bold",system-ui,sans-s
 button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 p{margin:0}
-/* as a home screen app, iOS can report a page shorter than the screen (by the height of its status bar) */
-@media (display-mode:standalone){#app{position:fixed!important;inset:0;height:auto!important}#app,#splash,dialog,dialog::backdrop{bottom:calc(100% - 100vh)!important}#win,#lose,#tour{height:100vh!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#ring.on .fill{stroke-dashoffset:0!important}}
 </style></head><body>
 
@@ -3451,7 +3449,7 @@ function draw() {
   $('grid').classList.toggle('focus', !!tip?.show);
   clock(); $('undo').disabled = !G.past.length || G.won;
   $('act').hidden = !tip?.act; $('act').textContent = tip?.act || '';
-  const words = tip?.text || idle(); $('say').textContent = words; $('say').hidden = !words; $('cards').hidden = !!words;
+  const words = tip?.text || ''; $('say').textContent = words; $('say').hidden = !words; $('cards').hidden = !!words;
   const four = Object.keys(clue).length > 0;
   if ($('cards').dataset.four !== String(four)) { $('cards').dataset.four = four; $('cards').firstChild.className = four ? 'four' : ''; $('cards').firstChild.innerHTML = ruleCards(four); }
   fit();
@@ -3462,7 +3460,6 @@ function fit() {                    // long hints shrink a little rather than sp
   for (let f = parseFloat(getComputedStyle(p).fontSize); f > 12.5 && spills(); f -= .5) p.style.fontSize = f - .5 + 'px';
 }
 addEventListener('resize', () => G && fit());
-const idle = () => !G.won && !foxes().length && !S.set.toured && !Object.keys(S.solved).length ? 'Tap to cross out a square, double-tap to lay a fox.' : '';     // only a brand new player needs words, everyone else sees the rule cards
 function opener() {                 // a short word when a quilt opens, gone with the first move
   if (foxes().length) return null;
   if (inRun() && S.set.run && !G.k && G.e + G.s < RUSH) return {soft: 'run', text: `Expert run, ${S.set.run} of 3 done. Finish this one under 3 minutes with no hints.`};
