@@ -6,6 +6,7 @@ Settle one sleepy fox in every row, column and color patch of the quilt. Foxes n
 
 - 2,400 quilts: 50 for every size (5 x 5 to 10 x 10), difficulty (Easy, Medium, Hard, Expert) and button choice, unlocked one at a time
 - A daily quilt and unlimited free play
+- A running score: the red hearts left on each finished quilt, plus 2 for finishing under one minute or 1 under two
 - Gold hearts for perfect Hard and Expert boards, fast Expert runs, daily streaks and finished lists. They pay for a wrong fox before your red hearts do, and for extra hints
 - A hat for each of the 48 lists
 - Thinking foxes: hold a square to pencil in a guess and see what it would rule out
