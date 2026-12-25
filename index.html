@@ -12,6 +12,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quilt Foxes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+/* Home screen app on iPhone: iOS opens it one status bar too short (WebKit bug 301108) and gives it the whole screen only when the
+   document itself asks for it. So the document asks, while the game stays exactly as tall as the part iOS really draws. */
+@media (display-mode:standalone){
+html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overscroll-behavior:none}
+html>body{overflow:visible}
+html>body>#app{position:fixed;inset:0;height:auto;overscroll-behavior:none}}
+</style>
 <meta property="og:title" content="Quilt Foxes">
 <meta property="og:description" content="One sleepy fox in every row, column and patch. Three hearts per quilt.">
 <meta property="og:image" content="cover.png">
